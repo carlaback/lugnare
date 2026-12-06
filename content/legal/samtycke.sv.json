@@ -1,0 +1,21 @@
+{
+  "version": "2026-12-06.1",
+  "status": "UTKAST",
+  "reviewNote": "Utkast som ska granskas av jurist före lansering. Se docs/legal/.",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "age": {
+    "label": "Jag är 18 år eller äldre.",
+    "help": "Lugnare är gjord för vuxna. Om du är under 18 kan du få stöd via UMO.se eller elevhälsan."
+  },
+  "healthData": {
+    "title": "Samtycke till behandling av hälsouppgifter",
+    "paragraphs": [
+      "Det du skriver i Lugnare, till exempel svar på frågeformulär, dagboksanteckningar och övningar, räknas som uppgifter om hälsa. Sådana uppgifter får vi bara behandla om du uttryckligen samtycker (GDPR artikel 9.2 a).",
+      "Vi använder uppgifterna bara för att appen ska fungera för dig: visa din plan, dina resultat och din historik. Vi säljer dem aldrig, använder dem inte för reklam och delar dem inte med någon.",
+      "Uppgifterna krypteras med en nyckel som är unik för dig. Ingen på Lugnare kan läsa dem, inte heller den som administrerar appen.",
+      "Du kan när som helst återkalla samtycket under Mina uppgifter. Du kan också exportera eller radera allt du har skrivit."
+    ],
+    "label": "Jag samtycker till att Lugnare behandlar mina hälsouppgifter enligt ovan."
+  }
+}
