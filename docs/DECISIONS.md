@@ -91,3 +91,12 @@ PSWQ (Penn State Worry Questionnaire, Meyer m.fl. 1990, 16 frågor) mäter oro d
 - GitHub `carlaback/lugnare`, Dependabot (inbyggt, inget extra konto).
 - Session: 30 minuters inaktivitet, högst 12 timmar totalt.
 - Krisnummer: kontrolleras via research-prompten och läggs i innehållsfil med `verifiedAt`.
+
+## D-016 Ny stack: Vite + React och FastAPI — **beslutat** 2026-12-06
+Ersätter D-001 (Next.js), D-002 (Drizzle) och D-003 (Better Auth). Projektägaren kan React och Python.
+- Frontend: Vite, React och TypeScript som statisk SPA. Utan inline-skript räcker CSP `script-src 'self'`, vilket är striktare än en nonce.
+- Backend: FastAPI, SQLAlchemy 2 och Alembic. Migrationerna skrivs i SQL för roller och RLS. `alembic check` kontrollerar att modellerna stämmer med databasen.
+- Inloggningen byggs själv på välgranskade bibliotek (py_webauthn). Därför har den egna tester för engångslänkar, rotation, timeout och CSRF.
+
+## D-018 Separata databasroller för inloggning och app — **beslutat**
+Inloggningskoden (`lugnare_auth`) når bara schemat `auth`. Resten av API:t (`lugnare_app`) når `app` genom RLS och bara sin egen rad i `auth.users`. En bugg i appkoden kan alltså inte läsa sessioner eller passkeys. Ägarrollen omfattas av `FORCE ROW LEVEL SECURITY` och kan inte heller läsa användardata.
