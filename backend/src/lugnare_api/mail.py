@@ -1,0 +1,48 @@
+"""Utskick av e-post. Mejl innehåller aldrig hälsouppgifter, bara neutral text."""
+
+from email.message import EmailMessage
+from typing import Protocol
+
+import aiosmtplib
+
+from .config import Settings
+
+
+class Mailer(Protocol):
+    async def send(self, to: str, subject: str, body: str) -> None: ...
+
+
+class SmtpMailer:
+    def __init__(self, settings: Settings) -> None:
+        self.settings = settings
+
+    async def send(self, to: str, subject: str, body: str) -> None:
+        msg = EmailMessage()
+        msg["From"] = self.settings.mail_from
+        msg["To"] = to
+        msg["Subject"] = subject
+        msg.set_content(body)
+        s = self.settings
+        await aiosmtplib.send(
+            msg,
+            hostname=s.smtp_host,
+            port=s.smtp_port,
+            start_tls=s.smtp_tls,
+            username=s.smtp_user,
+            password=s.smtp_password.get_secret_value() if s.smtp_password else None,
+            timeout=10,
+        )
+
+
+def magic_link_email(link: str, ttl_minutes: int) -> tuple[str, str]:
+    subject = "Din inloggningslänk till Lugnare"
+    body = (
+        "Hej!\n\n"
+        "Klicka på länken för att logga in i Lugnare:\n\n"
+        f"{link}\n\n"
+        f"Länken fungerar en gång och i {ttl_minutes} minuter.\n\n"
+        "Om du inte bad om att logga in kan du strunta i det här mejlet. "
+        "Ingen kan logga in utan länken.\n\n"
+        "Lugnare\n"
+    )
+    return subject, body
