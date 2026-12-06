@@ -1,9 +1,36 @@
-node_modules/
-.next/
+# beroenden
+/node_modules
+
+# test
+/coverage
+/playwright-report
+/test-results
+/blob-report
+
+# next.js
+/.next/
+/out/
+/build
+*.tsbuildinfo
+next-env.d.ts
+
+# miljö och hemligheter
 .env
 .env.*
 !.env.example
-coverage/
-playwright-report/
-test-results/
+*.pem
+*.key
+
+# övrigt
 .DS_Store
+npm-debug.log*
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/

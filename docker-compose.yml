@@ -1,0 +1,37 @@
+# Lokal utvecklingsmiljö. Starta med: docker compose up
+# Postgres lyssnar på port 5433 lokalt för att inte krocka med andra projekt.
+# Lösenorden nedan gäller bara den här lokala databasen och används aldrig någon annanstans.
+name: lugnare
+
+x-dev-secrets: &dev-secrets
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dev-postgres}
+  MIGRATOR_DB_PASSWORD: ${MIGRATOR_DB_PASSWORD:-dev-migrator}
+  APP_DB_PASSWORD: ${APP_DB_PASSWORD:-dev-app}
+  AUTH_DB_PASSWORD: ${AUTH_DB_PASSWORD:-dev-auth}
+  READONLY_DB_PASSWORD: ${READONLY_DB_PASSWORD:-dev-readonly}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      <<: *dev-secrets
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+    ports: ["127.0.0.1:5433:5432"]
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d lugnare"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports:
+      - "127.0.0.1:8025:8025" # webbgränssnitt: http://localhost:8025
+      - "127.0.0.1:1025:1025" # SMTP
+
+volumes:
+  db-data:
