@@ -1,6 +1,6 @@
 # Lugnare – plan
 
-Status: **utkast, väntar på svar på öppna frågor (avsnitt 9)**. Ingen kod skrivs förrän de är besvarade.
+Status: **frågorna är besvarade 2026-12-06, se DECISIONS.md D-004 och D-011–D-015**. Hosting och e-postleverantör skjuts upp och blockerar inte milstolpe 1–4.
 
 Underlag: `docs/reference/PROMPT_claude_code.md` (kraven), `prototyp.html`, `ovningar.md`, `genomgang.md`.
 Där underlagen säger olika saker gäller kraven i prompten. Avvikelser är listade i avsnitt 8.
@@ -157,8 +157,8 @@ Varje milstolpe = egen branch + PR, grön CI innan nästa börjar, små commits.
 | Fråga | Prompt | Andra underlag | Min tolkning |
 |---|---|---|---|
 | Upplåsning av vecka | Lektioner lästa + 7 dagar | Genomgång: ≥5 dagar + veckans övning loggad | Prompten gäller (7 dagar, lektioner lästa) |
-| De 16 övningarna | "Alla från ovningar.md" | ovningar.md: 16 inkl. *Konkret tänkande*, ingen separat *Snabbavslappning*. Prototypen: 16 inkl. *Snabbavslappning*, utan *Konkret tänkande* | **Fråga 4** |
-| PSWQ | Nämns inte | Genomgången föreslår PSWQ vid start/slut | Tas inte med utan beslut (licens + ej i krav) – fråga 4 |
+| De 16 övningarna | "Alla från ovningar.md" | ovningar.md: 16 inkl. *Konkret tänkande*, ingen separat *Snabbavslappning*. Prototypen: 16 inkl. *Snabbavslappning*, utan *Konkret tänkande* | Båda tas med: 17 övningar (D-013) |
+| PSWQ | Nämns inte | Genomgången föreslår PSWQ vid start/slut | Villkorat: `NEEDS_VALIDATION` tills svensk version och licens är kontrollerade (D-014) |
 | Lagring | Server, krypterat | Prototypen: "sparas bara i webbläsaren" | Prototyptexten skrivs om |
 | Krisnummer | 112, 1177, 90101, 90390 | ovningar.md: "kontrollera före lansering" | Läggs i innehållsfil med `verifiedAt`, på listan "före lansering" |
 | Konkret: PHQ-9-uppföljning | Efter vecka 4 | Genomgång: + PSWQ | Bara PHQ-9 |

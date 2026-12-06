@@ -20,7 +20,7 @@ Beslut märkta **föreslaget** väntar på godkännande.
 **Varför:** Passkeys och magisk länk är förstklassiga plugins; sessioner i DB med server-side invalidering; går att bygga en BankID-provider (OIDC via Criipto/Signicat/Freja) som "generic OAuth"-plugin bakom vårt eget `IdentityProvider`-adapterlager.
 **Bortvalt:** Auth.js v5 (passkey-stöd märkt experimentellt, sessionsrotation mindre styrbar), egen implementation (mer kod att granska).
 
-## D-004 Envelope encryption på applikationsnivå — föreslaget, beror på fråga 1
+## D-004 Envelope encryption på applikationsnivå — ersatt av beslut nedan
 **Val:** AES-256-GCM per fält med användarens DEK; DEK wrappad av KEK i KMS; `KeyProvider`-interface med lokal implementation för dev/test.
 **Varför:** Kravet; möjliggör crypto-shredding; testbart utan moln.
 **Bortvalt (preliminärt):** pgcrypto i databasen (nyckeln måste skickas till DB:n och syns i loggar/`pg_stat_statements`), klientkryptering E2E (krockar med magisk länk, server-PDF och återställning – se PLAN 4.3).
@@ -47,3 +47,47 @@ Där prototyp, ovningar.md eller genomgang.md avviker från kraven gäller krave
 
 ## D-010 Val av genomgang.md — föreslaget
 I Downloads fanns fem versioner av genomgången. Jag har lagt den senaste och längsta, version "(4)" från 19:50, som `docs/reference/genomgang.md`. Säg till om det är fel fil.
+
+---
+
+## Beslut 2026-12-06 (svar på öppna frågor)
+
+## D-004 Envelope encryption på applikationsnivå — **beslutat**
+Svar på fråga 1: "best practice". Det tolkar jag som serverkryptering med separerade behörigheter, inte kryptering i webbläsaren:
+- Fältkryptering (AES-256-GCM) med en DEK per användare. DEK:n wrappas av en KEK i en hanterad KMS. KEK:n lämnar aldrig KMS:en.
+- Bara appens runtime-identitet får anropa `decrypt` i KMS:en. Admin-konton, databasroller och CI har inte den behörigheten.
+- Admin-koden kan inte importera dekrypteringsmodulen. Det kontrolleras av en lint-regel och ett test.
+- Alla KMS-anrop loggas hos KMS-leverantören. Larm vid ovanlig volym.
+- Begränsningen skrivs ut öppet i THREAT_MODEL.md: den som kontrollerar både produktionsmiljön och KMS-behörigheten kan i teorin läsa data. Det motverkas med separerade roller (ingen enskild person har båda), revisionslogg och rutiner.
+**Bortvalt:** kryptering i webbläsaren (E2E). Den krockar med magisk länk och PDF-export, och användaren förlorar sin data om enheten försvinner. Det kan bli aktuellt igen som tillval i en senare version.
+
+## D-011 Hosting — **skjuts upp**, Fly.io är kandidat
+Svar på fråga 2. Koden byggs så att den inte är bunden till en leverantör: en Docker-image, en `KeyProvider` för KMS och en vanlig Postgres-anslutningssträng.
+Att utreda innan Fly.io väljs (finns i `docs/research/`):
+- Fly.io är ett amerikanskt bolag. Data kan ligga i EU-regioner (t.ex. `arn` Stockholm, `fra`, `ams`), men leverantören omfattas av amerikansk lag (CLOUD Act). Det kräver DPA, överföringsgrund (SCC eller EU–US Data Privacy Framework) och en bedömning i DPIA:n. Kravet "all drift inom EU/EES" behöver därför tolkas av jurist.
+- Fly.io har ingen egen KMS. Då behövs en extern KMS i EU, till exempel Scaleway Key Manager, AWS KMS `eu-north-1` eller Azure Key Vault Sweden Central.
+- Om hanterad Postgres finns i en EU-region, och vad den kostar och hur backup fungerar.
+- Lokalt och i CI används `LocalKeyProvider` och Postgres i Docker, så frågan blockerar inte milstolpe 1–4.
+
+## D-012 Utskick av e-post — **skjuts upp**
+Svar på fråga 3: appen måste skicka mejl, i första hand de magiska inloggningslänkarna och sedan frivilliga påminnelser. Det kräver en leverantör av transaktionsmejl och en avsändardomän med SPF, DKIM och DMARC.
+- Lokalt fångar Mailpit alla mejl, så inget skickas på riktigt. Det blockerar inte utvecklingen.
+- Kandidater i EU: Scaleway Transactional Email (Frankrike), Brevo (Frankrike) och Mailjet (Frankrike). Beslutas tillsammans med hosting och domän.
+- Koden skickar via ett `Mailer`-interface (SMTP), så att leverantören kan bytas.
+
+## D-013 Övningsbiblioteket: 17 övningar — **beslutat**
+Svar på fråga 4: ta med båda om underlaget håller. Det gör det, enligt `ovningar.md`:
+- **Snabbavslappning** är steg 5 i tillämpad avslappning (Öst). Evidensen är stark som del av metoden och svag som fristående övning, och kortet säger det.
+- **Konkret tänkande** har måttlig evidens (Watkins, *concreteness training*), men främst vid depression och grubbel. Kortet märks som komplement och inte som kärnövning vid GAD.
+Biblioteket får därmed 17 övningar i stället för 16. Källorna verifieras ytterligare enligt `docs/research/`.
+
+## D-014 PSWQ — **föreslaget**, villkorat
+PSWQ (Penn State Worry Questionnaire, Meyer m.fl. 1990, 16 frågor) mäter oro direkt och används vid start och efter vecka 4. Den behandlas som PHQ-9: innehållsfilen märks `NEEDS_VALIDATION` tills den svenska versionen och licensen för kommersiell digital användning är kontrollerade. Den byggs inte in förrän det är klart och visas inte för användare innan dess.
+
+## D-015 Standardval för fråga 5–10 — **beslutat** (kan ändras)
+- Backup: krypterad, 30 dagars retention, återställning testas varje kvartal.
+- Felrapportering: Sentry i EU-region bakom en feature flag. Den är avstängd tills konto och DPA finns.
+- Admin-statistik: bara användningsdata (aktiva användare, lästa lektioner, avklarade veckor). Inga skattningspoäng.
+- GitHub `carlaback/lugnare`, Dependabot (inbyggt, inget extra konto).
+- Session: 30 minuters inaktivitet, högst 12 timmar totalt.
+- Krisnummer: kontrolleras via research-prompten och läggs i innehållsfil med `verifiedAt`.
