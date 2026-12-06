@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lugnare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, everyday: a quiet companion for worry, few hues, lots of air
+   IDEA a pocket route map: four weeks as stations on one line you walk, a journal beside it
+   PICTURE the route line with stations Start–V4, current week lit, under a sky band
+   COLOUR soft off-white, sage field with layered hills, forest green ink, warm apricot for the one thing to do
+   TYPE Nunito 800 rounded headings and body, soft and unclinical
+   LAYOUT laptop: header, sky band with title + route, then two columns; phone: stack title, route, tasks */
+:root{color-scheme:light dark;--bg:light-dark(#fbfcf8,#0f1a15);--ink:light-dark(#1c2e25,#e6efe9);--mut:light-dark(#5b6d63,#a3b5aa);--sky:light-dark(#e3efe4,#17261f);--deep:light-dark(#2d6a4f,#8fd1ad);--acc:light-dark(#e07a4f,#f29a72);--leaf:light-dark(#52a27a,#74c99c);--line:light-dark(#d8e4da,#27392f);--card:light-dark(#f2f7f1,#14211b);--warn:light-dark(#fdf1e8,#33231a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:clamp(22px,2.6vw,28px)}h3{font-size:18px}
+p{margin:0 0 .8em;max-width:68ch}
+a{color:var(--deep)}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;text-decoration:none;color:var(--ink);white-space:nowrap}
+.btn:hover{border-color:var(--deep)}
+.btn.pri{background:var(--deep);border-color:var(--deep);color:var(--bg)}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.sm{min-height:36px;padding:6px 14px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.mut{color:var(--mut)}.small{font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--sky);color:var(--deep)}
+.tag.sos{background:var(--acc);color:#fff}
+input[type=text],input[type=time],textarea,select{width:100%;font-size:16px;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+textarea{min-height:90px;resize:vertical}
+label{font-weight:600;display:block;margin:12px 0 6px}
+input[type=range]{width:100%;accent-color:var(--acc);height:32px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;text-decoration:none;color:var(--ink);margin-right:auto}
+.logo svg{width:30px;height:30px}
+nav.main{display:flex;gap:4px}
+nav.main a{flex:none;display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--mut);font-weight:600;font-size:15px}
+nav.main a[aria-current=page]{background:var(--sky);color:var(--deep)}
+nav.main svg{width:19px;height:19px}
+@media(max-width:759px){nav.main{position:fixed;left:0;right:0;bottom:0;z-index:30;justify-content:space-around;gap:0;background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}nav.main a{flex:1;flex-direction:column;gap:2px;font-size:12px;padding:6px 2px;border-radius:12px;text-align:center}nav.main svg{width:22px;height:22px}body{padding-bottom:78px}}
+.sosbtn{background:var(--acc);color:#fff;border:0;border-radius:999px;min-height:40px;padding:8px 16px;font-weight:700;cursor:pointer}
+.sample{background:var(--warn);font-size:14px;padding:8px 0}
+.sample .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+</style>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#hem"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--sky)"/><path d="M5 19c4-5 7-5 11 0s7 5 11 0" fill="none" stroke="var(--deep)" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="11" r="3" fill="var(--acc)"/></svg>Lugnare</a>
+    <nav class="main" aria-label="Huvudmeny"><a href="#hem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span>Hem</span></a><a href="#ovningar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19 13 11"/></svg><span>Övningar</span></a><a href="#dagbok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg><span>Dagbok</span></a><a href="#matning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="m7 14 4-4 3 3 5-6"/></svg><span>Mätningar</span></a><a href="#bibliotek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></svg><span>Läs mer</span></a></nav>
+    <button class="sosbtn" id="sosOpen" type="button">Akut hjälp</button>
+  </div>
+  <div class="sample" id="sampleBar" hidden><div class="wrap"><span><b>Exempeldata.</b> Appen visas mitt i vecka 2 med påhittade anteckningar.</span><button class="btn sm" id="startReal" type="button">Börja på riktigt</button><label class="small" style="margin:0;font-weight:500;display:flex;gap:6px;align-items:center"><input type="checkbox" id="demoToggle"> Demoläge: lås upp allt</label></div></div>
+</header>
+
+<main id="app"></main>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(10,24,17,.55);display:grid;place-items:center;padding:16px}
+.sheet[hidden]{display:none}
+.sheet .box{background:var(--bg);border-radius:22px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:24px}
+.line{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line b.num{font-size:22px;white-space:nowrap}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 0 40px;font-size:14px;color:var(--mut)}
+</style>
+<div class="sheet" id="sos" hidden role="dialog" aria-modal="true" aria-labelledby="sosT">
+  <div class="box">
+    <h2 id="sosT">Behöver du hjälp nu?</h2>
+    <p>Om du har tankar på att ta ditt liv, eller mår så dåligt att du inte orkar mer, kontakta någon nu. Du behöver inte klara det här själv.</p>
+    <div class="line"><span><b>Akut fara för liv</b><br><span class="mut small">Ambulans, polis, räddningstjänst</span></span><b class="num">112</b></div>
+    <div class="line"><span><b>Psykiatrisk akutmottagning</b><br><span class="mut small">Vid planer på att ta sitt liv. Ring 1177 för närmaste.</span></span><b class="num">1177</b></div>
+    <div class="line"><span><b>Mind Självmordslinjen</b><br><span class="mut small">Telefon och chatt på mind.se</span></span><b class="num">90101</b></div>
+    <div class="line"><span><b>Hjälplinjen</b><br><span class="mut small">För dig över 18 med psykiska besvär eller i kris</span></span><b class="num">90390</b></div>
+    <div class="line"><span><b>Sjukvårdsrådgivning</b><br><span class="mut small">Råd om var du kan söka vård</span></span><b class="num">1177</b></div>
+    <p class="small mut" style="margin-top:14px">Kontrollera öppettider på respektive webbplats. Appen ersätter inte vård.</p>
+    <button class="btn pri" id="sosClose" type="button">Stäng</button>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  <p><b>Lugnare</b> är en prototyp och underlag för ett produktbygge. Den är självhjälp för lindrig till måttlig oro och ersätter inte bedömning eller behandling i vården. Allt du skriver sparas bara i den här webbläsaren.</p>
+  <p>Innan riktiga användare: klinisk granskning av legitimerad psykolog, kontroll av GAD-7 och PHQ-9 ord för ord mot de validerade svenska versionerna, utredning av MDR och GDPR.</p>
+  <button class="btn sm" id="resetAll" type="button">Radera all data</button>
+</div></footer>
+
+<style>
+.hero{background:var(--sky);position:relative}.hills{display:block;width:100%;height:64px;margin-top:-1px}.hills path{transition:none}
+.hero .wrap{padding-top:clamp(24px,4vw,44px);padding-bottom:clamp(12px,2vw,20px)}
+.route{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:26px}
+.route::before{content:"";position:absolute;left:10%;right:10%;top:27px;height:6px;border-radius:6px;background:color-mix(in srgb,var(--deep) 18%,transparent)}
+.route .fill{position:absolute;left:10%;top:27px;height:6px;border-radius:6px;background:var(--leaf);transition:width .8s ease}
+.st{position:relative;text-align:center;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:8px}
+.st .dot{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;background:var(--bg);border:3px solid color-mix(in srgb,var(--deep) 25%,transparent);box-shadow:0 4px 0 color-mix(in srgb,var(--deep) 12%,transparent)}
+.st.done .dot{background:var(--leaf);border-color:var(--leaf);color:var(--bg)}
+.st.now .dot{border-color:var(--acc);box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 22%,transparent)}
+.st.lock{opacity:.55}
+.st b{font-size:15px}.st span{font-size:13px;color:var(--mut)}
+@media(max-width:560px){.st .dot{width:44px;height:44px;font-size:15px}.route::before,.route .fill{top:19px}.st span{display:none}.st b{font-size:13px}}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;margin-top:28px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.todo{list-style:none;padding:0;margin:0}
+.todo li{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.todo li:last-child{border-bottom:0}
+.todo .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--sky);display:grid;place-items:center}
+.todo .ic svg{width:22px;height:22px}
+.todo .tx{flex:1}
+.check{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--bg);cursor:pointer;display:grid;place-items:center}
+.check.on{background:var(--leaf);border-color:var(--leaf);color:var(--bg)}
+.fig{position:relative;min-height:220px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px Nunito,sans-serif;fill:var(--mut)}
+.big{font-size:clamp(40px,6vw,60px);font-weight:800;line-height:1;letter-spacing:-.03em}
+.sec{padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(28px,4vw,48px)}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.ex{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink)}
+.ex:hover{border-color:var(--deep)}
+.ex .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.chip{min-height:38px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;font-size:14px}
+.chip[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:var(--bg)}
+.back{display:block;width:fit-content;margin-bottom:16px;font-weight:600;text-decoration:none}
+.steps{padding-left:22px}.steps li{margin-bottom:8px}
+.note{border-left:4px solid var(--acc);background:var(--warn);padding:12px 16px;border-radius:0 12px 12px 0;margin:14px 0}
+.ok{border-left-color:var(--leaf);background:color-mix(in srgb,var(--leaf) 10%,var(--bg))}
+.q{padding:14px 0;border-bottom:1px solid var(--line)}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+@media(max-width:560px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opts label{margin:0;font-weight:500;font-size:14px;border:1.5px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;text-align:center;min-height:44px;display:grid;place-items:center}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts input:checked+span{font-weight:700}
+.opts label:has(input:checked){background:var(--deep);border-color:var(--deep);color:var(--bg)}
+.opts label:has(input:focus-visible){outline:3px solid var(--acc)}
+.entry{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:start}
+.lvl{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff}
+.bars{display:grid;gap:6px}
+.brow{display:grid;grid-template-columns:96px minmax(0,1fr) 28px;gap:10px;align-items:center;font-size:14px}
+.brow>span:first-child{white-space:nowrap}.brow .tr{height:12px;border-radius:6px;background:var(--sky);overflow:hidden}
+.brow .tr i{display:block;height:100%;border-radius:6px;background:var(--deep)}
+.breath{display:grid;place-items:center;height:300px;position:relative}
+.breath .orb{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--deep) 55%,var(--bg)),var(--deep));transition:transform 4s ease-in-out;box-shadow:0 0 0 24px color-mix(in srgb,var(--deep) 10%,transparent)}
+.breath .lbl{position:absolute;bottom:10px;font-weight:700;font-size:20px}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:820px){.herogrid{grid-template-columns:minmax(0,1fr)}}
+.nextcard{background:var(--bg);border-radius:22px;padding:24px;box-shadow:0 10px 30px -12px color-mix(in srgb,var(--deep) 35%,transparent)}
+.big-btn{width:100%;justify-content:center;min-height:52px;font-size:17px}
+.pdots{display:flex;gap:8px;margin-top:14px}.pd{flex:none;width:46px;height:8px;border-radius:8px;background:color-mix(in srgb,var(--deep) 18%,transparent)}.pd.done{background:var(--leaf)}.pd.now{background:var(--acc)}
+.pbar{height:8px;border-radius:8px;background:var(--sky);margin:12px 0 4px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--leaf);border-radius:8px;transition:width .5s}
+.planlink{text-decoration:none;color:var(--ink);font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.ptype{font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;background:var(--sky);color:var(--deep)}
+.t-Logga,.t-Skriv{background:color-mix(in srgb,var(--acc) 16%,var(--bg));color:color-mix(in srgb,var(--acc) 70%,var(--ink))}.t-Mät{background:color-mix(in srgb,var(--leaf) 18%,var(--bg))}
+.struck{text-decoration:line-through;color:var(--mut)}
+.chev{font-size:26px;color:var(--mut);line-height:1}
+.intro{margin-bottom:18px;border-color:color-mix(in srgb,var(--leaf) 40%,var(--line))}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 14px}.how b{display:block}.how span{font-size:14px;color:var(--mut)}
+@media(max-width:560px){.how{grid-template-columns:minmax(0,1fr)}}
+.weeks{margin-top:18px}.wrow{display:grid;grid-template-columns:46px minmax(0,1fr);gap:14px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}.wrow .pd{margin-top:8px}
+.sosbox{background:color-mix(in srgb,var(--acc) 9%,var(--bg));border-color:color-mix(in srgb,var(--acc) 30%,var(--line))}
+.statlink{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:var(--ink)}
+.lesson{max-width:720px}
+.lesson h3{margin-top:22px}
+details{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:12px 0;background:var(--card)}
+summary{cursor:pointer;font-weight:700}
+.weekhead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+.rowbtn{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.book{display:grid;grid-template-columns:62px minmax(0,1fr);gap:16px}
+.cover{width:62px;height:86px;border-radius:6px;display:grid;place-items:end start;padding:6px;color:#fff;font-size:10px;font-weight:700;line-height:1.1}
+</style>
+
+<script>
+{
+/* ---------- data ---------- */
+const GAD=["Känt mig nervös, orolig, spänd","Inte kunnat låta bli att ängslas","Ängslats för mycket om olika saker","Haft svårt att koppla av","Varit så rastlös att det varit svårt att sitta still","Varit retlig och lättstörd","Varit rädd, som om något förfärligt skulle hända"];
+const GADO=["Inte alls","Flera dagar","Flertalet dagar","Dagligen"];
+const FUNK=["Inte alls","Lite","Mycket","Påtagligt störande"];
+const PHQ=["Lite intresse eller glädje i att göra saker","Känt dig nedstämd, deprimerad eller känt att framtiden ser hopplös ut","Svårt att somna eller sova hela natten, eller sovit för mycket","Känt dig trött eller orkeslös","Dålig aptit eller ätit för mycket","Dålig självkänsla, eller känt att du är misslyckad eller svikit dig själv eller din familj","Svårt att koncentrera dig, till exempel när du läser eller tittar på tv","Rört dig eller talat så långsamt att andra märkt det, eller varit så rastlös att du rört dig mer än vanligt","Tankar på att det vore bättre om du vore död, eller på att skada dig själv på något sätt"];
+const PHQO=["Inte alls","Flera dagar","Mer än hälften av dagarna","Nästan varje dag"];
+
+const EX=[
+{id:"andning",t:"Långsam andning",g:"kropp",sos:1,min:"3–5 min",ev:"Måttlig",tool:"breath",
+ why:"Att andas ungefär sex andetag i minuten, med längre utandning än inandning, dämpar kroppens stressreaktion. Det är en snabb hjälp i stunden, inte en behandling i sig.",
+ how:["Sitt eller ligg bekvämt. Låt axlarna sjunka och släpp magen.","Andas in genom näsan i 4 sekunder så att magen höjs.","Andas ut långsamt i 6 sekunder.","Fortsätt i 3–5 minuter. Följ cirkeln nedan."],
+ src:"Metaanalyser av andningsövningar (Fincham m.fl. 2023; Leyro m.fl. 2021). 1177: Avslappning genom andning."},
+{id:"orostid",t:"Orostid",g:"oro",min:"15–30 min/dag",ev:"Måttlig–stark",tool:"worry",
+ why:"Oron har kopplats till nästan alla stunder på dygnet. När du samlar den till en bestämd tid försvagas kopplingen, och du upptäcker att oron faktiskt går att skjuta upp.",
+ how:["Bestäm en fast tid varje dag, gärna tidig kväll och inte precis före läggdags.","När oron kommer under dagen: skriv ett stödord i appen och säg till dig själv “det tar jag på orostiden”.","Flytta uppmärksamheten tillbaka till det du gjorde. Oron får finnas i bakgrunden.","På orostiden: gå igenom listan. Sortera, problemlös det som går, stryk det som inte känns viktigt längre.","Sluta när tiden är slut, även om du inte är klar."],
+ src:"Borkovec m.fl. 1983; metaanalys Dippel m.fl. 2024; RCT vid GAD 2024."},
+{id:"sortera",t:"Praktisk eller hypotetisk oro",g:"oro",min:"2 min per oro",ev:"Stark (del av KBT vid GAD)",tool:"sort",
+ why:"Praktisk oro gäller ett verkligt problem som går att påverka nu. Hypotetisk oro gäller något som kanske aldrig händer. De hanteras olika: den första med problemlösning, den andra med acceptans och exponering.",
+ how:["Skriv oron i en mening.","Är det ett problem som finns nu?","Finns det något du kan göra åt det, helt eller delvis?","Ja på båda: problemlös. Annars: låt den vara, eller ta den till oroexponering."],
+ src:"Dugas och Robichaud, KBT inriktad på intolerans av osäkerhet. 1177: Att vara orolig."},
+{id:"problem",t:"Problemlösning",g:"oro",min:"15 min",ev:"Stark (del av KBT vid GAD)",tool:"problem",
+ why:"Vid GAD är det sällan förmågan att lösa problem som brister, utan att ingen lösning känns tillräckligt säker. Därför tränar du på att välja en lösning som är tillräckligt bra.",
+ how:["Beskriv problemet konkret.","Skriv ett realistiskt mål.","Brainstorma minst fem lösningar utan att värdera.","Välj en som är tillräckligt bra.","Bestäm första steget och när du gör det."],
+ src:"Dugas m.fl., problemlösningsträning vid GAD."},
+{id:"avslappning",t:"Tillämpad avslappning",g:"kropp",min:"15 min → 30 s",ev:"Stark",tool:"relax",
+ why:"Metoden kommer från den svenske psykologen Lars-Göran Öst. Du lär dig märka de första tecknen på spänning och slappna av på några sekunder, mitt i vardagen.",
+ how:["Vecka 1: progressiv avslappning, spänn och släpp muskelgrupp för muskelgrupp, 15 min två gånger om dagen.","Vecka 2: bara släpp, utan att spänna först, 5–7 min.","Vecka 3: betingad avslappning, tänk ordet “slappna av” på varje utandning.","Vecka 4: snabbavslappning på 30 sekunder, 15–20 gånger om dagen, och när du märker tidiga tecken."],
+ src:"Öst; Borkovec och Costello 1993; Hayes-Skelton m.fl. 2013."},
+{id:"snabb",t:"Snabbavslappning 30 sekunder",g:"kropp",sos:1,min:"30 s",ev:"Stark (sista steget i tillämpad avslappning)",tool:"quick",
+ why:"Det sista steget i tillämpad avslappning. Använd den när du märker att kroppen spänner sig, och gör sedan det du skulle göra.",
+ how:["Tre lugna andetag.","Tänk ordet “slappna av” på utandningen.","Sök igenom kroppen och släpp spänningar.","Fortsätt med det du skulle göra."],src:"Öst, tillämpad avslappning."},
+{id:"osakerhet",t:"Osäkerhetsträning",g:"exp",min:"1–2 experiment/dag",ev:"Stark (del av KBT vid GAD)",tool:"uncert",
+ why:"Kontrollfrågor, dubbelkollar och överplanering ger lugn för stunden men gör osäkerhet svårare att tåla. Genom små experiment lär du dig att ovisshet går att hantera.",
+ how:["Lista vad du gör för att slippa osäkerhet.","Rangordna från lätt till svårt.","Välj ett lätt experiment och skriv vad du tror händer.","Gör det utan säkerhetsbeteendet.","Skriv efteråt vad som faktiskt hände."],
+ src:"Dugas m.fl.; Psykporten: Att stå ut med osäkerhet. 1177: GAD."},
+{id:"exponering",t:"Skriven oroexponering",g:"exp",min:"20–30 min",ev:"Stark",tool:"expo",
+ why:"Oro i ord är ett sätt att slippa möta de bilder man är rädd för. När du stannar i det värsta scenariot minskar obehaget av sig självt och du lär dig att du står ut.",
+ how:["Välj en hypotetisk oro som återkommer.","Skriv det värsta scenariot i jag-form och presens, med detaljer.","Skatta obehaget 0–10.","Läs långsamt och stanna i känslan. Försök inte lugna dig.","Läs om tills obehaget sjunkit till ungefär hälften. Upprepa dagligen."],
+ warn:"Gör inte övningen själv om du har självmordstankar, trauma kopplat till scenariot eller svår nedstämdhet. Ta den då med en behandlare.",
+ src:"Hoyer m.fl. 2009; Dugas m.fl."},
+{id:"mindfulness",t:"Närvarotid: andningsankare",g:"nar",min:"5–20 min",ev:"Stark",tool:"timer",
+ why:"Oro handlar om framtiden. Här tränar du att låta tankar komma och gå utan att följa med dem. Målet är inte att bli lugn utan att märka och släppa taget.",
+ how:["Sitt bekvämt, blunda eller vila blicken.","Följ andetaget där du känner det tydligast.","När tankarna vandrar: märk vart de gick och gå vänligt tillbaka.","Varje gång du märker att du vandrat är en repetition, inget misslyckande."],
+ src:"Roemer och Orsillo 2008; Hoge m.fl. 2023; Dahlin m.fl. 2016."},
+{id:"att",t:"Uppmärksamhetsträning",g:"nar",min:"12 min",ev:"Måttlig",tool:"timer",
+ why:"Från metakognitiv terapi. Du tränar att flytta uppmärksamheten med ljud, så att du märker att du kan styra den. Det är inte distraktion och inte avslappning.",
+ how:["Fäst blicken på en punkt.","5 min: lyssna på ett ljud i taget och byt.","5 min: växla snabbt mellan ljuden.","2 min: försök höra alla samtidigt.","Låt oron vara bakgrundsljud."],
+ src:"Wells; Fergus m.fl. 2018."},
+{id:"avskild",t:"Låt tanken passera",g:"nar",sos:1,min:"2 min",ev:"Måttlig",tool:"",
+ why:"Märk en orostanke och låt den vara, utan att analysera, diskutera eller trycka bort den.",
+ how:["Märk: “nu kommer tanken att …”","Se den som ett moln som driver förbi. Du är himlen.","Eller som ett tåg på en perrong. Du behöver inte kliva på.","Gör ingenting med tanken. Fortsätt med det du gjorde."],
+ src:"Wells, avskild medvetenhet."},
+{id:"defusion",t:"Jag har tanken att …",g:"tanke",min:"2–5 min",ev:"Måttlig",tool:"defuse",
+ why:"När en tanke känns som en sanning styr den. Genom att se den som en tanke får du avstånd utan att behöva bråka med den.",
+ how:["Skriv en återkommande orostanke.","Lägg till “Jag har tanken att …” och sedan “Jag märker att jag har tanken att …”.","Ge oron ett namn, till exempel “katastrofradion”."],
+ src:"ACT och acceptansbaserad beteendeterapi vid GAD."},
+{id:"nytta",t:"Hjälper oron dig?",g:"tanke",min:"15 min",ev:"Måttlig",tool:"",
+ why:"Många tror att oron förbereder, skyddar eller visar att man bryr sig. De föreställningarna sätter igång oron. Här granskar du dem.",
+ how:["Skriv: “Om jag oroar mig …”","Vilka bevis har du för och emot?","Vad kostar oron i sömn, energi och närvaro?","Testa: oroa dig mindre en dag och mer nästa. Var du bättre förberedd dagen du oroade dig mer?"],
+ src:"Dugas; Wells."},
+{id:"varden",t:"Värderade handlingar",g:"tanke",min:"1 handling/dag",ev:"Stark (del av acceptansbaserad KBT)",tool:"",
+ why:"Oron får vardagen att krympa. Här gör du medvetet små saker som är viktiga för dig, med oron som sällskap.",
+ how:["Välj ett livsområde: relationer, arbete, hälsa eller fritid.","Hur vill du vara där?","Vad har du slutat göra på grund av oron?","Välj en liten handling idag och gör den."],
+ src:"Roemer och Orsillo; Hayes-Skelton m.fl. 2013."},
+{id:"jordning",t:"Jordning 5-4-3-2-1",g:"kropp",sos:1,min:"2–3 min",ev:"Begränsad",tool:"ground",
+ why:"Flyttar uppmärksamheten från tankarna till sinnena. Bra i stunden när ångesten är stark, men ingen behandling.",
+ how:["5 saker du ser","4 saker du känner med kroppen","3 ljud du hör","2 dofter","1 smak"],src:"Klinisk praxis, inga egna RCT:er."},
+{id:"rorelse",t:"Rörelse",g:"kropp",min:"30 min, 3–5 ggr/v",ev:"Stark som komplement",tool:"",
+ why:"Fysisk aktivitet minskar ångest med medelstor effekt. Den ersätter inte KBT, men förstärker den. Hög puls och svettningar blir dessutom en mild exponering för kroppskänslor som liknar ångest.",
+ how:["30 minuter rask promenad, cykling eller simning.","3–5 gånger i veckan. En promenad om dagen räcker långt.","Notera i dagboken hur oron var före och efter."],src:"Singh m.fl. 2023; 1177."}
+];
+const GRP={oro:"Oro och grubbel",kropp:"Kropp och andning",nar:"Närvaro",exp:"Exponering",tanke:"Tankar och värderingar"};
+
+const WEEKS=[
+{n:1,t:"Förstå din oro",goal:"Du förstår hur oro fungerar och börjar se din egen.",
+ ex:["andning","avslappning"],
+ tasks:["Logga oro i dagboken minst en gång om dagen","Progressiv avslappning, 15 min, fem dagar","Gör veckans GAD-7"],
+ L:[{t:"Oro, ångest och GAD",min:6,body:`
+<p>Alla oroar sig. Oro är hjärnans försök att förbereda oss på det som kan gå fel, och ibland hjälper den. Vid generaliserat ångestsyndrom, GAD, har oron blivit ihållande och svår att stänga av. Den hoppar från ämne till ämne: jobbet på morgonen, någons hälsa vid lunch, ekonomin på kvällen.</p>
+<p>Om du känner igen dig är du långt ifrån ensam. Ungefär var tjugonde person får GAD någon gång. Många har inte ens tänkt på det som ångest, utan bara som att de "alltid varit oroliga av sig".</p>
+<h3>Oro märks på tre sätt</h3>
+<p><b>I tankarna:</b> "tänk om", katastrofbilder, svårt att koncentrera sig.<br><b>I kroppen:</b> spända axlar, trötthet, ytlig sömn, orolig mage.<br><b>I det du gör:</b> dubbelkollar, frågar om allt är okej, planerar in i minsta detalj, skjuter upp.</p>
+<p>Det sista är viktigast för det här programmet. Det du gör för att dämpa oron ger lättnad direkt, men lär hjärnan att du inte klarar ovisshet. Därför håller det oron vid liv.</p>
+<details><summary>Fördjupning: diagnosen GAD</summary><p>För diagnos ska den överdrivna oron ha funnits större delen av dagarna i minst sex månader, vara svår att kontrollera och påverka vardagen. Diagnosen ställs av läkare eller psykolog. Det här programmet kräver ingen diagnos.</p></details>`},
+ {t:"Varför oron stannar kvar",min:7,body:`
+<p>Forskningen pekar på några saker som gör att oro fastnar.</p>
+<h3>1. Svårt att stå ut med osäkerhet</h3><p>Om det känns outhärdligt att inte veta, blir oron ett sätt att försöka få visshet. Men framtiden går aldrig att veta säkert, så oron tar aldrig slut.</p>
+<h3>2. Tron att oron hjälper</h3><p>"Om jag oroar mig är jag förberedd." "Om jag slutar oroa mig bryr jag mig inte." Sådana tankar sätter igång oron.</p>
+<h3>3. Tron att oron är okontrollerbar</h3><p>Om du tror att oron inte går att styra, börjar du oroa dig över oron. Det här programmet visar dig att den går att skjuta upp.</p>
+<h3>4. Att undvika</h3><p>Oro sker mest i ord. Det dämpar känslan för stunden, men du möter aldrig det du är rädd för fullt ut.</p>
+<div class="note ok"><b>Veckans uppgift:</b> Logga oron i dagboken när den kommer. Skriv vad den handlar om, hur stark den är och vad du gjorde. Du behöver inte ändra något än, bara se.</div>`}]},
+{n:2,t:"Sortera och skjut upp",goal:"Du skiljer på praktisk och hypotetisk oro och har en daglig orostid.",
+ ex:["sortera","orostid","problem"],
+ tasks:["Orostid 15–20 min varje dag","Märk varje dagboksrad praktisk eller hypotetisk","Problemlös en praktisk oro","Avslappning: bara släpp, 5–7 min"],
+ L:[{t:"Två sorters oro",min:5,body:`
+<p>All oro är inte likadan. Att skilja på två sorter gör stor skillnad.</p>
+<p><b>Praktisk oro</b> gäller ett problem som finns nu och som du kan påverka. Räkningen som ska betalas. Mejlet som ska skickas. Här hjälper problemlösning.</p>
+<p><b>Hypotetisk oro</b> gäller något som inte har hänt och kanske aldrig händer. "Tänk om jag blir sjuk." "Tänk om de är arga på mig." Här hjälper inte problemlösning, hur mycket du än tänker. Det som hjälper är att öva på att stå ut med ovissheten.</p>
+<p>Fråga dig: finns problemet nu? Kan jag göra något åt det? Ja på båda: praktisk. Annars: hypotetisk.</p>
+<div class="note ok">Prova verktyget <a href="#ov-sortera">Praktisk eller hypotetisk oro</a> på något som oroar dig idag.</div>`},
+ {t:"Orostid",min:6,body:`
+<p>Du har säkert fått höra att du ska "sluta oroa dig". Det fungerar inte. Men du kan <b>skjuta upp</b> oron.</p>
+<p>Välj en fast tid, 15–20 minuter varje dag. När oron kommer under dagen skriver du ett stödord och säger "det tar jag sen". Sedan går du tillbaka till det du gjorde. Oron får finnas i bakgrunden, du bara låter bli att gå in i den.</p>
+<p>På orostiden går du igenom listan. Ofta har mycket redan tappat sin laddning. Det som är praktiskt problemlöser du.</p>
+<p>Det här är ett experiment. Många upptäcker att oron faktiskt går att skjuta upp, och det i sig minskar tron att den är okontrollerbar.</p>
+<div class="note ok">Ställ in din tid i <a href="#ov-orostid">Orostid</a>. I dagboken kan du skjuta upp en oro med ett tryck.</div>`}]},
+{n:3,t:"Leva med osäkerhet",goal:"Du minskar dina säkerhetsbeteenden och möter oron i stället för att fly.",
+ ex:["osakerhet","exponering","defusion"],
+ tasks:["Ett osäkerhetsexperiment om dagen","Skriven oroexponering 2–3 gånger","Betingad avslappning"],
+ L:[{t:"Ovisshet går att träna",min:6,body:`
+<p>Att tåla osäkerhet är som en muskel. Den växer när du använder den, och den krymper när du alltid söker visshet.</p>
+<p>Se efter vad du gör för att slippa ovisshet. Kanske läser du mejl tre gånger innan du skickar, frågar din partner om allt är okej, googlar symtom eller läser alla recensioner innan du bokar.</p>
+<p>Varje gång ger det lugn en stund. Men det lär också hjärnan att du inte klarar att inte veta.</p>
+<h3>Så gör du</h3><p>Lista dina säkerhetsbeteenden. Rangordna dem från lätt till svårt. Börja med det lättaste: släpp det en gång, och skriv vad du tror ska hända och vad som faktiskt hände.</p>
+<div class="note ok">Logga ditt första experiment i <a href="#ov-osakerhet">Osäkerhetsträning</a>.</div>`},
+ {t:"Möt det värsta",min:7,body:`
+<p>Hypotetisk oro hoppar från "tänk om" till "tänk om", utan att stanna. Det är ett sätt att slippa känna rädslan fullt ut. Därför försvinner den aldrig.</p>
+<p>I skriven oroexponering gör du tvärtom. Du skriver ner det värsta scenariot, som om det händer nu, och läser det tills obehaget sjunker av sig självt. Det låter jobbigt, och det är det första gångerna. Men obehaget minskar, både under övningen och från dag till dag.</p>
+<p>Försök inte lugna dig under tiden. "Det händer säkert inte" är också ett sätt att undvika.</p>
+<div class="note"><b>Viktigt:</b> Gör inte övningen själv om scenariot handlar om ett trauma, om du har självmordstankar eller mår mycket dåligt. Prata då med vården.</div>`}]},
+{n:4,t:"Livet bortom oron",goal:"Du lägger tiden på det som är viktigt och har en plan för bakslag.",
+ ex:["varden","snabb"],
+ tasks:["Två värderade handlingar","Skriv din verktygslåda och dina varningstecken","Gör GAD-7 och PHQ-9 igen"],
+ L:[{t:"Gör mer av det som betyder något",min:5,body:`
+<p>Oron tar tid och plats. Ofta har man slutat med saker: tackat nej, skjutit upp, låtit bli. Nu är det dags att ta tillbaka lite av det.</p>
+<p>Tänk på ett område i livet som är viktigt för dig. Hur vill du vara där? Välj en liten handling i den riktningen och gör den, med oron som sällskap. Oron behöver inte försvinna först.</p>`},
+ {t:"Din plan framåt",min:6,body:`
+<p>Oro kommer tillbaka ibland. Det är normalt och betyder inte att du har misslyckats. Det som spelar roll är att du känner igen tecknen och vet vad du ska göra.</p>
+<p>Skriv din plan här nedan: vilka verktyg hjälpte mest, och vilka tidiga tecken visar att oron tar mer plats igen?</p>
+<div id="planBox"></div>
+<p>Om oron är lika stark eller starkare efter programmet: kontakta din vårdcentral. Det finns behandling som hjälper, med stöd av en behandlare.</p>`}]}
+];
+
+const BOOKS=[
+{t:"Orosboken",a:"Erik Andersson och Tove Wahlund",c:"#2d6a4f",d:"Två forskande psykologer vid Karolinska institutet sammanfattar de bästa sätten att hantera oro. Bygger på ett vetenskapligt utvärderat självhjälpsprogram.",w:"Vecka 1–4"},
+{t:"Hantera oro och ovisshet med KBT",a:"Melisa Robichaud och Michel J. Dugas",c:"#4f8a7a",d:"Arbetsbok vid GAD från forskarna bakom KBT inriktad på osäkerhet. Natur & Kultur 2018.",w:"Vecka 2–3"},
+{t:"Släpp ångesten, fånga livet",a:"Pia Callesen",c:"#c8774f",d:"Lättläst introduktion till metakognitiv terapi vid oro och ängslan. Passar ihop med orostid och uppmärksamhetsträning.",w:"Vecka 2–3"},
+{t:"Lev mer, tänk mindre",a:"Pia Callesen",c:"#5a4b8a",d:"Om grubbel och nedstämdhet med metakognitiv terapi. Tipsad av psykolog. För dig som också känner igen dig i nedstämdhet.",w:"Grubbel"}
+];
+const LINKS=[
+["1177: Generaliserat ångestsyndrom","https://www.1177.se/Stockholm/sjukdomar--besvar/psykiska-sjukdomar-och-besvar/angest/generaliserat-angestsyndrom---gad/","Fakta, egenvård och när du ska söka vård."],
+["1177: Att vara orolig","https://www.1177.se/Stockholm/liv--halsa/psykisk-halsa/att-vara-orolig/","Övning för att sortera påverkbar och icke påverkbar oro."],
+["1177: Avslappning för hela kroppen","https://www.1177.se/Stockholm/liv--halsa/stresshantering-och-somn/avslappning-for-hela-kroppen/","Ljudövningar på 2–15 minuter."],
+["1177: KBT via nätet","https://www.1177.se/stockholm/om-1177/nar-du-loggar-in-pa-1177.se/det-har-kan-du-gora-nar-du-loggat-in/stod-och-behandling-via-natet/kbt-via-natet/","Internetbehandling med behandlarstöd via vården."],
+["Psykporten: Egenvårdsprogram för ångest","https://www.mielenterveystalo.fi/sv/egenvard/egenvardsprogrammet-angest","Finskt-svenskt egenvårdsprogram med övningar och ljud."],
+["Mind: Övningar och verktyg","https://mind.se/stod-kunskap/ovningar-verktyg/","Korta övningar och Självmordslinjen."]
+];
+const SRC=[
+["Borkovec m.fl. 1983, orostid","https://pubmed.ncbi.nlm.nih.gov/6615390/"],
+["Dippel m.fl. 2024, metaanalys orostid","https://scholarlypublications.universiteitleiden.nl/access/item%3A4105123/download"],
+["Dugas m.fl. 2010, KBT vs tillämpad avslappning","https://pmc.ncbi.nlm.nih.gov/articles/PMC2896392"],
+["Roemer m.fl. 2008, acceptansbaserad KBT vid GAD","https://pmc.ncbi.nlm.nih.gov/articles/PMC2596727"],
+["Hayes-Skelton m.fl. 2013","https://pmc.ncbi.nlm.nih.gov/articles/PMC3783580"],
+["Dahlin m.fl. 2016, internetbehandling vid GAD","https://contextualscience.org/node/41178"],
+["Hoge m.fl. 2023, MBSR vs escitalopram","https://pmc.ncbi.nlm.nih.gov/articles/PMC9647561/"],
+["Eilert m.fl. 2021, metaanalys internet-KBT vid GAD","https://pmc.ncbi.nlm.nih.gov/articles/PMC7894171"],
+["Spitzer m.fl. 2006, GAD-7","https://pubmed.ncbi.nlm.nih.gov/16717171/"],
+["Socialstyrelsen, nationella riktlinjer","https://www.socialstyrelsen.se/contentassets/5e4ef79d53d34793b4119029c1253bff/2021-4-7339.pdf"]
+];
+
+/* ---------- state ---------- */
+const KEY="lugnare.v1";
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const addD=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const today=()=>ymd(new Date());
+const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+const DAYS=["sön","mån","tis","ons","tor","fre","lör"],MON=["jan","feb","mar","apr","maj","jun","jul","aug","sep","okt","nov","dec"];
+const fmt=s=>{const d=parse(s);return DAYS[d.getDay()]+" "+d.getDate()+" "+MON[d.getMonth()]};
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+
+function sample(){
+  const t=today(),s=addD(t,-9);
+  const ts=(o,h)=>{const d=parse(addD(t,o));d.setHours(h,15);return d.getTime()};
+  return {v:1,sample:true,demo:false,started:true,startDate:s,goal:"Kunna somna utan att gå igenom morgondagen i huvudet",worryTime:"18:00",
+   gad:[{d:s,s:[2,3,2,2,1,2,2],f:2},{d:addD(t,-2),s:[2,2,2,1,1,1,2],f:1}],
+   phq:[{d:s,s:[1,1,2,2,1,1,1,0,0]}],
+   lessons:{"1-0":1,"1-1":1,"2-0":1},
+   tasks:{"1-0":1,"1-1":1,"1-2":1,"2-1":1},
+   log:[
+    {id:uid(),t:ts(-6,8),lvl:7,topic:"Chefen svarade kort på mitt mejl. Är hon missnöjd?",kind:"hypotetisk",did:"Läste om mejlet fyra gånger",parked:false,done:true},
+    {id:uid(),t:ts(-4,21),lvl:6,topic:"Räkningen för bilen förfaller fredag",kind:"praktisk",did:"Ältade i sängen",parked:false,done:true},
+    {id:uid(),t:ts(-2,13),lvl:5,topic:"Mamma lät trött i telefon",kind:"hypotetisk",did:"Sköt upp till orostiden",parked:true,done:true},
+    {id:uid(),t:ts(-1,10),lvl:4,topic:"Presentationen på torsdag",kind:"praktisk",did:"Gjorde en plan med tre steg",parked:false,done:true},
+    {id:uid(),t:ts(0,9),lvl:5,topic:"Tänk om jag har glömt något inför resan",kind:"hypotetisk",did:"",parked:true,done:false}],
+   exp:[{id:uid(),t:ts(-1,16),sit:"Skicka mejl till kund",drop:"Läsa igenom tre gånger",pred:"Kunden märker ett fel och blir irriterad",conf:70,res:"Inget hände. Kunden svarade tack.",after:20}],
+   expo:[],sessions:[{d:addD(t,-3),n:3},{d:addD(t,-1),n:2}],plan:{tools:"",signs:""}}
+}
+function fresh(){return {v:1,sample:false,demo:false,started:false,startDate:null,goal:"",worryTime:"18:00",gad:[],phq:[],lessons:{},tasks:{},log:[],exp:[],expo:[],sessions:[],plan:{tools:"",signs:""}}}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
+if(!S||S.v!==1)S=sample();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- logic ---------- */
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const gadLvl=n=>n<5?["Obetydlig","#22805f"]:n<10?["Lindrig","#6a9a4f"]:n<15?["Måttlig","#d9902b"]:["Svår","#c8442a"];
+const lastGad=()=>S.gad[S.gad.length-1];
+const nextGad=()=>{const l=lastGad();return l?addD(l.d,7):today()};
+const gadOpen=()=>S.demo||!lastGad()||diff(today(),nextGad())<=0;
+const weekUnlock=n=>n===1?S.startDate:addD(S.startDate,(n-1)*7);
+const weekOpen=n=>{if(!S.started)return false;if(S.demo||n===1)return true;const prev=WEEKS[n-2];const read=prev.L.every((_,i)=>S.lessons[(n-1)+"-"+i]);return read&&diff(today(),weekUnlock(n))<=0};
+const curWeek=()=>{let c=1;for(let n=1;n<=4;n++)if(weekOpen(n))c=n;return c};
+const weekDone=n=>WEEKS[n-1].L.every((_,i)=>S.lessons[n+"-"+i]);
+const lvlCol=v=>v<=3?"#22805f":v<=6?"#d9902b":"#c8442a";
+function risk(){
+  const out=[];const l=lastGad();const p=S.phq[S.phq.length-1];
+  if(p&&p.s[8]>0)out.push({hi:1,t:"Du har svarat att du haft tankar på att det vore bättre att vara död eller att skada dig. Prata med någon om det. Ring 1177 eller Självmordslinjen 90101. Vid akut fara: 112."});
+  if(l&&sum(l.s)>=15)out.push({t:"Din senaste GAD-7 visar svår ångest. Kontakta vårdcentralen för en bedömning. Programmet kan vara ett komplement."});
+  else if(l&&(sum(l.s)>=10||l.f>=2))out.push({t:"Din oro påverkar vardagen märkbart. Det kan vara bra att också kontakta vårdcentralen för en bedömning."});
+  const g=S.gad.slice(-3).map(x=>sum(x.s));if(g.length===3&&g[0]<g[1]&&g[1]<g[2])out.push({t:"Din GAD-7 har ökat tre gånger i rad. Kontakta vården om det inte vänder."});
+  return out
+}
+
+/* ---------- views ---------- */
+const HILLS='<svg class="hills" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C150 6 300 6 450 24S750 48 900 26 1100 8 1200 20V64H0z" fill="color-mix(in srgb,var(--leaf) 35%,var(--sky))"/><path d="M0 44C200 26 380 30 560 44S900 60 1200 38V64H0z" fill="color-mix(in srgb,var(--leaf) 60%,var(--sky))"/><path d="M0 56C260 46 520 50 760 58S1050 60 1200 54V64H0z" fill="var(--bg)"/></svg>';
+const $=s=>document.querySelector(s);
+const app=$("#app");
+let exFilter="alla";
+const IC={
+ log:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--deep)" stroke-width="2" stroke-linecap="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg>',
+ time:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--deep)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>',
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--deep)" stroke-width="2" stroke-linecap="round"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></svg>',
+ test:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--deep)" stroke-width="2" stroke-linecap="round"><path d="M9 4h6v3H9zM6 6h12v15H6z"/><path d="m9 13 2 2 4-4"/></svg>',
+ leaf:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--deep)" stroke-width="2" stroke-linecap="round"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19 13 11"/></svg>'
+};
+function routeHTML(){
+  const cw=curWeek();let done=S.started?1:0;for(let n=1;n<=4;n++)if(weekDone(n))done=n+1;
+  const pct=Math.min(done,4)/4*80;
+  const st=[{k:"Start",s:S.started?"Klar":"Idag",h:"#start",d:S.started,now:!S.started}].concat(WEEKS.map(w=>({k:"V"+w.n,s:w.t,h:"#hem",d:weekDone(w.n),now:S.started&&w.n===cw&&!weekDone(w.n),lock:!weekOpen(w.n)})));
+  return `<div class="route" aria-label="Din väg genom programmet"><span class="fill" style="width:${pct}%"></span>${st.map((x,i)=>`<a class="st ${x.d?"done":""} ${x.now?"now":""} ${x.lock?"lock":""}" href="${x.h}"><span class="dot">${x.d?"✓":i===0?"0":i}</span><b>${x.k}</b><span>${esc(x.s)}</span></a>`).join("")}</div>`
+}
+const TL={1:[["Logga","#dagbok"],["Öva","#ov-avslappning"],["Mät","#matning"]],2:[["Öva","#ov-orostid"],["Logga","#dagbok"],["Öva","#ov-problem"],["Öva","#ov-avslappning"]],3:[["Öva","#ov-osakerhet"],["Öva","#ov-exponering"],["Öva","#ov-avslappning"]],4:[["Öva","#ov-varden"],["Skriv","#v4-l1"],["Mät","#matning"]]};
+const WHEN={andning:"kroppen är spänd eller hjärtat slår fort",orostid:"oron följer med dig hela dagen",sortera:"du inte vet om du kan göra något åt oron",problem:"det finns ett verkligt problem att lösa",avslappning:"du vill lära kroppen att slappna av",snabb:"du märker att du spänner dig",osakerhet:"du dubbelkollar eller frågar om och om igen",exponering:"samma katastroftanke kommer tillbaka",mindfulness:"tankarna drar iväg till framtiden",att:"oron styr var din uppmärksamhet hamnar",avskild:"en tanke har fastnat",defusion:"en tanke känns som sanning",nytta:"du tror att oron hjälper dig",varden:"oron gör att du slutar med saker",jordning:"ångesten är stark just nu",rorelse:"du är rastlös eller spänd i kroppen"};
+function plan(n){const w=WEEKS[n-1];const it=w.L.map((l,i)=>({type:"Läs",t:l.t,s:l.min+" min",h:`#v${n}-l${i}`,done:!!S.lessons[n+"-"+i]}));w.tasks.forEach((t,i)=>{const k=n+"-"+i;it.push({type:TL[n][i][0],t,h:TL[n][i][1],done:!!S.tasks[k],k})});return it}
+function nextStep(){
+  const cw=curWeek(),w=WEEKS[cw-1];
+  const r=risk().find(x=>x.hi);if(r)return {t:"Prata med någon",s:"Du har svarat att du haft tankar på att det vore bättre att vara död. Det finns hjälp dygnet runt.",b:"Visa stödlinjer",sos:1};
+  const li=w.L.findIndex((_,i)=>!S.lessons[cw+"-"+i]);
+  if(li>=0)return {t:w.L[li].t,s:`Veckans ${li?"andra":"första"} lektion. Tar ungefär ${w.L[li].min} minuter.`,b:"Läs lektionen",h:`#v${cw}-l${li}`};
+  if(lastGad()&&gadOpen())return {t:"Veckans GAD-7",s:"Sju korta frågor om hur du mått. Så ser du om det blir bättre.",b:"Gör testet",h:"#matning"};
+  if(!S.log.some(l=>ymd(new Date(l.t))===today()))return {t:"Hur är oron idag?",s:"Skriv en rad i dagboken. Det tar en halv minut.",b:"Öppna dagboken",h:"#dagbok"};
+  if(cw>=2&&!S.sessions.some(x=>x.d===today()))return {t:`Orostid kl ${S.worryTime}`,s:"Gå igenom det du har skjutit upp under dagen. 20 minuter.",b:"Till orostiden",h:"#ov-orostid"};
+  const p=plan(cw).find(x=>!x.done);if(p)return {t:p.t,s:"Nästa sak i veckans plan.",b:"Sätt igång",h:p.h};
+  return {t:"Du är klar för idag",s:"Bra jobbat. Om oron kommer: prova en övning för stunden.",b:"Se övningar",h:"#ovningar"}
+}
+function vHem(){
+  if(!S.started)return vStart();
+  const cw=curWeek(),w=WEEKS[cw-1],ns=nextStep(),P=plan(cw),done=P.filter(x=>x.done).length,l=lastGad();
+  const dots=[1,2,3,4].map(n=>`<span class="pd ${weekDone(n)?"done":n===cw?"now":""}" title="Vecka ${n}"></span>`).join("");
+  const rs=risk().filter(x=>!x.hi);
+  const g2=S.gad.length>1?sum(S.gad[S.gad.length-1].s)-sum(S.gad[S.gad.length-2].s):null;
+  return `<section class="hero"><div class="wrap herogrid">
+   <div><span class="tag" style="background:var(--bg)">Vecka ${cw} av 4</span><h1 style="margin-top:12px">${esc(w.t)}</h1><p class="mut" style="font-size:18px">${esc(w.goal)}</p><div class="pdots" aria-label="Vecka ${cw} av 4">${dots}</div></div>
+   <div class="nextcard"><span class="small mut" style="font-weight:700">Ditt nästa steg</span><h2 style="margin:6px 0">${esc(ns.t)}</h2><p class="mut" style="margin-bottom:16px">${esc(ns.s)}</p>${ns.sos?`<button class="btn acc big-btn" data-sos type="button">${ns.b}</button>`:`<a class="btn pri big-btn" href="${ns.h}">${ns.b} →</a>`}</div>
+  </div>${HILLS}</section>
+  <div class="wrap"><div class="grid2" style="margin-top:8px">
+   <div>
+    ${S.introHidden?"":`<div class="card intro"><h3>Så fungerar Lugnare</h3><div class="how"><div><b>1. Lär dig</b><span>Två korta lektioner i veckan, i fyra veckor.</span></div><div><b>2. Öva</b><span>Övningarna är dina verktyg. Använd dem varje dag.</span></div><div><b>3. Följ upp</b><span>Dagboken och en kort mätning i veckan visar hur det går.</span></div></div><button class="btn sm" id="introOk" type="button">Jag förstår</button></div>`}
+    ${rs.map(r=>`<div class="note">${esc(r.t)}</div>`).join("")}
+    <div class="card"><div class="weekhead"><h2 style="margin:0">Veckans plan</h2><span class="small mut">${done} av ${P.length} klara</span></div>
+     <div class="pbar"><i style="width:${P.length?done/P.length*100:0}%"></i></div>
+     <ul class="todo">${P.map(x=>`<li>${x.k?`<button class="check ${x.done?"on":""}" data-task="${x.k}" type="button" aria-pressed="${x.done}" aria-label="Markera ${esc(x.t)} som klar">${x.done?"✓":""}</button>`:`<span class="check ${x.done?"on":""}" aria-hidden="true">${x.done?"✓":""}</span>`}<a class="tx planlink" href="${x.h}"><span class="ptype t-${x.type}">${x.type}</span><span class="${x.done?"struck":""}">${esc(x.t)}</span>${x.s?`<span class="small mut"> · ${x.s}</span>`:""}</a><span class="chev" aria-hidden="true">›</span></li>`).join("")}</ul>
+    </div>
+    <details class="weeks"><summary>Alla fyra veckorna</summary>${WEEKS.map(x=>`<div class="wrow"><span class="pd ${weekDone(x.n)?"done":x.n===cw?"now":""}"></span><div><b>Vecka ${x.n}: ${esc(x.t)}</b><br><span class="small mut">${weekDone(x.n)?"Klar":weekOpen(x.n)?"Pågår":"Öppnas "+fmt(weekUnlock(x.n))+(x.n>1&&!weekDone(x.n-1)?", när vecka "+(x.n-1)+" är läst":"")}</span>${weekOpen(x.n)?`<div class="rowbtn" style="margin-top:6px">${x.L.map((L,i)=>`<a class="btn sm" href="#v${x.n}-l${i}">${esc(L.t)}</a>`).join("")}</div>`:""}</div></div>`).join("")}</details>
+   </div>
+   <div>
+    <div class="card"><h3>Hur stark är oron just nu?</h3>
+     <input type="range" min="0" max="10" value="5" id="qLvl" aria-label="Oro 0 till 10"><div style="display:flex;justify-content:space-between" class="small mut"><span>0 ingen</span><b id="qOut" style="color:var(--ink);font-size:18px">5</b><span>10 värsta</span></div>
+     <input type="text" id="qTopic" placeholder="Vad handlar den om? (frivilligt)" style="margin-top:10px">
+     <div class="rowbtn"><button class="btn pri" id="qSave" type="button">Spara</button>${cw>=2?'<button class="btn" id="qPark" type="button">Skjut upp till orostiden</button>':""}</div>
+     <p class="small mut" id="qMsg" style="margin:8px 0 0"></p></div>
+    <div class="card sosbox" style="margin-top:18px"><h3>Jobbigt just nu?</h3><p class="small mut">Korta övningar som hjälper i stunden.</p><div class="rowbtn">${EX.filter(e=>e.sos).map(e=>`<a class="btn sm" href="#ov-${e.id}">${esc(e.t)}</a>`).join("")}</div></div>
+    ${l?`<a class="card statlink" href="#matning" style="margin-top:18px"><div><span class="small mut">Senaste GAD-7, ${fmt(l.d)}</span><div style="display:flex;align-items:baseline;gap:10px"><span class="big">${sum(l.s)}</span><b>${gadLvl(sum(l.s))[0]} ångest</b></div>${g2!==null?`<span class="small">${g2<0?"↓ "+(-g2)+" sedan förra gången":g2>0?"↑ "+g2+" sedan förra gången":"Oförändrat"}</span>`:""}</div><span class="chev">›</span></a>`:""}
+    ${S.goal?`<div class="card" style="margin-top:18px"><span class="small mut">Ditt mål efter fyra veckor</span><p style="font-weight:700;margin:4px 0 0">${esc(S.goal)}</p></div>`:""}
+   </div></div></div>`
+}
+let ob={step:0,gad:[],f:null,phq:[]};
+function qList(items,opts,name,vals){return items.map((q,i)=>`<div class="q"><b>${i+1}. ${esc(q)}</b><div class="opts">${opts.map((o,j)=>`<label><input type="radio" name="${name}${i}" value="${j}" ${vals[i]===j?"checked":""}><span>${esc(o)}</span></label>`).join("")}</div></div>`).join("")}
+function vStart(){
+  const s=ob.step;
+  let body="";
+  if(s===0)body=`<h1>Välkommen till Lugnare</h1>
+   <p style="font-size:18px">Ett program på fyra veckor för dig som oroar dig mycket. Korta lektioner, övningar som har stöd i forskningen och en dagbok som hjälper dig se mönster.</p>
+   <div class="card" style="margin:18px 0"><h3>Vad appen är, och inte är</h3><ul class="steps"><li>Självhjälp för lindrig till måttlig oro och ångest, byggd på KBT.</li><li>Inte vård, och ingen diagnos. Den ersätter inte en behandlare.</li><li>Inte för akuta lägen. Har du tankar på att ta ditt liv: ring 112 eller Självmordslinjen 90101.</li><li>Det du skriver sparas bara i din webbläsare.</li></ul></div>
+   <p>Först några frågor om hur du mår, så att du vet var du börjar. Det tar ungefär tre minuter.</p>
+   <div class="rowbtn"><button class="btn pri big-btn" style="width:auto" data-ob="1" type="button">Börja</button></div>`;
+  if(s===1)body=`<span class="tag">Steg 1 av 3</span><h2 style="margin-top:10px">Ångest och oro: GAD-7</h2><p>Har du under de senaste två veckorna besvärats av något av detta?</p><form id="obGad">${qList(GAD,GADO,"g",ob.gad)}
+   <div class="q"><b>Om något av detta förekommit, hur påverkade det din arbetsförmåga, hemsysslor och relationer?</b><div class="opts">${FUNK.map((o,j)=>`<label><input type="radio" name="f" value="${j}" ${ob.f===j?"checked":""}><span>${o}</span></label>`).join("")}</div></div>
+   <p class="small mut">GAD-7, översättning Christer Allgulander. Spitzer m.fl. 2006.</p><div class="rowbtn"><button class="btn pri" type="submit">Nästa</button></div><p class="small" id="obErr" style="color:var(--acc)"></p></form>`;
+  if(s===2)body=`<span class="tag">Steg 2 av 3</span><h2 style="margin-top:10px">Nedstämdhet: PHQ-9</h2><p>Oro och nedstämdhet går ofta ihop. Hur ofta under de senaste två veckorna har du besvärats av följande?</p><form id="obPhq">${qList(PHQ,PHQO,"p",ob.phq)}<p class="small mut">PHQ-9. Ordalydelsen ska kontrolleras mot den validerade svenska versionen före lansering.</p><div class="rowbtn"><button class="btn" data-ob="1" type="button">Tillbaka</button><button class="btn pri" type="submit">Se resultat</button></div><p class="small" id="obErr" style="color:var(--acc)"></p></form>`;
+  if(s===3){const g=sum(ob.gad),p=sum(ob.phq),[lv,c]=gadLvl(g);const i9=ob.phq[8]>0;
+   const adv=g<5?"Din oro ligger på en låg nivå. Programmet kan ändå ge dig verktyg, och övningarna kan du använda fritt.":g<10?"Lindrig ångest. Det här programmet passar dig bra.":g<15?"Måttlig ångest. Programmet kan hjälpa, men vi rekommenderar att du också kontaktar vårdcentralen för en bedömning.":"Svår ångest. Kontakta vårdcentralen i första hand. Det finns behandling som hjälper. Programmet kan vara ett komplement.";
+   body=`<span class="tag">Steg 3 av 3</span><h2 style="margin-top:10px">Ditt utgångsläge</h2><div class="grid2" style="margin-top:8px"><div class="card"><span class="small mut">GAD-7</span><div class="big" style="color:${c}">${g}</div><b>${lv} ångest</b><p style="margin-top:10px">${adv}</p>${ob.f>=2?'<p class="small">Du svarade att oron påverkar vardagen mycket. Det är ett skäl att ta kontakt med vården, oavsett poäng.</p>':""}</div>
+    <div class="card"><span class="small mut">PHQ-9</span><div class="big">${p}</div><b>${p<5?"Minimal":p<10?"Lindrig":p<15?"Måttlig":p<20?"Medelsvår":"Svår"} nedstämdhet</b><p style="margin-top:10px">${p>=10?"Du har också tecken på nedstämdhet. Ta upp det med vårdcentralen.":"Ingen tydlig nedstämdhet just nu."}</p></div></div>
+    ${i9?`<div class="note"><b>Du har svarat att du haft tankar på att det vore bättre att vara död eller att skada dig själv.</b> Det är viktigt att du pratar med någon. Ring 1177, Självmordslinjen 90101, eller 112 vid akut fara. <button class="btn sm acc" data-sos type="button">Visa stödlinjer</button></div>`:""}
+    <p class="small mut">Testen ställer ingen diagnos. Gränserna 5, 10 och 15 kommer från Spitzer m.fl. 2006.</p>
+    <label for="obGoal">Vad vill du att det ska bli annorlunda efter fyra veckor?</label><input type="text" id="obGoal" placeholder="Till exempel: kunna somna utan att gå igenom morgondagen">
+    <div class="rowbtn"><button class="btn pri" id="obDone" type="button">Starta vecka 1</button></div>`}
+  if(s===4)body=`<h2>En sak att göra direkt</h2><p>Innan du läser något mer: tre minuter långsam andning. Följ cirkeln.</p>${breathHTML()}<div class="rowbtn"><a class="btn pri" href="#hem">Till startsidan</a></div>`;
+  return `<section class="hero"><div class="wrap">${routeHTML()}</div>${HILLS}</section><div class="wrap sec" style="max-width:820px">${body}</div>`
+}
+function vLesson(n,i){
+  const w=WEEKS[n-1],l=w&&w.L[i];if(!l||!weekOpen(n))return `<div class="wrap sec"><a class="back" href="#hem">← Hem</a><p>Lektionen är inte öppen än.</p></div>`;
+  const k=n+"-"+i,read=S.lessons[k];
+  return `<div class="wrap sec lesson"><a class="back" href="#hem">← Hem</a><span class="small mut">Vecka ${n} · Lektion ${i+1} av 2 · ${l.min} min</span><h1>${esc(l.t)}</h1>${l.body}
+  <div class="rowbtn"><button class="btn pri" id="markRead" data-k="${k}" type="button" ${read?"disabled":""}>${read?"Läst ✓":"Klar, jag har läst"}</button>${i===0?`<a class="btn" href="#v${n}-l1">Nästa lektion</a>`:`<a class="btn" href="#hem">Tillbaka hem</a>`}</div></div>`
+}
+function exCard(e){return `<a class="card ex" href="#ov-${e.id}"><b style="font-size:18px">${esc(e.t)}</b><span class="small">Hjälper när ${esc(WHEN[e.id]||"")}.</span><span class="meta"><span class="tag">${e.min}</span></span></a>`}
+function vOvningar(){
+  const cw=S.started?curWeek():1;const wk=WEEKS[cw-1].ex.map(id=>EX.find(e=>e.id===id));
+  return `<div class="wrap sec"><h1>Övningar</h1><p class="mut" style="max-width:60ch">Dina verktyg. Programmet säger vilka du ska träna på den här veckan, men du kan använda alla när du vill.</p>
+  <div class="card sosbox" style="margin:20px 0"><h2>Jobbigt just nu?</h2><div class="cols">${EX.filter(e=>e.sos).map(exCard).join("")}</div></div>
+  <h2 style="margin-top:28px">Veckans övningar <span class="tag">Vecka ${cw}</span></h2><div class="cols">${wk.map(exCard).join("")}</div>
+  ${Object.entries(GRP).map(([k,v])=>`<h2 style="margin-top:32px">${v}</h2><div class="cols">${EX.filter(e=>e.g===k).map(exCard).join("")}</div>`).join("")}</div>`
+}
+function vEx(id){
+  const e=EX.find(x=>x.id===id);if(!e)return vOvningar();
+  return `<div class="wrap sec" style="max-width:860px"><a class="back" href="#ovningar">← Övningar</a><span class="small mut">${GRP[e.g]} · ${e.min}</span><h1>${esc(e.t)}</h1><p class="mut" style="font-size:18px">Hjälper när ${esc(WHEN[e.id]||"")}.</p>
+  ${e.tool?`<div class="card" style="margin:16px 0" id="tool">${toolHTML(e.tool)}</div>`:""}
+  <h3>Varför</h3><p>${esc(e.why)}</p>
+  <h3>Så gör du</h3><ol class="steps">${e.how.map(h=>`<li>${esc(h)}</li>`).join("")}</ol>
+  ${e.warn?`<div class="note">${esc(e.warn)}</div>`:""}
+  <details><summary>Evidens: ${esc(e.ev)}</summary><p class="small">${esc(e.src)}</p></details></div>`
+}
+function breathHTML(){return `<div class="breath"><div class="orb" id="orb"></div><div class="lbl" id="bLbl">Tryck på start</div></div><div class="rowbtn" style="justify-content:center"><button class="btn pri" id="bGo" type="button">Starta 3 min</button></div>`}
+function toolHTML(t){
+  if(t==="breath")return breathHTML();
+  if(t==="timer")return `<div style="text-align:center"><div class="big" id="tmOut">10:00</div><div class="rowbtn" style="justify-content:center">${[5,10,12,20].map(m=>`<button class="chip" data-tm="${m}" type="button">${m} min</button>`).join("")}</div><div class="rowbtn" style="justify-content:center"><button class="btn pri" id="tmGo" type="button">Starta</button></div></div>`;
+  if(t==="worry"){const p=S.log.filter(l=>l.parked&&!l.done);return `<div style="display:flex;gap:14px;align-items:end;flex-wrap:wrap"><div style="flex:1;min-width:160px"><label for="wt" style="margin-top:0">Din orostid varje dag</label><input type="time" id="wt" value="${esc(S.worryTime)}"></div><button class="btn pri" id="wStart" type="button">Starta orostid 20 min</button></div><div class="big" id="wOut" style="margin-top:14px" hidden>20:00</div>
+   <h3 style="margin-top:18px">Uppskjuten oro (${p.length})</h3>${p.length?`<ul class="todo">${p.map(l=>`<li><span class="tx"><b>${esc(l.topic||"Oro")}</b><br><span class="small mut">${fmt(ymd(new Date(l.t)))} · styrka ${l.lvl}</span></span><span class="rowbtn" style="margin:0"><button class="btn sm" data-wk="${l.id}" data-kind="praktisk" type="button">Praktisk</button><button class="btn sm" data-wk="${l.id}" data-kind="hypotetisk" type="button">Släpp</button></span></li>`).join("")}</ul>`:'<p class="mut">Inget väntar. Skjut upp oro från startsidan eller dagboken.</p>'}
+   <label for="wAdd">Skjut upp en ny oro</label><div style="display:flex;gap:8px"><input type="text" id="wAdd" placeholder="Ett stödord räcker"><button class="btn" id="wAddB" type="button">Lägg till</button></div>`}
+  if(t==="sort")return `<label for="sT" style="margin-top:0">Vad oroar dig?</label><input type="text" id="sT" placeholder="Skriv oron i en mening"><div id="sQ"></div>`;
+  if(t==="problem")return `<form id="pF">${[["p1","Problemet, konkret"],["p2","Ett realistiskt mål"],["p3","Minst fem möjliga lösningar"],["p4","Lösningen jag väljer (tillräckligt bra)"],["p5","Första steget, och när"]].map(([k,l])=>`<label for="${k}">${l}</label>${k==="p3"?`<textarea id="${k}"></textarea>`:`<input type="text" id="${k}">`}`).join("")}<div class="rowbtn"><button class="btn pri" type="submit">Spara i dagboken</button></div><p class="small" id="pMsg"></p></form>`;
+  if(t==="relax")return `<p><b>Progressiv avslappning, 15 min.</b> Spänn i 5 sekunder, släpp och känn skillnaden i 10–15 sekunder. Följ ordningen nedan.</p><ol class="steps">${["Händer och underarmar","Överarmar","Panna och ögon","Käke och mun","Nacke","Axlar","Rygg","Mage","Lår","Underben och fötter"].map(x=>`<li>${x}</li>`).join("")}</ol><p class="small mut">I produkten: ljudinspelningar på 15, 7, 3 och 0,5 minuter, ett per steg i tillämpad avslappning.</p>`;
+  if(t==="quick")return `<div style="text-align:center"><div class="big" id="qkOut" style="font-size:28px">Tryck start</div><div class="rowbtn" style="justify-content:center"><button class="btn pri" id="qkGo" type="button">Start</button></div></div>`;
+  if(t==="ground")return `<div style="text-align:center"><div class="big" id="grN">5</div><p id="grT" style="font-size:20px;margin:8px auto">saker du ser</p><div class="rowbtn" style="justify-content:center"><button class="btn pri" id="grGo" type="button">Nästa</button></div></div>`;
+  if(t==="defuse")return `<label for="dT" style="margin-top:0">Din orostanke</label><input type="text" id="dT" placeholder="Till exempel: jag kommer att misslyckas"><div id="dOut" style="margin-top:14px"></div>`;
+  if(t==="uncert")return `<form id="uF"><label for="u1">Situation</label><input type="text" id="u1" placeholder="Skicka mejl till kund"><label for="u2">Säkerhetsbeteende jag släpper</label><input type="text" id="u2" placeholder="Läsa igenom tre gånger"><label for="u3">Vad tror jag ska hända?</label><input type="text" id="u3"><label for="u4">Hur säker är jag? <span id="u4o">50</span> %</label><input type="range" id="u4" min="0" max="100" step="10" value="50"><div class="rowbtn"><button class="btn pri" type="submit">Spara experiment</button></div></form>
+   <h3 style="margin-top:20px">Dina experiment</h3>${S.exp.length?S.exp.slice().reverse().map(x=>`<div class="q"><b>${esc(x.sit)}</b> <span class="small mut">utan: ${esc(x.drop)}</span><br><span class="small">Trodde: ${esc(x.pred)} (${x.conf} %)</span><br>${x.res?`<span class="small">Hände: ${esc(x.res)}</span>`:`<div style="display:flex;gap:8px;margin-top:6px"><input type="text" placeholder="Vad hände faktiskt?" data-res="${x.id}"><button class="btn sm" data-resb="${x.id}" type="button">Spara</button></div>`}</div>`).join(""):'<p class="mut">Inga än.</p>'}`;
+  if(t==="expo")return `<label for="eT" style="margin-top:0">Ditt värsta scenario, i jag-form och presens</label><textarea id="eT" style="min-height:140px" placeholder="Jag sitter i köket när telefonen ringer …"></textarea><label for="eA">Obehag före: <span id="eAo">5</span></label><input type="range" id="eA" min="0" max="10" value="5"><div class="rowbtn"><button class="btn pri" id="eGo" type="button">Starta 20 min</button></div><div class="big" id="eOut" hidden>20:00</div><div id="eEnd" hidden><label for="eB">Obehag efter: <span id="eBo">5</span></label><input type="range" id="eB" min="0" max="10" value="5"><div class="rowbtn"><button class="btn pri" id="eSave" type="button">Spara</button></div></div>
+   ${S.expo.length?`<h3 style="margin-top:18px">Tidigare</h3>${S.expo.slice(-5).reverse().map(x=>`<div class="brow"><span>${fmt(x.d)}</span><span class="small">${x.pre} → ${x.post}</span><span></span></div>`).join("")}`:""}`;
+  return ""
+}
+function vDagbok(){
+  const L=S.log.slice().sort((a,b)=>b.t-a.t);const cw=S.started?curWeek():1;
+  const days=[];for(let i=13;i>=0;i--){const d=addD(today(),-i);const xs=S.log.filter(l=>ymd(new Date(l.t))===d);days.push({d,n:xs.length,m:xs.length?Math.round(sum(xs.map(x=>x.lvl))/xs.length*10)/10:0})}
+  const pr=S.log.filter(l=>l.kind==="praktisk").length,hy=S.log.filter(l=>l.kind==="hypotetisk").length;
+  return `<div class="wrap sec"><h1>Dagbok</h1><p class="mut">Logga oron när den kommer. Du behöver inte ändra något, bara se mönstret.</p>
+  <div class="grid2" style="margin-top:12px"><div class="card"><h2>Ny anteckning</h2><form id="lF">
+   <label for="lL">Hur stark är oron? <b id="lLo">5</b> av 10</label><input type="range" id="lL" min="0" max="10" value="5">
+   <label for="lT">Vad handlar den om?</label><input type="text" id="lT">
+   ${cw>=2?`<label>Vilken sort?</label><div class="opts" style="grid-template-columns:repeat(2,minmax(0,1fr))"><label><input type="radio" name="lK" value="praktisk"><span>Praktisk: går att påverka nu</span></label><label><input type="radio" name="lK" value="hypotetisk"><span>Hypotetisk: tänk om</span></label></div>`:""}
+   <label for="lD">Vad gjorde du?</label><input type="text" id="lD" placeholder="Ältade, frågade någon, gick en promenad …">
+   <div class="rowbtn"><button class="btn pri" type="submit">Spara</button>${cw>=2?'<button class="btn" id="lPark" type="button">Spara och skjut upp</button>':""}</div></form></div>
+  <div class="card"><h2>Senaste två veckorna</h2><p class="small mut">Genomsnittlig oro per dag</p><div class="bars">${days.map(x=>`<div class="brow"><span class="small">${fmt(x.d)}</span><span class="tr"><i style="width:${x.m*10}%;background:${x.n?lvlCol(x.m):"transparent"}"></i></span><span class="small" style="text-align:right">${x.n?x.m:""}</span></div>`).join("")}</div>
+   ${pr+hy?`<p style="margin-top:14px">${hy} av ${pr+hy} sorterade är <b>hypotetiska</b>. ${hy>pr?"Det mesta går alltså inte att lösa genom att tänka mer. Orostid och exponering är dina verktyg.":"Mycket går att påverka. Problemlösning är ditt verktyg."}</p>`:""}</div></div>
+  <h2 style="margin-top:32px">Alla anteckningar</h2>${L.length?L.map(l=>`<div class="entry"><span class="lvl" style="background:${lvlCol(l.lvl)}">${l.lvl}</span><div><b>${esc(l.topic||"Oro")}</b><br><span class="small mut">${fmt(ymd(new Date(l.t)))} kl ${pad(new Date(l.t).getHours())}:${pad(new Date(l.t).getMinutes())}${l.kind?" · "+l.kind:""}${l.parked?" · uppskjuten":""}</span>${l.did?`<br><span class="small">${esc(l.did)}</span>`:""}</div><button class="btn sm" data-del="${l.id}" type="button" aria-label="Ta bort">Ta bort</button></div>`).join(""):'<p class="mut">Inga anteckningar än.</p>'}</div>`
+}
+let gq={s:[],f:null};
+function vMatning(){
+  const open=gadOpen();const l=lastGad();const rs=risk();
+  const cw=S.started?curWeek():1;const end=cw===4&&weekDone(4);
+  return `<div class="wrap sec"><h1>Mätningar</h1><p class="mut" style="max-width:62ch">GAD-7 en gång i veckan räcker för att se förändringen. Att mäta oftare kan bli ett sätt att söka lugn, ungefär som en kontrollfråga.</p>
+  ${rs.map(r=>`<div class="note">${esc(r.t)}</div>`).join("")}
+  <div class="grid2"><div class="card">${open?`<h2>Veckans GAD-7</h2><p>Har du under de senaste två veckorna besvärats av något av detta?</p><form id="gF">${qList(GAD,GADO,"gg",gq.s)}<div class="q"><b>Om något av detta förekommit, hur påverkade det din arbetsförmåga, hemsysslor och relationer?</b><div class="opts">${FUNK.map((o,j)=>`<label><input type="radio" name="gf" value="${j}"><span>${o}</span></label>`).join("")}</div></div><div class="rowbtn"><button class="btn pri" type="submit">Spara</button></div><p class="small" id="gErr" style="color:var(--acc)"></p></form>`
+   :`<h2>Nästa GAD-7: ${fmt(nextGad())}</h2><p>Frågorna gäller de senaste två veckorna, så en gång i veckan räcker gott. Använd dagbokens skattning 0–10 för hur du mår just idag.</p><div class="rowbtn"><a class="btn pri" href="#dagbok">Till dagboken</a><button class="btn" data-sos type="button">Mår du mycket sämre?</button></div>`}</div>
+  <div class="card"><h2>Historik</h2><div class="fig" id="gadFig"></div>
+   <div style="margin-top:12px">${S.gad.slice().reverse().map(g=>{const n=sum(g.s),[lv,c]=gadLvl(n);return `<div class="brow" style="grid-template-columns:110px minmax(0,1fr) 40px"><span>${fmt(g.d)}</span><span class="small" style="color:${c};font-weight:700">${lv}</span><b style="text-align:right">${n}</b></div>`}).join("")}</div>
+   ${S.phq.length?`<p class="small mut" style="margin-top:12px">PHQ-9 vid start: ${sum(S.phq[0].s)} poäng. ${end?"":"Görs igen efter vecka 4."}</p>`:""}</div></div></div>`
+}
+function vBibliotek(){
+  return `<div class="wrap sec"><h1>Bibliotek</h1><p class="mut">Böcker, länkar och stöd, kopplade till programmets veckor.</p>
+  <h2 style="margin-top:24px">Böcker</h2><div class="cols">${BOOKS.map(b=>`<div class="card book"><span class="cover" style="background:${b.c}">${esc(b.t)}</span><div><b>${esc(b.t)}</b><br><span class="small mut">${esc(b.a)}</span><p class="small" style="margin:8px 0">${esc(b.d)}</p><span class="tag">${esc(b.w)}</span></div></div>`).join("")}</div>
+  <h2 style="margin-top:32px">Länkar</h2><div class="cols">${LINKS.map(([t,u,d])=>`<a class="card ex" href="${u}" target="_blank" rel="noopener"><b>${esc(t)} ↗</b><span class="small mut">${esc(d)}</span></a>`).join("")}</div>
+  <h2 style="margin-top:32px">Till dig som är närstående</h2><div class="card"><ul class="steps"><li><b>Lyssna utan att döma.</b> Att höra att man överdriver gör ofta oron starkare.</li><li><b>Ge inte samma lugnande svar om och om igen.</b> Säg vänligt: "Jag märker att oron är igång. Vad kan du göra med den nu?"</li><li><b>Uppmärksamma små steg,</b> till exempel när personen låter något vara oklart.</li><li><b>Uppmuntra till behandling,</b> och erbjud dig att hjälpa till att boka.</li><li><b>Ta hand om dig själv</b> och sätt gränser för vad du orkar.</li></ul></div>
+  <h2 style="margin-top:32px">När ska jag söka vård?</h2><div class="card"><p><b>Vårdcentral:</b> om oron hindrar dig i vardagen, eller om GAD-7 är 10 eller mer.<br><b>1177:</b> råd om var du kan söka vård.<br><b>Psykiatrisk akutmottagning:</b> om du har planer på att ta ditt liv.<br><b>112:</b> vid akut fara.</p><button class="btn acc" data-sos type="button">Visa stödlinjer</button></div>
+  <h2 style="margin-top:32px">Forskningen bakom</h2><div class="card"><p>Programmet bygger på KBT inriktad på osäkerhet (Dugas), orostid (Borkovec), metakognitiv terapi (Wells), acceptansbaserad KBT (Roemer och Orsillo) och tillämpad avslappning (Öst). Internetbaserad KBT vid GAD har stora effekter i metaanalyser, och störst med stöd av behandlare.</p><ul class="steps small">${SRC.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul></div></div>`
+}
+
+/* ---------- chart ---------- */
+let ro=null;
+function drawGad(){
+  const box=$("#gadFig");if(!box)return;
+  const draw=()=>{const W=box.clientWidth,H=box.clientHeight||220;if(W<80||!box.isConnected)return;const m={l:30,r:14,t:12,b:26};const pw=W-m.l-m.r,ph=H-m.t-m.b;
+   const pts=S.gad.map(g=>({d:g.d,v:sum(g.s)}));const y=v=>m.t+ph-(v/21)*ph;
+   const n=Math.max(pts.length,4);const x=i=>m.l+(n<=1?pw/2:i*(pw/(n-1)));
+   let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="GAD-7 över tid">`;
+   [[0,5,"#22805f"],[5,10,"#6a9a4f"],[10,15,"#d9902b"],[15,21,"#c8442a"]].forEach(([a,b,c])=>{s+=`<rect x="${m.l}" y="${y(b)}" width="${pw}" height="${y(a)-y(b)}" fill="${c}" opacity=".08"/>`});
+   [0,5,10,15,21].forEach(v=>{s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`});
+   if(pts.length){s+=`<polyline fill="none" stroke="var(--deep)" stroke-width="3" stroke-linejoin="round" points="${pts.map((p,i)=>x(i)+","+y(p.v)).join(" ")}"/>`;
+    pts.forEach((p,i)=>{s+=`<circle cx="${x(i)}" cy="${y(p.v)}" r="6" fill="var(--bg)" stroke="var(--deep)" stroke-width="3"/>`;if(W>380||i===pts.length-1||i===0)s+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${esc(fmt(p.d).slice(4))}</text>`});}
+   else s+=`<text x="${W/2}" y="${H/2}" text-anchor="middle">Ingen mätning än</text>`;
+   box.innerHTML=s+"</svg>"};
+  if(ro)ro.disconnect();ro=new ResizeObserver(draw);ro.observe(box);draw()
+}
+
+/* ---------- router ---------- */
+let timers=[];
+const clearT=()=>{timers.forEach(t=>clearInterval(t));timers=[]};
+function render(){
+  clearT();
+  const h=(location.hash||"#hem").slice(1);
+  let v="hem",html="";
+  let m;
+  if((h==="start"&&(!S.started||ob.step===4))||(!S.started&&(h==="hem"||h==="idag"))){html=vStart()}
+  else if((m=h.match(/^v(\d)-l(\d)$/))){html=vLesson(+m[1],+m[2])}
+  else if((m=h.match(/^ov-([a-z]+)$/))){v="ovningar";html=vEx(m[1])}
+  else if(h==="ovningar")html=vOvningar(),v=h;
+  else if(h==="dagbok")html=vDagbok(),v=h;
+  else if(h==="matning")html=vMatning(),v=h;
+  else if(h==="bibliotek")html=vBibliotek(),v=h;
+  else html=vHem();
+  app.innerHTML=html;
+  document.querySelectorAll("nav.main a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+v?"page":"false"));
+  $("#sampleBar").hidden=!S.sample;$("#demoToggle").checked=!!S.demo;
+  const pb=$("#planBox");if(pb)pb.innerHTML=`<label for="plT">Verktygen som hjälpte mest</label><textarea id="plT">${esc(S.plan.tools)}</textarea><label for="plS">Mina tidiga varningstecken</label><textarea id="plS">${esc(S.plan.signs)}</textarea><div class="rowbtn"><button class="btn pri" id="plSave" type="button">Spara planen</button></div>`;
+  drawGad();bindTools();
+  window.scrollTo(0,0)
+}
+window.addEventListener("hashchange",render);
+
+/* ---------- interactions ---------- */
+function addLog(o){S.log.push(Object.assign({id:uid(),t:Date.now(),lvl:5,topic:"",kind:"",did:"",parked:false,done:false},o));save()}
+function runTimer(sec,out,onEnd){let r=sec;const f=()=>{out.textContent=pad(Math.floor(r/60))+":"+pad(r%60)};f();const t=setInterval(()=>{r--;f();if(r<=0){clearInterval(t);onEnd&&onEnd()}},1000);timers.push(t)}
+function bindTools(){
+  const orb=$("#orb");
+  if(orb){$("#bGo").onclick=e=>{clearT();const lb=$("#bLbl");let inh=true,left=180;const step=()=>{orb.style.transitionDuration=(inh?4:6)+"s";orb.style.transform=inh?"scale(1.9)":"scale(1)";lb.textContent=inh?"Andas in … 4":"Andas ut … 6";};step();let c=0;const t=setInterval(()=>{c++;left--;if((inh&&c>=4)||(!inh&&c>=6)){inh=!inh;c=0;step()}if(left<=0){clearInterval(t);lb.textContent="Klart. Hur känns det nu?";orb.style.transform="scale(1)"}},1000);timers.push(t);e.target.textContent="Börja om"}}
+  const tm=$("#tmOut");if(tm){let mins=10;document.querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>{mins=+b.dataset.tm;tm.textContent=pad(mins)+":00";document.querySelectorAll("[data-tm]").forEach(x=>x.setAttribute("aria-pressed",x===b))});$("#tmGo").onclick=()=>{clearT();runTimer(mins*60,tm,()=>{tm.textContent="Klart"})}}
+  const wt=$("#wt");if(wt){wt.onchange=()=>{S.worryTime=wt.value;save()};
+   $("#wStart").onclick=()=>{clearT();const o=$("#wOut");o.hidden=false;runTimer(1200,o,()=>{o.textContent="Orostiden är slut. Gå vidare med kvällen."});S.sessions.push({d:today(),n:S.log.filter(l=>l.parked&&!l.done).length});save()};
+   document.querySelectorAll("[data-wk]").forEach(b=>b.onclick=()=>{const l=S.log.find(x=>x.id===b.dataset.wk);l.kind=b.dataset.kind;l.done=true;save();if(b.dataset.kind==="praktisk")location.hash="#ov-problem";else render()});
+   $("#wAddB").onclick=()=>{const v=$("#wAdd").value.trim();if(!v)return;addLog({topic:v,parked:true});render()}}
+  const sT=$("#sT");if(sT){const q=$("#sQ");const ask=()=>{if(!sT.value.trim()){q.innerHTML="";return}q.innerHTML=`<p style="margin-top:14px"><b>Finns problemet nu, och kan du göra något åt det?</b></p><div class="rowbtn"><button class="btn" data-sa="praktisk" type="button">Ja, båda</button><button class="btn" data-sa="hypotetisk" type="button">Nej, det kanske händer</button></div>`;q.querySelectorAll("[data-sa]").forEach(b=>b.onclick=()=>{const k=b.dataset.sa;addLog({topic:sT.value.trim(),kind:k,done:k==="hypotetisk"});q.innerHTML=k==="praktisk"?`<div class="note ok"><b>Praktisk oro.</b> Sparad i dagboken. Nästa steg: <a href="#ov-problem">problemlösning</a>.</div>`:`<div class="note ok"><b>Hypotetisk oro.</b> Att tänka mer löser inte den här. Låt den vara, ta den till orostiden, eller prova <a href="#ov-exponering">oroexponering</a> i vecka 3. Sparad i dagboken.</div>`})};sT.onchange=ask;sT.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();ask()}}}
+  const pF=$("#pF");if(pF)pF.onsubmit=e=>{e.preventDefault();const g=k=>$("#"+k).value.trim();if(!g("p1")){$("#pMsg").textContent="Skriv problemet först.";return}addLog({topic:g("p1"),kind:"praktisk",did:"Plan: "+g("p4")+(g("p5")?" · Första steget: "+g("p5"):""),done:true});pF.reset();$("#pMsg").textContent="Sparat i dagboken."};
+  const qk=$("#qkGo");if(qk)qk.onclick=()=>{clearT();const o=$("#qkOut");const st=["Andas in lugnt …","… och ut. Tänk: slappna av","Andas in …","… ut. Slappna av","Ett andetag till …","… ut. Sök igenom kroppen","Släpp axlarna","Släpp käken","Släpp händerna","Fortsätt med det du gjorde"];let i=0;o.textContent=st[0];const t=setInterval(()=>{i++;if(i>=st.length){clearInterval(t);return}o.textContent=st[i]},3000);timers.push(t)};
+  const gr=$("#grGo");if(gr){const T=["saker du ser","saker du känner med kroppen","ljud du hör","dofter","smak"];let n=5;gr.onclick=()=>{n--;if(n<1){$("#grN").textContent="✓";$("#grT").textContent="Bra. Hur känns det nu?";gr.textContent="Börja om";n=6;return}$("#grN").textContent=n;$("#grT").textContent=T[5-n];gr.textContent="Nästa"}}
+  const dT=$("#dT");if(dT)dT.oninput=()=>{const v=dT.value.trim().replace(/^jag /i,"jag ");$("#dOut").innerHTML=v?`<p>${esc(v)}</p><p style="color:var(--mut)">Jag har tanken att ${esc(v.charAt(0).toLowerCase()+v.slice(1))}</p><p style="color:var(--mut);opacity:.75">Jag märker att jag har tanken att ${esc(v.charAt(0).toLowerCase()+v.slice(1))}</p>`:""};
+  const uF=$("#uF");if(uF){$("#u4").oninput=e=>$("#u4o").textContent=e.target.value;uF.onsubmit=e=>{e.preventDefault();const g=k=>$("#"+k).value.trim();if(!g("u1"))return;S.exp.push({id:uid(),t:Date.now(),sit:g("u1"),drop:g("u2"),pred:g("u3"),conf:+$("#u4").value,res:""});save();render()};
+   document.querySelectorAll("[data-resb]").forEach(b=>b.onclick=()=>{const x=S.exp.find(z=>z.id===b.dataset.resb);const i=document.querySelector(`[data-res="${b.dataset.resb}"]`);if(i.value.trim()){x.res=i.value.trim();save();render()}})}
+  const eGo=$("#eGo");if(eGo){$("#eA").oninput=e=>$("#eAo").textContent=e.target.value;$("#eB").oninput=e=>$("#eBo").textContent=e.target.value;eGo.onclick=()=>{if(!$("#eT").value.trim()){$("#eT").focus();return}clearT();const o=$("#eOut");o.hidden=false;eGo.hidden=true;runTimer(1200,o,()=>{o.textContent="Klart"});$("#eEnd").hidden=false};$("#eSave").onclick=()=>{S.expo.push({d:today(),pre:+$("#eA").value,post:+$("#eB").value});save();render()}}
+  const lF=$("#lF");if(lF){const lL=$("#lL");lL.oninput=()=>$("#lLo").textContent=lL.value;const go=park=>{const k=lF.querySelector("[name=lK]:checked");addLog({lvl:+lL.value,topic:$("#lT").value.trim(),kind:k?k.value:"",did:$("#lD").value.trim()||(park?"Sköt upp till orostiden":""),parked:park});render()};lF.onsubmit=e=>{e.preventDefault();go(false)};const lp=$("#lPark");if(lp)lp.onclick=()=>go(true)}
+  const qL=$("#qLvl");if(qL){qL.oninput=()=>$("#qOut").textContent=qL.value;const go=park=>{addLog({lvl:+qL.value,topic:$("#qTopic").value.trim(),parked:park,did:park?"Sköt upp till orostiden":""});$("#qMsg").textContent=park?"Uppskjuten till orostiden kl "+S.worryTime+".":"Sparat i dagboken.";$("#qTopic").value=""};$("#qSave").onclick=()=>go(false);const qp=$("#qPark");if(qp)qp.onclick=()=>go(true)}
+  const gF=$("#gF");if(gF)gF.onsubmit=e=>{e.preventDefault();const s=GAD.map((_,i)=>{const r=gF.querySelector(`[name=gg${i}]:checked`);return r?+r.value:null});if(s.includes(null)){$("#gErr").textContent="Svara på alla sju frågorna.";return}const f=gF.querySelector("[name=gf]:checked");S.gad.push({d:today(),s,f:f?+f.value:0});if(S.gad.length>1&&S.demo&&S.gad[S.gad.length-2].d===today())S.gad.splice(S.gad.length-2,1);gq={s:[],f:null};S.tasks[curWeek()+"-"+(WEEKS[curWeek()-1].tasks.length-1)]=1;save();render()};
+  const obG=$("#obGad");if(obG)obG.onsubmit=e=>{e.preventDefault();const s=GAD.map((_,i)=>{const r=obG.querySelector(`[name=g${i}]:checked`);return r?+r.value:null});const f=obG.querySelector("[name=f]:checked");if(s.includes(null)||!f){$("#obErr").textContent="Svara på alla frågor.";return}ob.gad=s;ob.f=+f.value;ob.step=2;render()};
+  const obP=$("#obPhq");if(obP)obP.onsubmit=e=>{e.preventDefault();const s=PHQ.map((_,i)=>{const r=obP.querySelector(`[name=p${i}]:checked`);return r?+r.value:null});if(s.includes(null)){$("#obErr").textContent="Svara på alla frågor.";return}ob.phq=s;ob.step=3;render()};
+  const obD=$("#obDone");if(obD)obD.onclick=()=>{S.started=true;S.startDate=today();S.goal=$("#obGoal").value.trim();S.gad.push({d:today(),s:ob.gad,f:ob.f});S.phq.push({d:today(),s:ob.phq});save();ob.step=4;location.hash="#start";render()};
+  const io=$("#introOk");if(io)io.onclick=()=>{S.introHidden=true;save();render()};
+  const mr=$("#markRead");if(mr)mr.onclick=()=>{S.lessons[mr.dataset.k]=1;save();render()};
+  const ps=$("#plSave");if(ps)ps.onclick=()=>{S.plan={tools:$("#plT").value,signs:$("#plS").value};const k="4-1";S.tasks[k]=1;save();ps.textContent="Sparad ✓"};
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button,[data-sos]");if(!b)return;
+  if(b.dataset.ob){ob.step=+b.dataset.ob;render()}
+  if(b.dataset.task){const k=b.dataset.task;S.tasks[k]=S.tasks[k]?0:1;save();render()}
+  if(b.dataset.f){exFilter=b.dataset.f;render()}
+  if(b.dataset.del){S.log=S.log.filter(l=>l.id!==b.dataset.del);save();render()}
+  if(b.hasAttribute("data-sos"))openSos();
+});
+const sos=$("#sos");let lastFocus=null;
+function openSos(){lastFocus=document.activeElement;sos.hidden=false;$("#sosClose").focus()}
+function closeSos(){sos.hidden=true;lastFocus&&lastFocus.focus()}
+$("#sosOpen").onclick=openSos;$("#sosClose").onclick=closeSos;
+sos.addEventListener("click",e=>{if(e.target===sos)closeSos()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sos.hidden)closeSos()});
+$("#startReal").onclick=()=>{S=fresh();ob={step:0,gad:[],f:null,phq:[]};save();location.hash="#start";render()};
+$("#demoToggle").onchange=e=>{S.demo=e.target.checked;save();render()};
+let resetArm=false;$("#resetAll").onclick=e=>{if(!resetArm){resetArm=true;e.target.textContent="Tryck igen för att radera allt";setTimeout(()=>{resetArm=false;e.target.textContent="Radera all data"},4000);return}S=fresh();ob={step:0,gad:[],f:null,phq:[]};save();resetArm=false;e.target.textContent="Radera all data";location.hash="#start";render()};
+render();
+}
+</script>
+</body>
+</html>
