@@ -1,0 +1,7 @@
+# De lokala utvecklingslösenorden i docker-compose.yml och testerna är inte hemligheter.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Lokala utvecklings- och testvärden"
+regexes = ['''dev-only-[a-z-]+-0123456789''', '''test-[a-z-]+-key-0123456789''', '''dev-(app|auth|migrator|readonly|postgres)''']

@@ -1,0 +1,160 @@
+@import "tailwindcss";
+@import "@fontsource-variable/nunito";
+
+/*
+ * Designtokens från prototypen (docs/reference/prototyp.html):
+ * lugn och icke-klinisk, grön palett, aprikos för den enda saken att göra.
+ * Ljust och mörkt läge följer systemet, eller data-theme på <html>.
+ */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fbfcf8, #0f1a15);
+  --ink: light-dark(#1c2e25, #e6efe9);
+  --mut: light-dark(#5b6d63, #a3b5aa);
+  --sky: light-dark(#e3efe4, #17261f);
+  --deep: light-dark(#2d6a4f, #8fd1ad);
+  --acc: light-dark(#b5501f, #f29a72); /* mörkare än prototypen (#e07a4f) för kontrast över 4,5:1 mot vit text */
+  --leaf: light-dark(#52a27a, #74c99c);
+  --line: light-dark(#d8e4da, #27392f);
+  --card: light-dark(#f2f7f1, #14211b);
+  --warn: light-dark(#fdf1e8, #33231a);
+  --on-acc: light-dark(#ffffff, #1c0f08);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Nunito Variable", system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-mut: var(--mut);
+  --color-sky: var(--sky);
+  --color-deep: var(--deep);
+  --color-acc: var(--acc);
+  --color-leaf: var(--leaf);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-warn: var(--warn);
+  --color-on-acc: var(--on-acc);
+  --radius-card: 18px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 4.4vw, 2.9rem);
+  }
+  h2 {
+    font-size: clamp(1.4rem, 2.6vw, 1.75rem);
+  }
+  h3 {
+    font-size: 1.125rem;
+  }
+  a {
+    color: var(--deep);
+  }
+  :focus-visible {
+    outline: 3px solid var(--acc);
+    outline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(10 24 17 / 0.55);
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.625rem 1.125rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn:hover {
+    border-color: var(--deep);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn-pri {
+    background: var(--deep);
+    border-color: var(--deep);
+    color: var(--bg);
+  }
+  .btn-acc {
+    background: var(--acc);
+    border-color: var(--acc);
+    color: var(--on-acc);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    padding: 1.25rem;
+  }
+  .field {
+    width: 100%;
+    font-size: 1rem;
+    padding: 0.7rem 0.8rem;
+    min-height: 44px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .note {
+    border-left: 4px solid var(--acc);
+    background: var(--warn);
+    padding: 0.75rem 1rem;
+    border-radius: 0 12px 12px 0;
+  }
+  .note-ok {
+    border-left-color: var(--leaf);
+    background: color-mix(in srgb, var(--leaf) 10%, var(--bg));
+  }
+  .wrap {
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-inline: max(4vw, 16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

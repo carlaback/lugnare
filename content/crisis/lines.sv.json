@@ -1,0 +1,76 @@
+{
+  "version": "2026-12-06.1",
+  "verifiedAt": "2026-12-06",
+  "verifyNote": "Kontrollerat mot organisationernas egna sidor via två oberoende sökningar (docs/research/). Kontrollera öppettider igen före lansering och därefter varje kvartal.",
+  "intro": "Om du har tankar på att ta ditt liv, eller mår så dåligt att du inte orkar mer, kontakta någon nu. Du behöver inte klara det här själv.",
+  "lines": [
+    {
+      "id": "112",
+      "name": "Akut fara för liv",
+      "description": "Ambulans, polis, räddningstjänst.",
+      "number": "112",
+      "tel": "112",
+      "hours": "Dygnet runt",
+      "source": "https://www.sosalarm.se/112/"
+    },
+    {
+      "id": "psykakut",
+      "name": "Psykiatrisk akutmottagning",
+      "description": "Om du har planer på att ta ditt liv. Ring 1177 eller sök på 1177.se för att hitta närmaste mottagning.",
+      "number": "1177",
+      "tel": "1177",
+      "hours": "Dygnet runt",
+      "source": "https://www.1177.se/liv--halsa/psykisk-halsa/att-soka-stod-och-hjalp/"
+    },
+    {
+      "id": "mind",
+      "name": "Mind Självmordslinjen",
+      "description": "För dig som har tankar på att ta ditt liv, eller är orolig för någon. Det finns också chatt på mind.se.",
+      "number": "90101",
+      "tel": "90101",
+      "hours": "Dygnet runt",
+      "url": "https://mind.se/hitta-hjalp/sjalvmordslinjen/",
+      "source": "https://mind.se/hitta-hjalp/sjalvmordslinjen/"
+    },
+    {
+      "id": "hjalplinjen",
+      "name": "Hjälplinjen",
+      "description": "För dig över 18 med psykiska besvär eller i kris, och för närstående.",
+      "number": "90390",
+      "tel": "90390",
+      "hours": "Dygnet runt",
+      "source": "https://hjalplinjen.se/kontakt"
+    },
+    {
+      "id": "1177",
+      "name": "Sjukvårdsrådgivning 1177",
+      "description": "Råd om var du kan söka vård.",
+      "number": "1177",
+      "tel": "1177",
+      "hours": "Dygnet runt",
+      "source": "https://www.1177.se/om-1177/"
+    }
+  ],
+  "evening": [
+    {
+      "id": "medmanniska",
+      "name": "Jourhavande medmänniska",
+      "description": "Ideell förening. Du kan prata om det du vill.",
+      "number": "08-702 16 80",
+      "tel": "+4687021680",
+      "hours": "Kl. 21–06",
+      "source": "https://www.jourhavande-medmanniska.se/ring-oss/"
+    },
+    {
+      "id": "prast",
+      "name": "Jourhavande präst",
+      "description": "Svenska kyrkan, för alla oavsett tro. Ring 112 och be att bli kopplad.",
+      "number": "112",
+      "tel": "112",
+      "hours": "Kl. 21–06, chatt kl. 20–24",
+      "url": "https://www.svenskakyrkan.se/jourhavandeprast",
+      "source": "https://www.svenskakyrkan.se/jourhavandeprast"
+    }
+  ],
+  "footer": "Kontrollera öppettider på respektive webbplats. Lugnare ersätter inte vård."
+}

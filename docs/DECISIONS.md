@@ -91,3 +91,45 @@ PSWQ (Penn State Worry Questionnaire, Meyer m.fl. 1990, 16 frågor) mäter oro d
 - GitHub `carlaback/lugnare`, Dependabot (inbyggt, inget extra konto).
 - Session: 30 minuters inaktivitet, högst 12 timmar totalt.
 - Krisnummer: kontrolleras via research-prompten och läggs i innehållsfil med `verifiedAt`.
+
+## D-016 Ny stack: Vite + React och FastAPI — **beslutat** 2026-12-06
+Ersätter D-001 (Next.js), D-002 (Drizzle) och D-003 (Better Auth). Projektägaren kan React och Python.
+- Frontend: Vite, React och TypeScript som statisk SPA. Utan inline-skript räcker CSP `script-src 'self'`, vilket är striktare än en nonce.
+- Backend: FastAPI, SQLAlchemy 2 och Alembic. Migrationerna skrivs i SQL för roller och RLS. `alembic check` kontrollerar att modellerna stämmer med databasen.
+- Inloggningen byggs själv på välgranskade bibliotek (py_webauthn). Därför har den egna tester för engångslänkar, rotation, timeout och CSRF.
+
+## D-018 Separata databasroller för inloggning och app — **beslutat**
+Inloggningskoden (`lugnare_auth`) når bara schemat `auth`. Resten av API:t (`lugnare_app`) når `app` genom RLS och bara sin egen rad i `auth.users`. En bugg i appkoden kan alltså inte läsa sessioner eller passkeys. Ägarrollen omfattas av `FORCE ROW LEVEL SECURITY` och kan inte heller läsa användardata.
+
+---
+
+## Beslut 2026-12-07 (efter research, se docs/research/SAMMANSTALLNING.md)
+
+## D-013 Övningsbiblioteket — **uppdaterat**
+- **Konkret tänkande:** evidensnivån sänks till *Begränsad* vid GAD, eftersom det saknas publicerad RCT. Övningen visas som komplement och kortet påstår inte att den har stöd vid GAD.
+- **Snabbavslappning:** visas som steg 5 i trappan för tillämpad avslappning. Kortet anger att stödet gäller hela metoden. Den finns kvar under "Jobbigt just nu".
+- Antalet övningar är fortfarande 17.
+
+## D-014 PSWQ — **ingår inte i v1**
+Det finns ingen publicerad svensk validering, licensuppgiften bygger bara på andrahandskällor, och rättigheterna till den svenska översättningen är oklara. Kan tas med senare om skriftligt tillstånd finns.
+
+## D-019 PHQ-9 med officiell text — **beslutat**
+Texten hämtas från den officiella svenska versionen från PHQ Screeners (Pfizer). Där står att inget tillstånd krävs. Fråga 9 är kontrollerad mot två källor och ersätter prototypens formulering. Fråga 1–8 behåller `NEEDS_VALIDATION` tills de är kontrollerade ord för ord.
+
+## D-020 Krisnummer i innehållsfil — **beslutat**
+`content/crisis/lines.sv.json` innehåller 112, 1177, Mind Självmordslinjen 90101, Hjälplinjen 90390, Jourhavande medmänniska och Jourhavande präst, med källa och `verifiedAt` per linje. Ångestförbundet ligger under "Mer stöd". Krisvyn fungerar utan inloggning och utan nätverk, eftersom filen byggs in i frontend.
+
+## D-011 Hosting — **rekommendation: Scaleway**, väntar på beslut
+Fly.io saknar Managed Postgres i Stockholm. Där ligger kontrollplan och secrets i USA, volymsnapshots i us-east-1, kundhanterade nycklar saknas och det finns inget avtal om behandling enbart i EU. Scaleway har hanterad Postgres, Key Manager och transaktionsmejl inom EU hos ett EU-bolag. Region: Paris eller Amsterdam. Koden är fortfarande inte bunden till någon leverantör.
+
+## D-012 E-post — **rekommendation: Scaleway TEM**, väntar på beslut
+Bara region Paris, inga underbiträden utanför EU, omkring €1,20 i månaden för 5 000 mejl.
+
+## D-021 Rate limiting i Postgres — **beslutat**
+Fasta tidsfönster i `auth.rate_limits`, delat mellan alla API-instanser. Det räcker för den trafik appen väntas ha och kräver ingen extra tjänst. Byt till Redis om det blir en flaskhals. `RATE_LIMIT_MULTIPLIER` höjer gränserna i e2e-tester och är låst till 1 i staging och produktion.
+
+## D-022 Accentfärgen mörkare än i prototypen — **beslutat**
+Prototypens `#e07a4f` ger kontrasten 3,0:1 mot vit text och klarar inte WCAG AA. I ljust läge används `#b5501f` (5,1:1). Mörkt läge är oförändrat. axe kontrollerar kontrasten i e2e.
+
+## D-023 Lokala portar — **beslutat**
+Postgres använder 5433 och API:t 8010 lokalt, eftersom 5432 och 8000 redan används av andra projekt på utvecklingsdatorn.
