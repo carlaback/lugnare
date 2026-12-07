@@ -1,0 +1,32 @@
+{
+  "key": "phq9",
+  "version": "2026-12-07.1",
+  "status": "NEEDS_VALIDATION",
+  "statusNote": "Fråga 9 är kontrollerad mot den officiella svenska versionen (PHQ Screeners) och Region Halland. Fråga 1–8 ska kontrolleras ord för ord före lansering (docs/DECISIONS.md D-019).",
+  "source": "PHQ-9, Kroenke, Spitzer och Williams 2001. Svensk version från PHQ Screeners (Pfizer).",
+  "title": "Några frågor om ditt humör",
+  "optionalNote": "Frivilligt, men det hjälper dig att se helheten.",
+  "instruction": "Hur ofta under de senaste två veckorna har du besvärats av följande?",
+  "items": [
+    "Lite intresse eller glädje i att göra saker",
+    "Känt dig nedstämd, deprimerad eller känt att framtiden ser hopplös ut",
+    "Svårt att somna eller sova hela natten, eller sovit för mycket",
+    "Känt dig trött eller orkeslös",
+    "Dålig aptit eller ätit för mycket",
+    "Dålig självkänsla, eller känt att du är misslyckad eller svikit dig själv eller din familj",
+    "Svårt att koncentrera dig, till exempel när du läser eller tittar på tv",
+    "Rört dig eller talat så långsamt att andra märkt det, eller varit så rastlös att du rört dig mer än vanligt",
+    "Tankar att det skulle vara bättre om du var död eller att du skulle skada dig på något sätt"
+  ],
+  "verifiedItems": [9],
+  "options": ["Inte alls", "Flera dagar", "Mer än hälften av dagarna", "Nästan varje dag"],
+  "bands": [0, 5, 10, 15, 20],
+  "max": 27,
+  "summaries": [
+    "Humöret har varit ganska stabilt de senaste två veckorna.",
+    "Humöret har varit lite tyngre de senaste två veckorna.",
+    "Humöret har varit tungt en del de senaste två veckorna.",
+    "Humöret har varit tungt mycket av tiden de senaste två veckorna.",
+    "Humöret har varit mycket tungt de senaste två veckorna."
+  ]
+}

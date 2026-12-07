@@ -1,0 +1,54 @@
+{
+  "key": "worry",
+  "theme": "worry",
+  "version": "2026-12-07.1",
+  "status": "UTKAST",
+  "title": "Oro som inte släpper",
+  "weeks": [
+    {
+      "n": 1,
+      "title": "Förstå din oro",
+      "goal": "Du förstår hur oro fungerar och börjar se din egen.",
+      "lessons": ["worry-1-1", "worry-1-2"],
+      "tasks": [
+        { "key": "worry-1-log", "type": "log", "title": "Skriv en rad i dagboken när oron kommer", "link": "/dagbok" },
+        { "key": "worry-1-relax", "type": "practice", "title": "Avslappning 15 minuter, fem dagar", "link": "/ovningar" },
+        { "key": "worry-1-gad7", "type": "measure", "title": "Gör veckans mätning", "link": "/matningar", "auto": "gad7" }
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Sortera och skjut upp",
+      "goal": "Du skiljer på praktisk och hypotetisk oro och har en daglig orostid.",
+      "lessons": ["worry-2-1", "worry-2-2"],
+      "tasks": [
+        { "key": "worry-2-worrytime", "type": "practice", "title": "Orostid 15–20 minuter varje dag", "link": "/ovningar" },
+        { "key": "worry-2-sort", "type": "log", "title": "Märk dagboksraderna praktisk eller hypotetisk", "link": "/dagbok" },
+        { "key": "worry-2-problem", "type": "practice", "title": "Lös ett praktiskt problem steg för steg", "link": "/ovningar" },
+        { "key": "worry-2-gad7", "type": "measure", "title": "Gör veckans mätning", "link": "/matningar", "auto": "gad7" }
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Leva med osäkerhet",
+      "goal": "Du släpper några säkerhetsbeteenden och möter oron i stället för att fly.",
+      "lessons": ["worry-3-1", "worry-3-2"],
+      "tasks": [
+        { "key": "worry-3-uncertainty", "type": "practice", "title": "Ett osäkerhetsexperiment om dagen", "link": "/ovningar" },
+        { "key": "worry-3-exposure", "type": "practice", "title": "Skriv om det värsta, 2–3 gånger", "link": "/ovningar" },
+        { "key": "worry-3-gad7", "type": "measure", "title": "Gör veckans mätning", "link": "/matningar", "auto": "gad7" }
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Livet bortom oron",
+      "goal": "Du lägger tiden på det som är viktigt och har en plan för bakslag.",
+      "lessons": ["worry-4-1", "worry-4-2"],
+      "tasks": [
+        { "key": "worry-4-values", "type": "practice", "title": "Två saker som är viktiga för dig", "link": "/ovningar" },
+        { "key": "worry-4-plan", "type": "write", "title": "Skriv din plan framåt", "link": "/program" },
+        { "key": "worry-4-gad7", "type": "measure", "title": "Gör mätningen igen, med humörfrågorna", "link": "/matningar", "auto": "gad7" }
+      ]
+    }
+  ]
+}

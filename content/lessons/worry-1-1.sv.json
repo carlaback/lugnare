@@ -1,0 +1,64 @@
+{
+  "key": "worry-1-1",
+  "version": "2026-12-07.1",
+  "status": "UTKAST",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "title": "Vad oro är",
+  "minutes": 4,
+  "summary": [
+    "Alla oroar sig, och ibland hjälper oron oss att förbereda oss.",
+    "Ibland blir den ihållande och svår att stänga av.",
+    "Det du gör för att dämpa oron kan vara det som håller den kvar."
+  ],
+  "cards": [
+    {
+      "title": "Oro är vanligt",
+      "blocks": [
+        { "type": "p", "text": "Oro är hjärnans sätt att försöka förbereda dig på det som kan gå fel. Ibland hjälper den, till exempel när du kommer ihåg att betala en räkning." }
+      ]
+    },
+    {
+      "title": "När oron inte släpper",
+      "blocks": [
+        { "type": "p", "text": "För en del blir oron ihållande. Den hoppar från ämne till ämne: jobbet på morgonen, någons hälsa vid lunch, pengarna på kvällen." },
+        { "type": "p", "text": "Om du känner igen dig är du långt ifrån ensam. Många har tänkt att de bara är oroliga av sig." }
+      ]
+    },
+    {
+      "title": "Oro märks på tre sätt",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "I tankarna: \"tänk om\", katastrofbilder, svårt att koncentrera sig.",
+            "I kroppen: spända axlar, trötthet, ytlig sömn, orolig mage.",
+            "I det du gör: dubbelkollar, frågar om allt är okej, planerar in i minsta detalj, skjuter upp."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Det du gör spelar roll",
+      "blocks": [
+        { "type": "p", "text": "Det du gör för att dämpa oron ger lättnad direkt. Men det lär också hjärnan att du inte klarar att inte veta. Därför stannar oron kvar." },
+        { "type": "p", "text": "Det här är det viktigaste i programmet. Du kommer att öva på att göra lite annorlunda, ett steg i taget." }
+      ]
+    },
+    {
+      "title": "Den här veckan",
+      "blocks": [
+        { "type": "note", "text": "Skriv en rad i dagboken när oron kommer: vad den handlar om, hur stark den är och vad du gjorde. Du behöver inte ändra något än, bara se." }
+      ]
+    }
+  ],
+  "readMore": [
+    {
+      "title": "Ihållande oro i vården",
+      "blocks": [
+        { "type": "p", "text": "Inom vården kallas ihållande oro som pågått större delen av dagarna i minst sex månader, är svår att styra och påverkar vardagen för generaliserat ångestsyndrom (GAD). Diagnosen ställs av läkare eller psykolog. Du behöver ingen diagnos för att använda Lugnare." },
+        { "type": "p", "text": "Ungefär var tjugonde person får besvär av det slaget någon gång i livet." }
+      ]
+    }
+  ]
+}

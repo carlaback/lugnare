@@ -1,0 +1,34 @@
+{
+  "key": "gad7",
+  "version": "2026-12-07.1",
+  "status": "VALIDATED",
+  "source": "GAD-7, svensk översättning Christer Allgulander. Spitzer m.fl. 2006.",
+  "title": "Så har du mått de senaste två veckorna",
+  "instruction": "Har du under de senaste två veckorna besvärats av något av detta:",
+  "items": [
+    "Känt mig nervös, orolig, spänd",
+    "Inte kunnat låta bli att ängslas",
+    "Ängslats för mycket om olika saker",
+    "Haft svårt att koppla av",
+    "Varit så rastlös att det varit svårt att sitta still",
+    "Varit retlig och lättstörd",
+    "Varit rädd, som om något förfärligt skulle hända"
+  ],
+  "options": ["Inte alls", "Flera dagar", "Flertalet dagar", "Dagligen"],
+  "function": {
+    "question": "Om något av detta förekommit, hur påverkade det din arbetsförmåga, hemsysslor och relationer?",
+    "options": ["Inte alls", "Lite", "Mycket", "Påtagligt störande"]
+  },
+  "bands": [0, 5, 10, 15],
+  "max": 21,
+  "summaries": [
+    "Oron har tagit liten plats de senaste två veckorna.",
+    "Oron har tagit en del plats de senaste två veckorna.",
+    "Oron har tagit ganska mycket plats de senaste två veckorna.",
+    "Oron har tagit mycket plats de senaste två veckorna."
+  ],
+  "readMore": {
+    "title": "Om GAD-7",
+    "text": "GAD-7 är sju frågor som används i vården för att följa oro och ångest över tid. Poängen går från 0 till 21. I forskningen används gränserna 5, 10 och 15 för lindriga, måttliga och svåra besvär. Formuläret ställer ingen diagnos. Det gör bara en läkare eller psykolog."
+  }
+}

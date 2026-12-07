@@ -1,0 +1,14 @@
+{
+  "version": "2026-12-07.1",
+  "status": "UTKAST",
+  "question": "Vad vill du ha hjälp med?",
+  "hint": "Välj ett eller flera. Du kan ändra det när du vill under Profil.",
+  "comingSoon": "Fler verktyg för det här kommer. Under tiden finns övningar och läsning som passar.",
+  "themes": [
+    { "key": "worry", "title": "Oro som inte släpper", "description": "Tankarna snurrar och hoppar från en sak till nästa.", "program": "worry" },
+    { "key": "panic", "title": "Plötsliga ångestattacker", "description": "Kroppen larmar plötsligt, med hjärtklappning eller yrsel.", "program": null },
+    { "key": "social", "title": "Oro i sociala situationer", "description": "Det känns jobbigt att synas, prata eller bli bedömd.", "program": null },
+    { "key": "health", "title": "Oro för min hälsa", "description": "Kroppskänslor eller hälsan tar mycket plats i tankarna.", "program": null },
+    { "key": "sleep", "title": "Sömn och grubbel", "description": "Tankarna håller dig vaken eller drar ner dig.", "program": null }
+  ]
+}
