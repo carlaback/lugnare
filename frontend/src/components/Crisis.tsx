@@ -65,7 +65,7 @@ export function CrisisProvider({ children }: { children: ReactNode }) {
           ))}
         </ul>
         <p className="mt-4 text-sm text-mut">{crisis.footer}</p>
-        <button type="button" className="btn btn-pri mt-2" onClick={close} autoFocus>
+        <button type="button" className="btn btn-pri mt-2" onClick={close}>
           Stäng
         </button>
       </dialog>

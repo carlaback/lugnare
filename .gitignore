@@ -2,10 +2,10 @@
 node_modules/
 
 # test
-/coverage
-/playwright-report
-/test-results
-/blob-report
+coverage/
+playwright-report/
+test-results/
+blob-report/
 
 # next.js
 /.next/

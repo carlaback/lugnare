@@ -13,7 +13,7 @@
   --mut: light-dark(#5b6d63, #a3b5aa);
   --sky: light-dark(#e3efe4, #17261f);
   --deep: light-dark(#2d6a4f, #8fd1ad);
-  --acc: light-dark(#c4592b, #f29a72); /* mörkare än prototypen för kontrast 4,5:1 mot vit text */
+  --acc: light-dark(#b5501f, #f29a72); /* mörkare än prototypen (#e07a4f) för kontrast över 4,5:1 mot vit text */
   --leaf: light-dark(#52a27a, #74c99c);
   --line: light-dark(#d8e4da, #27392f);
   --card: light-dark(#f2f7f1, #14211b);
