@@ -1,5 +1,5 @@
 # beroenden
-/node_modules
+node_modules/
 
 # test
 /coverage
@@ -11,6 +11,7 @@
 /.next/
 /out/
 /build
+dist/
 *.tsbuildinfo
 next-env.d.ts
 
@@ -34,3 +35,6 @@ __pycache__/
 .ruff_cache/
 .coverage
 htmlcov/
+
+# lokala loggar
+*.log
