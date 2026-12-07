@@ -3,7 +3,7 @@ from pydantic import ValidationError
 
 from lugnare_api.config import Settings
 from lugnare_api.logging import _drop_sensitive
-from lugnare_api.mail import magic_link_email
+from lugnare_api.mail import magic_link_email, smtp_credentials
 
 BASE = {
     "secret_key": "x" * 40,
@@ -50,3 +50,10 @@ def test_log_processor_removes_sensitive_keys() -> None:
     assert out["email"] == "[borttaget]"
     assert out["token"] == "[borttaget]"
     assert out["route"] == "/api/me"
+
+
+def test_empty_smtp_credentials_mean_no_login() -> None:
+    s = Settings(smtp_user="", smtp_password="", **BASE)  # type: ignore[arg-type]
+    assert smtp_credentials(s) == (None, None)
+    s = Settings(smtp_user="u", smtp_password="p", **BASE)  # type: ignore[arg-type]
+    assert smtp_credentials(s) == ("u", "p")

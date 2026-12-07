@@ -23,15 +23,25 @@ class SmtpMailer:
         msg["Subject"] = subject
         msg.set_content(body)
         s = self.settings
+        username, password = smtp_credentials(s)
         await aiosmtplib.send(
             msg,
             hostname=s.smtp_host,
             port=s.smtp_port,
             start_tls=s.smtp_tls,
-            username=s.smtp_user,
-            password=s.smtp_password.get_secret_value() if s.smtp_password else None,
+            username=username,
+            password=password,
             timeout=10,
         )
+
+
+def smtp_credentials(s: Settings) -> tuple[str | None, str | None]:
+    """Inloggning mot SMTP bara om både användare och lösenord finns.
+    Tomma värden i .env räknas som saknade (lokalt Mailpit kräver ingen inloggning)."""
+    password = s.smtp_password.get_secret_value() if s.smtp_password else ""
+    if s.smtp_user and password:
+        return s.smtp_user, password
+    return None, None
 
 
 def magic_link_email(link: str, ttl_minutes: int) -> tuple[str, str]:
