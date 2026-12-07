@@ -59,6 +59,9 @@ services:
       MAIL_FROM: "Lugnare <hej@lugnare.example>"
       TRUSTED_IP_HEADER: x-real-ip
       RATE_LIMIT_MULTIPLIER: ${RATE_LIMIT_MULTIPLIER:-1}
+      # Lokal huvudnyckel för fältkryptering. Bara för utveckling (D-027).
+      KMS_PROVIDER: local
+      LOCAL_KEK: ${LOCAL_KEK:-ZGV2LW9ubHkta2VrLTAxMjM0NTY3ODlhYmNkZWYwMTI=}
     depends_on:
       migrate: { condition: service_completed_successfully }
       mailpit: { condition: service_started }

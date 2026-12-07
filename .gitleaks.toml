@@ -1,7 +1,8 @@
-# De lokala utvecklingslösenorden i docker-compose.yml och testerna är inte hemligheter.
+# De lokala utvecklingslösenorden och nycklarna i docker-compose.yml och testerna är inte hemligheter.
+# Base64-värdena avkodas till "dev-only-kek-…" och "test-kek-…".
 [extend]
 useDefault = true
 
 [allowlist]
 description = "Lokala utvecklings- och testvärden"
-regexes = ['''dev-only-[a-z-]+-0123456789''', '''test-[a-z-]+-key-0123456789''', '''dev-(app|auth|migrator|readonly|postgres)''']
+regexes = ['''ZGV2LW9ubHkta2Vr[A-Za-z0-9+/=]+''', '''dGVzdC1rZWst[A-Za-z0-9+/=]+''', '''dev-only-[a-z-]+-0123456789''', '''test-[a-z-]+-key-0123456789''', '''dev-(app|auth|migrator|readonly|postgres)''']
