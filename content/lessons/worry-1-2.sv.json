@@ -1,0 +1,54 @@
+{
+  "key": "worry-1-2",
+  "version": "2026-12-07.1",
+  "status": "UTKAST",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "title": "Varför oron stannar kvar",
+  "minutes": 5,
+  "summary": [
+    "Fyra saker gör att oro fastnar.",
+    "Det är svårt att stå ut med att inte veta, och det är lätt att tro att oron hjälper eller inte går att styra.",
+    "Oron är också ett sätt att slippa känna rädslan fullt ut."
+  ],
+  "cards": [
+    {
+      "title": "1. Det är svårt att inte veta",
+      "blocks": [
+        { "type": "p", "text": "Om det känns outhärdligt att inte veta blir oron ett sätt att försöka få visshet. Men framtiden går aldrig att veta säkert. Därför tar oron aldrig slut." }
+      ]
+    },
+    {
+      "title": "2. Tron att oron hjälper",
+      "blocks": [
+        { "type": "p", "text": "\"Om jag oroar mig är jag förberedd.\" \"Om jag slutar oroa mig bryr jag mig inte.\" Sådana tankar sätter igång oron." }
+      ]
+    },
+    {
+      "title": "3. Tron att oron inte går att styra",
+      "blocks": [
+        { "type": "p", "text": "Om du tror att oron inte går att styra börjar du oroa dig över oron. I vecka 2 får du testa att skjuta upp den. Många blir förvånade över att det går." }
+      ]
+    },
+    {
+      "title": "4. Oron håller känslan på avstånd",
+      "blocks": [
+        { "type": "p", "text": "Oro sker mest i ord, i tankar som \"tänk om\". Det dämpar känslan för stunden, men du möter aldrig det du är rädd för fullt ut. Därför kommer rädslan tillbaka." }
+      ]
+    },
+    {
+      "title": "Den här veckan",
+      "blocks": [
+        { "type": "note", "text": "Fortsätt skriva i dagboken. Lägg märke till vilken av de fyra sakerna du känner igen mest hos dig." }
+      ]
+    }
+  ],
+  "readMore": [
+    {
+      "title": "Forskningen bakom",
+      "blocks": [
+        { "type": "p", "text": "De fyra sakerna kommer från två forskningsspår: KBT inriktad på osäkerhet (Dugas och kollegor) och metakognitiv teori (Wells). Båda har prövats i flera studier vid ihållande oro." }
+      ]
+    }
+  ]
+}

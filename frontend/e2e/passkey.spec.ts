@@ -31,7 +31,8 @@ test("lägg till passkey och logga in med den", async ({ page, context, browserN
 
   await page.goto("/logga-in");
   await page.getByRole("button", { name: "Logga in med passkey" }).click();
-  await expect(page).toHaveURL(/\/hem$/);
+  // Kontot har inte gått igenom välkomstflödet, så Hem skickar vidare dit.
+  await expect(page).toHaveURL(/\/valkommen$/);
 
   const session = await page.request.get("/api/auth/session");
   expect((await session.json()).auth_method).toBe("passkey");

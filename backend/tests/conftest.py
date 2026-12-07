@@ -18,6 +18,8 @@ os.environ.update(
         "DATABASE_URL_AUTH": f"postgresql://lugnare_auth:dev-auth@{TEST_DB}/lugnare_test",
         "TEST_DATABASE_URL_MIGRATOR": f"postgresql://lugnare_migrator:dev-migrator@{TEST_DB}/lugnare_test",
         "TRUSTED_IP_HEADER": "",
+        "KMS_PROVIDER": "local",
+        "LOCAL_KEK": "dGVzdC1rZWstMDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY=",  # 32 byte, bara för test
     }
 )
 
@@ -67,3 +69,6 @@ async def clean_db() -> None:
             "truncate auth.users, auth.magic_links, auth.webauthn_challenges, "
             "auth.rate_limits, app.audit_log restart identity cascade"
         )
+    from lugnare_api.crypto import user_keys
+
+    user_keys().clear()

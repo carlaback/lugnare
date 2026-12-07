@@ -28,7 +28,7 @@ export class ApiError extends Error {
 
 const errorSchema = z.object({ detail: z.string() }).partial();
 
-type Method = "GET" | "POST" | "DELETE";
+type Method = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 
 export async function api<T>(method: Method, path: string, schema: z.ZodType<T>, body?: unknown): Promise<T> {
   const headers: Record<string, string> = { Accept: "application/json" };

@@ -12,9 +12,19 @@ import { sessionKey } from "./lib/session";
 import { Account } from "./routes/Account";
 import { Consent } from "./routes/Consent";
 import { Login } from "./routes/Login";
-import { ComingSoon, Home, NotFound, Privacy } from "./routes/Placeholders";
+import { applyStoredReadability } from "./lib/readability";
+import { BreathingPage, Exercises } from "./routes/Exercises";
+import { Home } from "./routes/Home";
+import { Journal } from "./routes/Journal";
+import { Lesson } from "./routes/Lesson";
+import { Measurements } from "./routes/Measurements";
+import { Onboarding } from "./routes/Onboarding";
+import { ComingSoon, NotFound, Privacy } from "./routes/Placeholders";
+import { Profile } from "./routes/Profile";
 import { Start } from "./routes/Start";
 import { Verify } from "./routes/Verify";
+
+applyStoredReadability();
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFocus: false } } });
 
@@ -34,13 +44,23 @@ const router = createBrowserRouter([
         ],
       },
       {
+        element: <RequireAuth requireOnboarding={false} />,
+        children: [
+          { path: "/valkommen", element: <Onboarding /> },
+          { path: "/ovningar/andning", element: <BreathingPage /> },
+          { path: "/profil", element: <Profile /> },
+        ],
+      },
+      {
         element: <RequireAuth />,
         children: [
           { path: "/hem", element: <Home /> },
-          { path: "/ovningar", element: <ComingSoon title="Övningar" /> },
-          { path: "/dagbok", element: <ComingSoon title="Dagbok" /> },
-          { path: "/matningar", element: <ComingSoon title="Mätningar" /> },
+          { path: "/lektion/:key", element: <Lesson /> },
+          { path: "/ovningar", element: <Exercises /> },
+          { path: "/dagbok", element: <Journal /> },
+          { path: "/matningar", element: <Measurements /> },
           { path: "/las-mer", element: <ComingSoon title="Läs mer" /> },
+          { path: "/program", element: <ComingSoon title="Programmet" /> },
         ],
       },
       { path: "*", element: <NotFound /> },

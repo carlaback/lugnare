@@ -28,7 +28,9 @@ export function Start() {
           <h2>Vad Lugnare är, och inte är</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5">
             <li>Självhjälp för vuxna med lindrig till måttlig oro och ångest, byggd på KBT.</li>
+            {/* språkregel-undantag:start (ska säga vad appen inte är, D-024) */}
             <li>Inte vård, och ingen diagnos. Lugnare ersätter inte en behandlare.</li>
+            {/* språkregel-undantag:slut */}
             <li>
               Inte för akuta lägen. Har du tankar på att ta ditt liv: ring 112 eller Självmordslinjen 90101. Knappen{" "}
               <b>Akut hjälp</b> finns alltid högst upp.

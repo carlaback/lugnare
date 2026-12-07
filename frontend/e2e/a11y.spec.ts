@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { registerAndConsent } from "./helpers";
+import { newUserAtHome, registerAndConsent } from "./helpers";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
@@ -22,9 +22,48 @@ test("krisvyn uppfyller WCAG 2.2 AA enligt axe", async ({ page }) => {
   await check(page);
 });
 
-test("inloggade sidor uppfyller WCAG 2.2 AA enligt axe", async ({ page }) => {
+test("välkomstflödet uppfyller WCAG 2.2 AA enligt axe", async ({ page }) => {
   await registerAndConsent(page);
-  for (const path of ["/hem", "/konto", "/dagbok"]) {
+  await check(page);
+  await page.getByRole("button", { name: "Börja" }).click();
+  await check(page);
+  await page.getByRole("button", { name: "Fortsätt utan namn" }).click();
+  await check(page);
+  await page.getByRole("checkbox", { name: /Oro som inte släpper/ }).check();
+  await page.getByRole("button", { name: "Spara och fortsätt" }).click();
+  await expect(page.getByText("Fråga 1 av 8")).toBeVisible();
+  await check(page);
+});
+
+test("inloggade sidor uppfyller WCAG 2.2 AA enligt axe, i ljust och mörkt läge", async ({ page }) => {
+  await newUserAtHome(page);
+  for (const scheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    for (const path of [
+      "/hem",
+      "/lektion/worry-1-1",
+      "/dagbok",
+      "/matningar",
+      "/profil",
+      "/konto",
+      "/ovningar",
+      "/ovningar/andning",
+    ]) {
+      await page.goto(path);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      await check(page);
+    }
+  }
+});
+
+test("högkontrast och större text uppfyller WCAG 2.2 AA enligt axe", async ({ page }) => {
+  await newUserAtHome(page);
+  await page.goto("/profil");
+  await page.getByRole("radio", { name: "Störst" }).check();
+  await page.getByRole("checkbox", { name: "Högre kontrast" }).check();
+  await expect(page.locator("html")).toHaveAttribute("data-contrast", "high");
+  await expect(page.locator("html")).toHaveAttribute("data-text-size", "2");
+  for (const path of ["/hem", "/dagbok"]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await check(page);

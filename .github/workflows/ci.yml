@@ -43,6 +43,8 @@ jobs:
           uv run alembic check
       - name: Tester
         run: uv run pytest --cov --cov-report=term --cov-fail-under=80
+      - name: Säkerhetsreglerna har full täckning
+        run: uv run pytest tests/unit/test_safety.py --cov=lugnare_api.safety --cov-report=term-missing --cov-fail-under=100
       - name: Sårbarheter i beroenden
         run: |
           uv export --frozen --no-dev --no-emit-project --format requirements-txt > /tmp/req.txt

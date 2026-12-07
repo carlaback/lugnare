@@ -1,0 +1,32 @@
+{
+  "version": "2026-12-07.1",
+  "status": "UTKAST",
+  "note": "Texterna som visas när en säkerhetsregel gäller. Reglerna finns i backend/src/lugnare_api/safety/rules.py. Ska granskas av legitimerad psykolog före lansering.",
+  "rules": {
+    "SR-001": {
+      "care": {
+        "title": "Prata med någon",
+        "text": "Du har svarat att du haft tankar på att det skulle vara bättre om du var död eller på att skada dig. Du behöver inte bära det själv. Det finns hjälp dygnet runt.",
+        "button": "Visa stödlinjer"
+      }
+    },
+    "SR-002": {
+      "care": {
+        "title": "Ta kontakt med vården",
+        "text": "Oron har tagit mycket plats de senaste två veckorna. Kontakta din vårdcentral eller ring 1177 för en bedömning. Det finns behandling som hjälper, och Lugnare kan vara ett komplement."
+      }
+    },
+    "SR-003": {
+      "care": {
+        "title": "Det kan vara bra att prata med vården",
+        "text": "Oron verkar påverka vardagen. Det kan vara bra att också kontakta vårdcentralen eller ringa 1177."
+      }
+    },
+    "SR-004": {
+      "care": {
+        "title": "Oron har ökat",
+        "text": "Oron har ökat tre mätningar i rad. Kontakta vårdcentralen eller ring 1177 om det inte vänder."
+      }
+    }
+  }
+}

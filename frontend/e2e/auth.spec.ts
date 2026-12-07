@@ -1,10 +1,11 @@
 import { expect, test } from "@playwright/test";
 import { magicLinkFor, registerAndConsent, uniqueEmail } from "./helpers";
 
-test("registrering med magisk länk leder till samtycke och sedan Hem", async ({ page }) => {
+test("registrering med magisk länk leder till samtycke och sedan välkomstflödet", async ({ page }) => {
   await registerAndConsent(page);
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.getByRole("navigation", { name: "Huvudmeny" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Välkommen till Lugnare" })).toBeVisible();
+  // En sak i taget: ingen meny under välkomstflödet.
+  await expect(page.getByRole("navigation", { name: "Huvudmeny" })).toBeHidden();
 });
 
 test("hälsodelar kräver samtycke", async ({ page }) => {
@@ -38,7 +39,7 @@ test("en magisk länk fungerar bara en gång", async ({ page, browser }) => {
 test("utloggning ogiltigförklarar sessionen på servern", async ({ page, context }) => {
   await registerAndConsent(page);
   const cookies = await context.cookies();
-  await page.getByRole("link", { name: "Konto" }).click();
+  await page.goto("/konto");
   await page.getByRole("button", { name: "Logga ut" }).click();
   await expect(page).toHaveURL(/\/$/);
 

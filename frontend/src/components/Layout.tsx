@@ -1,4 +1,4 @@
-import { NavLink, Outlet, Link } from "react-router";
+import { NavLink, Outlet, Link, useLocation } from "react-router";
 import { CrisisButton } from "./Crisis";
 import { Logo } from "./Brand";
 import { useSession } from "@/lib/session";
@@ -48,9 +48,12 @@ function MainNav() {
 
 export function Layout() {
   const { data: session } = useSession();
+  const { pathname } = useLocation();
   const loggedIn = Boolean(session);
+  // Under välkomstflödet och samtycket visas ingen meny: en sak i taget.
+  const showNav = loggedIn && !["/valkommen", "/samtycke"].includes(pathname);
   return (
-    <div className={loggedIn ? "pb-[78px] md:pb-0" : ""}>
+    <div className={showNav ? "pb-[78px] md:pb-0" : ""}>
       <a href="#innehall" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 btn">
         Hoppa till innehållet
       </a>
@@ -63,10 +66,10 @@ export function Layout() {
             <Logo />
             Lugnare
           </Link>
-          {loggedIn && <MainNav />}
-          {loggedIn && (
-            <Link to="/konto" className="btn min-h-[40px] px-3.5 text-sm">
-              Konto
+          {showNav && <MainNav />}
+          {showNav && (
+            <Link to="/profil" className="btn min-h-[40px] px-3.5 text-sm">
+              Profil
             </Link>
           )}
           <CrisisButton />
@@ -84,11 +87,13 @@ export function Footer() {
   return (
     <footer className="mt-14 border-t border-line pt-7 pb-10 text-sm text-mut">
       {/* MDR: formuleringen håller appen som självhjälp. Se docs/legal/MDR.md. */}
+      {/* språkregel-undantag:start (sidfoten ska säga vad appen inte är, D-024) */}
       <div className="wrap">
         <p className="max-w-[68ch]">
           <b>Lugnare</b> är självhjälp för lindrig till måttlig oro. Appen är inte vård, ställer ingen diagnos och
           ersätter inte bedömning eller behandling. Vid akut fara: ring 112.
         </p>
+        {/* språkregel-undantag:slut */}
         <p className="mt-2">
           <Link to="/integritet">Integritet</Link>
         </p>

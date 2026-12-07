@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { registerAndConsent } from "./helpers";
+import { newUserAtHome } from "./helpers";
 
 test("Akut hjälp nås med ett tryck utan inloggning", async ({ page }) => {
   await page.goto("/");
@@ -14,8 +14,8 @@ test("Akut hjälp nås med ett tryck utan inloggning", async ({ page }) => {
 });
 
 test("Akut hjälp finns i varje vy när man är inloggad", async ({ page }) => {
-  await registerAndConsent(page);
-  for (const path of ["/hem", "/ovningar", "/dagbok", "/matningar", "/las-mer", "/konto"]) {
+  await newUserAtHome(page);
+  for (const path of ["/hem", "/ovningar", "/dagbok", "/matningar", "/las-mer", "/konto", "/profil"]) {
     await page.goto(path);
     await expect(page.getByRole("button", { name: "Akut hjälp" })).toBeVisible();
   }
