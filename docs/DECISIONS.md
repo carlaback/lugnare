@@ -100,3 +100,27 @@ Ersätter D-001 (Next.js), D-002 (Drizzle) och D-003 (Better Auth). Projektägar
 
 ## D-018 Separata databasroller för inloggning och app — **beslutat**
 Inloggningskoden (`lugnare_auth`) når bara schemat `auth`. Resten av API:t (`lugnare_app`) når `app` genom RLS och bara sin egen rad i `auth.users`. En bugg i appkoden kan alltså inte läsa sessioner eller passkeys. Ägarrollen omfattas av `FORCE ROW LEVEL SECURITY` och kan inte heller läsa användardata.
+
+---
+
+## Beslut 2026-12-07 (efter research, se docs/research/SAMMANSTALLNING.md)
+
+## D-013 Övningsbiblioteket — **uppdaterat**
+- **Konkret tänkande:** evidensnivån sänks till *Begränsad* vid GAD, eftersom det saknas publicerad RCT. Övningen visas som komplement och kortet påstår inte att den har stöd vid GAD.
+- **Snabbavslappning:** visas som steg 5 i trappan för tillämpad avslappning. Kortet anger att stödet gäller hela metoden. Den finns kvar under "Jobbigt just nu".
+- Antalet övningar är fortfarande 17.
+
+## D-014 PSWQ — **ingår inte i v1**
+Det finns ingen publicerad svensk validering, licensuppgiften bygger bara på andrahandskällor, och rättigheterna till den svenska översättningen är oklara. Kan tas med senare om skriftligt tillstånd finns.
+
+## D-019 PHQ-9 med officiell text — **beslutat**
+Texten hämtas från den officiella svenska versionen från PHQ Screeners (Pfizer). Där står att inget tillstånd krävs. Fråga 9 är kontrollerad mot två källor och ersätter prototypens formulering. Fråga 1–8 behåller `NEEDS_VALIDATION` tills de är kontrollerade ord för ord.
+
+## D-020 Krisnummer i innehållsfil — **beslutat**
+`content/crisis/lines.sv.json` innehåller 112, 1177, Mind Självmordslinjen 90101, Hjälplinjen 90390, Jourhavande medmänniska och Jourhavande präst, med källa och `verifiedAt` per linje. Ångestförbundet ligger under "Mer stöd". Krisvyn fungerar utan inloggning och utan nätverk, eftersom filen byggs in i frontend.
+
+## D-011 Hosting — **rekommendation: Scaleway**, väntar på beslut
+Fly.io saknar Managed Postgres i Stockholm. Där ligger kontrollplan och secrets i USA, volymsnapshots i us-east-1, kundhanterade nycklar saknas och det finns inget avtal om behandling enbart i EU. Scaleway har hanterad Postgres, Key Manager och transaktionsmejl inom EU hos ett EU-bolag. Region: Paris eller Amsterdam. Koden är fortfarande inte bunden till någon leverantör.
+
+## D-012 E-post — **rekommendation: Scaleway TEM**, väntar på beslut
+Bara region Paris, inga underbiträden utanför EU, omkring €1,20 i månaden för 5 000 mejl.
