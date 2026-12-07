@@ -1,5 +1,7 @@
 # Lugnare – plan
 
+> **Obs:** stacken byttes 2026-12-06 till Vite + React och FastAPI (D-016). Avsnitt 1–2 beskriver den ursprungliga Next.js-planen; aktuell arkitektur finns i README.md. Datamodell, säkerhetsupplägg och milstolpar gäller fortfarande.
+
 Status: **frågorna är besvarade 2026-12-06, se DECISIONS.md D-004 och D-011–D-015**. Hosting och e-postleverantör skjuts upp och blockerar inte milstolpe 1–4.
 
 Underlag: `docs/reference/PROMPT_claude_code.md` (kraven), `prototyp.html`, `ovningar.md`, `genomgang.md`.

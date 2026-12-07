@@ -1,0 +1,114 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (lint, typer, tester, audit)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DATABASE_URL_MIGRATOR: postgresql://lugnare_migrator:dev-migrator@localhost:5433/lugnare_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.13"
+          enable-cache: true
+      - name: Starta Postgres med roller
+        working-directory: .
+        run: docker compose up -d --wait db
+      - run: uv sync --frozen
+      - name: Lint och format
+        run: |
+          uv run ruff check src tests migrations
+          uv run ruff format --check src tests migrations
+      - name: Typkontroll
+        run: uv run mypy
+      - name: Migrationer och kontroll att modellerna stämmer
+        run: |
+          uv run alembic upgrade head
+          uv run alembic check
+      - name: Tester
+        run: uv run pytest --cov --cov-report=term --cov-fail-under=80
+      - name: Sårbarheter i beroenden
+        run: |
+          uv export --frozen --no-dev --no-emit-project --format requirements-txt > /tmp/req.txt
+          uv run pip-audit -r /tmp/req.txt --disable-pip
+
+  frontend:
+    name: Frontend (lint, typer, tester, bygge, audit)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Bygget får inte innehålla inline-skript
+        run: "! grep -E '<script>|<script [^>]*>[^<]' dist/index.html"
+      - run: npm audit --audit-level=high
+
+  e2e:
+    name: E2E (Playwright + axe, mobil och desktop)
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    env:
+      RATE_LIMIT_MULTIPLIER: "100"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Starta hela appen
+        run: docker compose up -d --build --wait web
+      - run: npm ci
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: npx playwright test
+        working-directory: frontend
+      - name: Loggar vid fel
+        if: failure()
+        run: docker compose logs api web migrate
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: frontend/playwright-report
+          retention-days: 7
+
+  secrets:
+    name: Hemligheter i repot
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

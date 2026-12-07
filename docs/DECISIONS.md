@@ -124,3 +124,12 @@ Fly.io saknar Managed Postgres i Stockholm. Där ligger kontrollplan och secrets
 
 ## D-012 E-post — **rekommendation: Scaleway TEM**, väntar på beslut
 Bara region Paris, inga underbiträden utanför EU, omkring €1,20 i månaden för 5 000 mejl.
+
+## D-021 Rate limiting i Postgres — **beslutat**
+Fasta tidsfönster i `auth.rate_limits`, delat mellan alla API-instanser. Det räcker för den trafik appen väntas ha och kräver ingen extra tjänst. Byt till Redis om det blir en flaskhals. `RATE_LIMIT_MULTIPLIER` höjer gränserna i e2e-tester och är låst till 1 i staging och produktion.
+
+## D-022 Accentfärgen mörkare än i prototypen — **beslutat**
+Prototypens `#e07a4f` ger kontrasten 3,0:1 mot vit text och klarar inte WCAG AA. I ljust läge används `#b5501f` (5,1:1). Mörkt läge är oförändrat. axe kontrollerar kontrasten i e2e.
+
+## D-023 Lokala portar — **beslutat**
+Postgres använder 5433 och API:t 8010 lokalt, eftersom 5432 och 8000 redan används av andra projekt på utvecklingsdatorn.
