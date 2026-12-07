@@ -1,9 +1,9 @@
 import { useMutation } from "@tanstack/react-query";
 import { browserSupportsWebAuthn, startAuthentication } from "@simplewebauthn/browser";
 import { useState, type FormEvent } from "react";
-import { useNavigate, useSearchParams } from "react-router";
+import { Navigate, useNavigate, useSearchParams } from "react-router";
 import { api, ApiError, okSchema, optionsSchema } from "@/lib/api";
-import { useRefreshSession } from "@/lib/session";
+import { useRefreshSession, useSession } from "@/lib/session";
 
 export function Login() {
   const [email, setEmail] = useState("");
@@ -11,6 +11,7 @@ export function Login() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const refresh = useRefreshSession();
+  const { data: session } = useSession();
 
   const magic = useMutation({
     mutationFn: (address: string) => api("POST", "/api/auth/magic-link", okSchema, { email: address }),
@@ -28,6 +29,8 @@ export function Login() {
       navigate("/hem", { replace: true });
     },
   });
+
+  if (session) return <Navigate to="/hem" replace />;
 
   function submit(e: FormEvent) {
     e.preventDefault();
