@@ -80,6 +80,15 @@ export function useUpdateSettings() {
   return useMutation({
     mutationFn: (body: Partial<Omit<Settings, "one_thing_active">>) =>
       api("PATCH", "/api/settings", settingsSchema, body),
+    // Visa ändringen direkt, och backa om servern inte sparade den.
+    onMutate: (body) => {
+      const previous = qc.getQueryData<Settings>(keys.settings);
+      if (previous) qc.setQueryData(keys.settings, { ...previous, ...body });
+      return { previous };
+    },
+    onError: (_e, _body, ctx) => {
+      if (ctx?.previous) qc.setQueryData(keys.settings, ctx.previous);
+    },
     onSuccess: (settings) => {
       qc.setQueryData(keys.settings, settings);
       void qc.invalidateQueries({ queryKey: keys.home });

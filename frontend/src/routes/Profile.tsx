@@ -116,9 +116,14 @@ function Toggle({ label, checked, onChange }: { label: string; checked: boolean;
   );
 }
 
-function Readability({ settings }: { settings: Settings }) {
+function Readability({ settings: saved }: { settings: Settings }) {
   const update = useUpdateSettings();
-  const set = (body: Parameters<typeof update.mutate>[0]) => update.mutate(body);
+  // Valet syns direkt i formuläret och sparas sedan på kontot.
+  const [settings, setSettings] = useState(saved);
+  const set = (body: Parameters<typeof update.mutate>[0]) => {
+    setSettings((s) => ({ ...s, ...body }));
+    update.mutate(body);
+  };
   return (
     <section className="card" aria-labelledby="read-title">
       <h2 id="read-title">Läsa och se</h2>
