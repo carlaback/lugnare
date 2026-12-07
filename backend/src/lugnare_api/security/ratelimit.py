@@ -12,7 +12,7 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 from starlette.requests import Request
 
-from ..config import Settings
+from ..config import Settings, get_settings
 
 
 @dataclass(frozen=True)
@@ -57,7 +57,7 @@ async def hit(session: AsyncSession, limit: Limit, subject: str) -> int:
 
 
 async def allowed(session: AsyncSession, limit: Limit, subject: str) -> bool:
-    return await hit(session, limit, subject) <= limit.max
+    return await hit(session, limit, subject) <= limit.max * get_settings().rate_limit_multiplier
 
 
 async def slow_down(failures: int) -> None:

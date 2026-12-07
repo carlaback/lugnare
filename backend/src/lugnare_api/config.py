@@ -39,6 +39,9 @@ class Settings(BaseSettings):
     # Header som en betrodd proxy sätter med klientens IP. Tom = använd TCP-avsändaren.
     trusted_ip_header: str | None = None
 
+    # Höjer alla rate limit-gränser. Bara för e2e-tester i CI, låst till 1 i staging och produktion.
+    rate_limit_multiplier: int = Field(default=1, ge=1, le=1000)
+
     session_idle_minutes: int = 30
     session_absolute_hours: int = 12
     magic_link_ttl_minutes: int = 15
@@ -63,6 +66,8 @@ class Settings(BaseSettings):
                 raise ValueError("SECRET_KEY har ett utvecklingsvärde")
             if "dev-only" in self.pseudonym_key.get_secret_value():
                 raise ValueError("PSEUDONYM_KEY har ett utvecklingsvärde")
+            if self.rate_limit_multiplier != 1:
+                raise ValueError("RATE_LIMIT_MULTIPLIER måste vara 1 i staging och produktion")
         return self
 
 

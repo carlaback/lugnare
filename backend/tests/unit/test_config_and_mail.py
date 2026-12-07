@@ -57,3 +57,13 @@ def test_empty_smtp_credentials_mean_no_login() -> None:
     assert smtp_credentials(s) == (None, None)
     s = Settings(smtp_user="u", smtp_password="p", **BASE)  # type: ignore[arg-type]
     assert smtp_credentials(s) == ("u", "p")
+
+
+def test_rate_limit_multiplier_locked_in_production() -> None:
+    with pytest.raises(ValidationError, match="RATE_LIMIT_MULTIPLIER"):
+        Settings(
+            app_env="production",
+            public_url="https://lugnare.se",
+            rate_limit_multiplier=10,
+            **BASE,  # type: ignore[arg-type]
+        )
