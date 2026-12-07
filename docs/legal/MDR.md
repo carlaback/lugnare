@@ -7,7 +7,9 @@ En app kan räknas som medicinteknisk produkt (EU 2017/745, MDR) om tillverkaren
 ## Det som håller appen som självhjälp
 
 - Appen beskriver sig som **självhjälp**, aldrig som behandling eller vård. Den säger tydligt att den inte ställer diagnos och inte ersätter en behandlare.
-- Skattningarna (GAD-7, PHQ-9) visar poäng och nivå enligt publicerade gränsvärden. De **ställer ingen diagnos** och anpassar inte "behandlingen".
+- Skattningarna (GAD-7, PHQ-9) visas som "så har du mått", med poäng och graf. De visas **aldrig som en etikett** som "måttlig ångest" och ställer ingen diagnos. Gränsvärdena används bara för grafens zoner, meningen om hur mycket plats oron tagit och säkerhetsreglerna (D-024).
+- **Användaren väljer själv vad hen vill ha hjälp med** (teman). Appen föreslår eller väljer aldrig ett tema utifrån svaren (D-025).
+- Ett test söker efter ord som "diagnos", "behandling", "symtom" och "patient" i innehållet och UI-texterna. Undantagen är Läs mer, hänvisningar till vården och juridiska texter.
 - Säkerhetsreglerna **rekommenderar kontakt med vården** och visar krisnummer. De fattar inga individuella behandlingsbeslut.
 - Programmet är detsamma för alla. Veckorna låses upp efter tid och lästa lektioner, inte efter klinisk bedömning.
 - Inga påståenden om effekt utan källa.
@@ -31,5 +33,11 @@ grep -rn "MDR:" frontend/src backend/src content
 |---|---|
 | `frontend/src/routes/Start.tsx` | "Vad Lugnare är, och inte är" |
 | `frontend/src/components/Layout.tsx` | Sidfoten: självhjälp, inte vård |
+| `frontend/src/routes/Onboarding.tsx` | Välkomstflödet: vad appen är och inte är, sammanfattning utan etiketter |
+| `frontend/src/components/CareNotes.tsx` | Texterna när en säkerhetsregel gäller |
+| `backend/src/lugnare_api/safety/rules.py` | Säkerhetsreglerna SR-001 till SR-005 |
+| `content/safety/rules.sv.json` | Texterna som hänvisar till vården |
+| `content/instruments/*.sv.json` | Meningar som beskriver hur man mått, utan etiketter |
+| `frontend/tests/language.test.ts` | Testet för förbjudna ord |
 
-Listan byggs ut i milstolpe 2 (resultattexter för skattningar och säkerhetsregler) och milstolpe 3 (lektioner).
+Listan byggs ut i milstolpe 3 (lektioner vecka 2–4) och milstolpe 4 (övningar).

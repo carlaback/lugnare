@@ -9,8 +9,8 @@ Ett självhjälpsprogram på svenska för vuxna med lindrig till måttlig oro oc
 | Milstolpe | Innehåll | Status |
 |---|---|---|
 | 1. Grund | Repo, CI, Docker, databas med RLS, inloggning (magisk länk + passkeys), samtycke, layout, krisvy | Klar |
-| 2. Kärnan | Fältkryptering, välkomstflöde, GAD-7/PHQ-9, säkerhetsregler, Hem, dagbok, mätningar | Nästa |
-| 3. Programmet | Innehållsmodell, vecka 1–4, upplåsning, återfallsplan | Ej påbörjad |
+| 2. Kärnan | Fältkryptering, profil och teman, välkomstflöde med GAD-7/PHQ-9, säkerhetsregler, Hem med nästa steg, lektionsformat med uppläsning (vecka 1), dagbok, mätningar, läsbarhet och Bara en sak idag | Klar |
+| 3. Programmet | Lektioner vecka 2–4, uppgifter, återfallsplan | Nästa |
 | 4. Övningar | 17 övningar med interaktiva verktyg | Ej påbörjad |
 | 5. GDPR och admin | Export, radering, crypto-shredding, påminnelser, admin med passkey | Ej påbörjad |
 | 6. Härdning | OWASP ASVS L2, hotmodell, tillgänglighet, prestanda, juridiska utkast | Ej påbörjad |
@@ -34,11 +34,16 @@ PostgreSQL 16              schema auth (bara inloggningskoden) och app (alltid m
 - **Backend:** FastAPI, SQLAlchemy 2, Alembic, Pydantic och py_webauthn. Python 3.13 med mypy i strict-läge.
 - **Databas:** fyra roller med minsta behörighet. Ingen av dem är superuser eller får kringgå RLS. App-rollen når bara rader för den inloggade användaren, även om en fråga skulle glömma att filtrera.
 - **Säkerhet:**
+  - Fältkryptering: dagbok, skattningar, profil och utkast krypteras med en nyckel per användare (AES-256-GCM), som i sin tur är krypterad med en huvudnyckel i en KMS. Lokalt ligger huvudnyckeln i `LOCAL_KEK`. Appen startar inte i staging eller produktion förrän en riktig KMS är inkopplad (D-027).
   - Inloggning utan lösenord, med magiska länkar som är engångs och bara lagras som hash, samt passkeys som kräver användarverifiering.
   - Sessioner på servern: utloggning efter 30 minuters inaktivitet, högst 12 timmar, ny session vid varje inloggning.
   - Origin-kontroll och CSRF-token på alla anrop som ändrar något.
   - Rate limiting med inbromsning efter misslyckade försök.
   - Loggar utan personuppgifter.
+
+### Låg ork
+
+Appen är byggd för den som har svårt att koncentrera sig. En fråga per skärm i välkomstflödet och i mätningarna. Lektioner börjar med "Kort sagt", visar ett kort i taget och går att lyssna på. Läget "Bara en sak idag" visar bara nästa steg den första veckan. Påbörjade formulär och läsposition sparas krypterat på servern. Uppläsningen använder webbläsarens svenska talsyntes. Den spelar inte med avstängd skärm. Det kommer att fungera med inspelade ljudfiler (D-031).
 
 Besluten och skälen bakom dem finns i [docs/DECISIONS.md](docs/DECISIONS.md). Planen finns i [docs/PLAN.md](docs/PLAN.md).
 
@@ -79,7 +84,8 @@ cd frontend && npm install && npm run dev   # http://localhost:5173
 | Backend: enhets- och integrationstester mot riktig Postgres | `cd backend && uv run pytest` |
 | Backend: lint, format, typer | `uv run ruff check src tests && uv run mypy` |
 | Backend: modellerna stämmer med databasen | `uv run alembic check` |
-| Frontend: enhetstester | `cd frontend && npm test` |
+| Säkerhetsreglerna, 100 % täckning | `uv run pytest tests/unit/test_safety.py --cov=lugnare_api.safety --cov-fail-under=100` |
+| Frontend: enhetstester och språktest | `cd frontend && npm test` |
 | Frontend: lint och typer | `npm run lint && npm run typecheck` |
 | E2E med Playwright och axe, mobil och desktop | `RATE_LIMIT_MULTIPLIER=100 docker compose up -d --build` och sedan `cd frontend && npx playwright test` |
 
@@ -109,10 +115,11 @@ Vid deploy körs migrationerna först, som ett separat steg med rollen `lugnare_
 
 ## Kvar före skarp lansering
 
-- Klinisk granskning av alla texter av legitimerad psykolog
+- Klinisk granskning av alla texter av legitimerad psykolog, särskilt säkerhetsreglerna (`backend/src/lugnare_api/safety/rules.py`) och deras texter (`content/safety/rules.sv.json`)
 - Kontroll av PHQ-9 ord för ord mot den officiella svenska versionen
 - Juridisk granskning av samtycke, integritetspolicy och villkor, samt DPIA
 - Val av hosting och e-postleverantör, med DPA
+- KMS hos vald leverantör för huvudnyckeln. Utan den startar appen inte i produktion
 - Penetrationstest
 - BankID, om det behövs
 - Kontroll av krisnummer och öppettider
