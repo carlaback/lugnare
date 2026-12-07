@@ -5,7 +5,7 @@ from datetime import datetime
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import BigInteger, Boolean, DateTime, Identity, Integer, LargeBinary, Text, func
+from sqlalchemy import BigInteger, Boolean, DateTime, Identity, Integer, LargeBinary, SmallInteger, Text, func
 from sqlalchemy.dialects.postgresql import ARRAY, CITEXT, JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from sqlalchemy.schema import ForeignKey
@@ -113,3 +113,106 @@ class AuditLog(Base):
     action: Mapped[str] = mapped_column(Text)
     actor: Mapped[str | None] = mapped_column(Text)
     meta: Mapped[dict[str, Any]] = mapped_column(JSONB, server_default="{}")
+
+
+# --- Milstolpe 2 (migrations/sql/0002_karnan.sql). payload är alltid krypterad. ---
+
+
+class UserKey(Base):
+    __tablename__ = "user_keys"
+    __table_args__ = {"schema": "app"}
+
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("auth.users.id", ondelete="CASCADE"), primary_key=True)
+    kek_id: Mapped[str] = mapped_column(Text)
+    wrapped_dek: Mapped[bytes] = mapped_column(LargeBinary)
+    created_at: Mapped[datetime] = mapped_column(TS, server_default=func.now())
+
+
+class Profile(Base):
+    __tablename__ = "profiles"
+    __table_args__ = {"schema": "app"}
+
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("auth.users.id", ondelete="CASCADE"), primary_key=True)
+    payload: Mapped[bytes | None] = mapped_column(LargeBinary)
+    onboarded_at: Mapped[datetime | None] = mapped_column(TS)
+    program_started_at: Mapped[datetime | None] = mapped_column(TS)
+    updated_at: Mapped[datetime] = mapped_column(TS, server_default=func.now())
+
+
+class UserSettings(Base):
+    __tablename__ = "settings"
+    __table_args__ = {"schema": "app"}
+
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("auth.users.id", ondelete="CASCADE"), primary_key=True)
+    text_size: Mapped[int] = mapped_column(SmallInteger, server_default="0")
+    reduced_motion: Mapped[bool] = mapped_column(Boolean, server_default="false")
+    high_contrast: Mapped[bool] = mapped_column(Boolean, server_default="false")
+    one_thing_mode: Mapped[str] = mapped_column(Text, server_default="auto")
+    intro_hidden: Mapped[bool] = mapped_column(Boolean, server_default="false")
+    updated_at: Mapped[datetime] = mapped_column(TS, server_default=func.now())
+
+
+class Assessment(Base):
+    __tablename__ = "assessments"
+    __table_args__ = {"schema": "app"}
+
+    id: Mapped[UUID] = mapped_column(primary_key=True)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("auth.users.id", ondelete="CASCADE"))
+    instrument: Mapped[str] = mapped_column(Text)
+    context: Mapped[str] = mapped_column(Text)
+    taken_at: Mapped[datetime] = mapped_column(TS, server_default=func.now())
+    payload: Mapped[bytes] = mapped_column(LargeBinary)
+
+
+class JournalEntry(Base):
+    __tablename__ = "journal_entries"
+    __table_args__ = {"schema": "app"}
+
+    id: Mapped[UUID] = mapped_column(primary_key=True)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("auth.users.id", ondelete="CASCADE"))
+    created_at: Mapped[datetime] = mapped_column(TS, server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(TS, server_default=func.now())
+    postponed: Mapped[bool] = mapped_column(Boolean, server_default="false")
+    payload: Mapped[bytes] = mapped_column(LargeBinary)
+
+
+class LessonProgress(Base):
+    __tablename__ = "lesson_progress"
+    __table_args__ = {"schema": "app"}
+
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("auth.users.id", ondelete="CASCADE"), primary_key=True)
+    lesson_key: Mapped[str] = mapped_column(Text, primary_key=True)
+    position: Mapped[int] = mapped_column(SmallInteger, server_default="0")
+    completed_at: Mapped[datetime | None] = mapped_column(TS)
+    content_version: Mapped[str] = mapped_column(Text)
+    updated_at: Mapped[datetime] = mapped_column(TS, server_default=func.now())
+
+
+class TaskProgress(Base):
+    __tablename__ = "task_progress"
+    __table_args__ = {"schema": "app"}
+
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("auth.users.id", ondelete="CASCADE"), primary_key=True)
+    task_key: Mapped[str] = mapped_column(Text, primary_key=True)
+    done_at: Mapped[datetime] = mapped_column(TS, server_default=func.now())
+
+
+class ExerciseLog(Base):
+    __tablename__ = "exercise_logs"
+    __table_args__ = {"schema": "app"}
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, server_default=func.gen_random_uuid())
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("auth.users.id", ondelete="CASCADE"))
+    exercise_key: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(TS, server_default=func.now())
+    duration_s: Mapped[int] = mapped_column(Integer)
+
+
+class Draft(Base):
+    __tablename__ = "drafts"
+    __table_args__ = {"schema": "app"}
+
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("auth.users.id", ondelete="CASCADE"), primary_key=True)
+    key: Mapped[str] = mapped_column(Text, primary_key=True)
+    payload: Mapped[bytes] = mapped_column(LargeBinary)
+    updated_at: Mapped[datetime] = mapped_column(TS, server_default=func.now())

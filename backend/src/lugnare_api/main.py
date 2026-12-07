@@ -16,6 +16,7 @@ from .auth import passkeys
 from .auth import router as auth_router
 from .config import get_settings
 from .consent import router as consent_router
+from .crypto import get_key_provider
 from .db import app_engine, auth_tx, dispose_engines
 from .logging import configure_logging, log
 from .security.csrf import OriginCheckMiddleware
@@ -46,6 +47,7 @@ async def _cleanup_loop() -> None:
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     settings = get_settings()
     configure_logging(json=settings.app_env != "development")
+    get_key_provider()  # vägra starta utan giltig nyckelkälla (D-027)
     task = asyncio.create_task(_cleanup_loop()) if settings.app_env != "test" else None
     yield
     if task:

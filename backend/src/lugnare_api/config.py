@@ -48,6 +48,15 @@ class Settings(BaseSettings):
 
     content_dir: Path = REPO_ROOT / "content"
 
+    # Fältkryptering (docs/DECISIONS.md D-027). "local" betyder att huvudnyckeln (KEK) ligger i
+    # LOCAL_KEK. Det är bara tillåtet i development och test. Molnets KMS kopplas in när hosting
+    # är vald, och fram till dess startar appen inte i staging eller produktion (crypto/keys.py).
+    kms_provider: Literal["local"] = "local"
+    local_kek: SecretStr | None = None  # 32 byte, base64: openssl rand -base64 32
+
+    # Alla datum som "idag" och "vecka 2" räknas i den här tidszonen.
+    timezone: str = "Europe/Stockholm"
+
     @property
     def is_https(self) -> bool:
         return self.public_url.startswith("https://")
