@@ -1,4 +1,4 @@
-# Uppdrag: bygg Lugnare, en webbapp för självhjälp vid oro och GAD
+# Uppdrag: bygg Lugnare, ett verktyg för självhjälp vid oro och ångest
 
 Du ska bygga en produktionsklar webbapp från grunden till ett läge där den kan driftsättas öppet på internet. Appen hanterar känsliga hälsouppgifter, så säkerhet och integritet väger tyngst i varje beslut, före funktioner och design.
 
@@ -19,18 +19,45 @@ Lägg filerna i `docs/reference/` om de inte redan ligger där:
 
 ## Produkten
 
-**Vad:** Ett självhjälpsprogram på svenska för vuxna (18+) med lindrig till måttlig oro och ångest, med fokus på generaliserat ångestsyndrom (GAD). Det bygger på KBT med stöd i forskningen: orostid, praktisk kontra hypotetisk oro, problemlösning, osäkerhetsträning, skriven oroexponering, tillämpad avslappning, mindfulness och metakognitiva tekniker.
+**Vad:** Ett självhjälpsverktyg på svenska för vuxna (18+) med lindrig till måttlig oro och ångest. Första versionen har ett fullt program för ihållande oro, som motsvarar det man inom vården kallar GAD, och är byggd för att fler teman ska kunna läggas till. Det bygger på KBT med stöd i forskningen: orostid, praktisk kontra hypotetisk oro, problemlösning, osäkerhetsträning, skriven oroexponering, tillämpad avslappning, mindfulness och metakognitiva tekniker.
 
 **Vad den inte är:** Vård, diagnos eller krisstöd. Det ska stå tydligt vid start och i sidfoten. Appen ska bete sig som självhjälp och inte påstå att den behandlar, så att den inte blir en medicinteknisk produkt (MDR) av misstag. Markera i koden och i `docs/` alla ställen där formuleringar påverkar det.
+
+**Grundprincip: verktyg och hjälp, aldrig diagnos.** Appen ställer inga diagnoser, sätter inga etiketter och drar inga slutsatser om vad användaren "har". Användaren väljer själv vad hen vill ha hjälp med. Skattningar finns för att användaren ska kunna följa sitt eget mående över tid. Den enda gången appen agerar på svaren är säkerhetsreglerna, som hänvisar till vården.
+
+**Språkregler**, som gäller all text i appen:
+- Skriv "verktyg", "övningar", "hjälp", "det du vill ha hjälp med" och "så har du mått".
+- Undvik "diagnos", "behandling", "symtom", "patient", "du har GAD" och "din ångesttyp". Orden får bara förekomma i Läs mer och när appen hänvisar till vården.
+- Lägg en lintregel eller ett test som söker efter förbjudna ord i `content/` och i UI-texterna.
+
+**Designad för låg ork.** Svårt att koncentrera sig och trötthet är vanligt vid ihållande oro. Att orka läsa och hitta rätt är ett av de största hindren för målgruppen. Det är därför ett krav, inte en extrafunktion, att appen kräver så lite läsning och navigering som möjligt (se avsnitt 11).
 
 **Ton och design:** Lugn, varm och icke-klinisk. Den ska inte kännas som 1177 eller ett sjukhus. Färger, typsnitt och komponenter tar du från prototypen: grön palett, typsnittet Nunito, mjuka kullar i toppen. Utgå från mobilen och gör det som en PWA. Ljust och mörkt läge.
 
 ## Funktioner
 
-### 1. Konto och start
+### 1. Konto, profil och start
 - Registrering och inloggning utan lösenord: magisk länk via e-post plus passkeys (WebAuthn). Bygg ett adapterlager så att BankID kan läggas till senare via en svensk leverantör, till exempel Criipto, Signicat eller Freja, utan omskrivning.
-- Åldersintyg 18+ och uttryckligt samtycke till behandling av hälsouppgifter (GDPR art. 9.2 a). Samtycket ska vara separat, går att återkalla och loggas med version och tidpunkt.
-- Välkomstflöde i fyra steg: (1) vad appen är och inte är, (2) GAD-7, (3) PHQ-9, (4) resultat och personligt mål. Direkt efteråt kommer en 3 minuters andningsövning, så att användaren har något att göra dag 1.
+- Uttryckligt samtycke till behandling av hälsouppgifter (GDPR art. 9.2 a). Samtycket ska vara separat, går att återkalla och loggas med version och tidpunkt.
+- **Profilen är minimal:**
+  - Namn eller smeknamn: frivilligt, används bara för hälsningen.
+  - "Jag är 18 år eller äldre": en kryssruta. Fråga inte efter exakt ålder eller födelsedatum.
+  - Teman: vad användaren vill ha hjälp med (se nedan). Kan ändras när som helst under Profil.
+- **Teman**, där användaren väljer ett eller flera med vardagliga beskrivningar:
+  - "Oro som inte släpper" (`worry`), med fullt 4-veckorsprogram i första versionen
+  - "Plötsliga ångestattacker" (`panic`)
+  - "Oro i sociala situationer" (`social`)
+  - "Oro för min hälsa" (`health`)
+  - "Sömn och grubbel" (`sleep`)
+
+  Teman med fullt program i första versionen: bara `worry`. Övriga teman visar en anpassad uppsättning övningar och läsning, och texten "Fler verktyg för det här kommer". Bygg datamodellen så att varje tema kan få ett eget program senare: tema → program → veckor → lektioner och uppgifter, och övningar taggade med teman. Appen ska aldrig föreslå eller välja tema åt användaren utifrån skattningar.
+- **Välkomstflöde**, max en fråga eller ett beslut per skärm:
+  1. Vad appen är och inte är, i tre korta punkter.
+  2. Namn (frivilligt) och 18+.
+  3. Vad vill du ha hjälp med? (teman)
+  4. "Så har du mått de senaste två veckorna": GAD-7, en fråga per skärm. Därefter PHQ-9, frivilligt men rekommenderat, som visas som "Några frågor om ditt humör".
+  5. Sammanfattning utan etiketter (se avsnitt 2) och ett valfritt personligt mål.
+  6. Direkt efteråt: en 3 minuters andningsövning, så att användaren har något att göra dag 1.
 
 ### 2. Skattningar
 - **GAD-7** med exakt denna text (översättning Christer Allgulander, Spitzer m.fl. 2006):
@@ -39,6 +66,8 @@ Lägg filerna i `docs/reference/` om de inte redan ligger där:
   - Svar: Inte alls (0), Flera dagar (1), Flertalet dagar (2), Dagligen (3)
   - Funktionsfråga, ingår inte i poängen: "Om något av detta förekommit, hur påverkade det din arbetsförmåga, hemsysslor och relationer?" med svaren Inte alls / Lite / Mycket / Påtagligt störande
   - Nivåer: 0–4 obetydlig, 5–9 lindrig, 10–14 måttlig, 15–21 svår
+- **Hur resultatet visas:** som "så har du mått", inte som en bedömning av användaren. Exempel: "Oron har tagit ganska mycket plats de senaste två veckorna", med poängen och en graf över tid. Använd aldrig ord som "du har", "diagnos" eller "störning". Nivågränserna (5, 10, 15) får användas internt och i säkerhetsreglerna, och i Läs mer under "Om GAD-7".
+- Fler formulär för andra teman, till exempel Mini-SPIN eller PDSS-SR, kan läggas till senare för att följa mående över tid, aldrig för att placera användaren. Kontrollera licensen och den validerade svenska versionen innan något läggs till.
 - **PHQ-9** vid start och efter vecka 4. Texten i prototypen är ett utkast. Lägg den i en innehållsfil som är tydligt markerad `NEEDS_VALIDATION` och visa en varning i admin tills den är verifierad mot den validerade svenska versionen.
 - **Hur ofta:** GAD-7 en gång var sjunde dag, sedan låst. Låsskärmen förklarar varför: att mäta ofta kan bli ett sätt att söka lugn. Den visar datum för nästa mätning, länkar till dagboken och har knappen "Mår du mycket sämre?" som öppnar krisvyn. Uppföljning 1 och 3 månader efter programmet.
 - Graf över GAD-7 över tid med zonerna för de fyra nivåerna.
@@ -58,6 +87,8 @@ Lägg filerna i `docs/reference/` om de inte redan ligger där:
 - En snabb skattning "Hur stark är oron just nu?" 0–10 med valfritt ämne och knappen "Skjut upp till orostiden".
 - "Jobbigt just nu?" med övningarna för stunden, senaste GAD-7 med förändring och användarens mål.
 - En förklaring i tre steg (Lär dig, Öva, Följ upp) som kan stängas.
+- Läget **"Bara en sak idag"** (inställning, på som standard de första dagarna): Hem visar bara hälsning, nästa steg och knappen Akut hjälp. Allt annat ligger bakom "Visa mer".
+- Innehållet på Hem filtreras efter valda teman.
 
 ### 5. Programmet: 4 veckor
 Innehåll och lektionstexter finns i prototypen. Varje vecka har två lektioner på 5–7 minuter och 3–4 uppgifter.
@@ -66,7 +97,7 @@ Innehåll och lektionstexter finns i prototypen. Varje vecka har två lektioner 
 3. Leva med osäkerhet
 4. Livet bortom oron, med en återfallsplan
 - En vecka låses upp när föregående veckas lektioner är lästa och 7 dagar har gått sedan start.
-- Lektioner har valfri fördjupning (hopfällbar) och en knapp för att lyssna (ljud eller TTS, kan komma i en senare milstolpe).
+- **Lektionsformat:** varje lektion börjar med "Kort sagt" (högst tre meningar). Sedan kommer kort med en tanke per skärm, där användaren bläddrar framåt och appen kommer ihåg var hen slutade. Fördjupningen ligger under "Läs mer". Varje lektion ska gå att göra på högst 5 minuter och gå att lyssna på.
 - Innehållet är **data, inte kod**: MDX eller JSON i `content/` med versionsnummer. Varje text har fältet `reviewedBy` och `reviewedAt`. Opublicerade ändringar kräver granskning.
 
 ### 6. Övningar (16 st)
@@ -98,6 +129,15 @@ Böcker med kort beskrivning och vecka: Orosboken (Andersson och Wahlund), Hante
 - Separat roll med 2FA (passkey) som krav.
 - Kan hantera innehållsversioner och se aggregerad, anonymiserad statistik.
 - **Kan aldrig läsa användares dagbok, skattningar eller fritext.** Det ska vara tekniskt omöjligt, inte bara förbjudet (se kryptering).
+
+### 11. Låg ork: krav på hela appen
+- **Lyssna överallt:** varje lektion och övning har en uppläsningsknapp. I första versionen används webbläsarens talsyntes (Web Speech API, svensk röst) som standard. Förbered för inspelade ljudfiler. Ljudet ska kunna spelas med skärmen avstängd i PWA:n där plattformen tillåter.
+- **Kort först:** inga textblock längre än cirka 60 ord utan rubrik, bild eller knapp. "Kort sagt" överst på varje sida som är längre än en skärm.
+- **Få val:** högst tre huvudval per skärm. Ett primärt val är tydligt markerat.
+- **Fortsätt där du slutade:** läsposition, påbörjade formulär och timers sparas automatiskt, även vid avbrott.
+- **Inställningar för läsbarhet:** textstorlek i tre steg, minskad rörelse och högkontrast. Inställningarna sparas på kontot.
+- **Mikrotexter:** knappar säger vad som händer ("Spara och stäng", inte "OK"). Inga dubbla negationer, och ett du-tilltal.
+- **Testa det:** ta med en "låg ork"-genomgång i e2e-testerna, där användaren klarar dagens nästa steg med högst tre tryck från Hem.
 
 ## Teknik
 
@@ -165,7 +205,7 @@ Målnivå: **OWASP ASVS nivå 2**. Lägg en checklista i `docs/SECURITY.md` med 
 ## Milstolpar
 
 1. **Grund:** repo, verktyg, CI, Docker, databas, migrationer, säkerhetsheaders, autentisering med magisk länk och passkeys, samtyckesflöde, layout med navigering och krisvy.
-2. **Kärnan:** välkomstflöde med GAD-7 och PHQ-9, säkerhetsregler, Hem med nästa steg, dagbok och mätningar med låsning och graf.
+2. **Kärnan:** profil och teman, välkomstflöde med GAD-7 och PHQ-9, lektionsformatet med "Kort sagt" och uppläsning, läget "Bara en sak idag", säkerhetsregler, Hem med nästa steg, dagbok och mätningar med låsning och graf.
 3. **Programmet:** innehållsmodell, vecka 1–4 med lektioner och uppgifter, upplåsning och återfallsplan.
 4. **Övningar:** alla 16, med de interaktiva verktygen.
 5. **GDPR och admin:** export, radering, crypto-shredding, påminnelser och minimal admin med 2FA.
@@ -184,4 +224,5 @@ Målnivå: **OWASP ASVS nivå 2**. Lägg en checklista i `docs/SECURITY.md` med 
 - Kopiera inga texter från 1177, Livanda, Psykporten eller andra. Skriv eget innehåll, med prototypen som grund.
 - Ingen AI-chatt som ger terapeutiska råd.
 - Inga påståenden om effekt utan källa.
+- Ingen diagnos, ingen etikett på användaren och inget automatiskt val av tema utifrån svar.
 - Inga mörka mönster: inga skuldkännande påminnelser och inga hinder för att radera kontot.

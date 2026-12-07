@@ -133,3 +133,42 @@ Prototypens `#e07a4f` ger kontrasten 3,0:1 mot vit text och klarar inte WCAG AA.
 
 ## D-023 Lokala portar — **beslutat**
 Postgres använder 5433 och API:t 8010 lokalt, eftersom 5432 och 8000 redan används av andra projekt på utvecklingsdatorn.
+
+---
+
+## Beslut 2026-12-07 (tillägg om profil, teman och låg ork)
+
+## D-024 Verktyg, aldrig diagnos — **beslutat**
+Appen ställer inga diagnoser och sätter inga etiketter. Skattningar visas som "så har du mått", med poäng och graf. Banden 0–4, 5–9, 10–14 och 15–21 används bara för grafens zoner, för att välja en mening om hur mycket plats oron tagit och i säkerhetsreglerna.
+- Ett test söker efter förbjudna ord i `content/` och i UI-texterna.
+- Undantag: block märkta `readMore` eller `care` och de juridiska texterna. I GDPR är "behandling av personuppgifter" en term, och den kan inte bytas ut i samtyckestexten.
+- *Avstod från:* en lintregel i oxlint. Den kan inte läsa JSON-innehållet, så ett test som läser båda är enklare.
+
+## D-025 Teman — **beslutat**
+De fem temana ligger i `content/themes/themes.sv.json` med nyckel, text och om de har ett program. Bara `worry` har program i v1. Användaren väljer själv, och appen föreslår aldrig ett tema utifrån svar. Valda teman lagras krypterade i profilen, eftersom valet i sig säger något om hälsan. Datamodellen är tema → program → veckor → lektioner och uppgifter, så ett nytt tema kräver bara nya innehållsfiler.
+
+## D-026 18+ ligger kvar i samtyckessteget — **beslutat**
+Tillägget placerar kryssrutan "18 år eller äldre" i profilen. Den måste vara ikryssad innan appen tar emot hälsodata, och samtyckessteget kommer före välkomstflödet. Därför ligger kryssrutan kvar där, sparas append-only som `age_18` och visas i profilen. Steg 2 i välkomstflödet frågar då bara efter namn. Ingen exakt ålder frågas efter.
+
+## D-027 Fältkryptering — **beslutat**
+Genomför D-004 (Best practice):
+- En DEK per användare (AES-256), wrappad av en KEK genom ett `KeyProvider`-interface.
+- AES-256-GCM med AAD som binder chiffertexten till tabell, användare och rad.
+- Känsliga fält läggs i ett krypterat JSON-fält, `payload`, per rad. Klartext finns bara för det logiken behöver utan att dekryptera: datum, instrument, `postponed` och status för lektioner och uppgifter.
+- `LocalKeyProvider` med KEK i env används bara i development och test. Appen startar inte i staging eller produktion utan en riktig KMS. Den kopplas in när hosting är vald.
+- *Avstod från:* `pgcrypto`, eftersom nyckeln då skickas till databasen i varje fråga. Kryptering per kolumn är också bortvald: den ger fler nonce och större tabeller utan någon säkerhetsvinst.
+
+## D-028 Ingen tabell för säkerhetshändelser — **beslutat**
+Ändrar planen från milstolpe 1. Ett regel-id som `SR-001` i klartext skulle avslöja ett svar på PHQ-9 fråga 9. Reglerna räknas i stället fram ur de dekrypterade skattningarna vid varje anrop. Det är billigt, eftersom en användare har några tiotal skattningar.
+
+## D-029 Bara en sak idag — **beslutat**
+Inställningen har tre lägen: `auto`, `on` och `off`. `auto` är standard och betyder på de första 7 dagarna efter start, alltså vecka 1. Hem visar då bara hälsning, nästa steg och Akut hjälp, och resten ligger bakom "Visa mer".
+
+## D-030 Påbörjade formulär sparas på servern — **beslutat**
+Kraven säger både "spara påbörjade formulär" och "ingen hälsodata okrypterad i webbläsaren". Utkast sparas därför krypterade i `app.drafts` och raderas när formuläret skickas. Läsposition sparas i `lesson_progress`. Lokalt i webbläsaren sparas bara sådant som inte är hälsodata: när en timer startade och läsbarhetsinställningarna, så att sidan inte blinkar vid start.
+
+## D-031 Uppläsning med Web Speech API — **beslutat**
+Uppläsningen använder webbläsarens talsyntes med en svensk röst (`sv-SE`). Finns ingen svensk röst visas inte knappen, eftersom en engelsk röst som läser svenska är svår att förstå. Komponenten tar också en ljudfil med transkription, för inspelningar senare. Ljud med avstängd skärm fungerar bara med ljudfiler, inte med talsyntes. Det står i README.
+
+## D-032 Lektioner som typade block i JSON — **beslutat**
+Prompten tillåter MDX eller JSON. JSON valdes: ingen kod i innehållet, ingen rå HTML, och både Python och TypeScript kan validera samma schema. Varje lektion har `summary` ("Kort sagt", högst tre meningar), `cards` (en tanke per kort) och `readMore`.
