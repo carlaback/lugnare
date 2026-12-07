@@ -1,0 +1,47 @@
+# nginx för frontend. Serverar den byggda appen och skickar /api vidare till API:t.
+# ${API_UPSTREAM} och ${EXTRA_SECURITY_HEADERS_FILE} sätts via miljövariabler.
+
+server_tokens off;
+
+map $uri $cache_control {
+  ~^/assets/  "public, max-age=31536000, immutable";
+  default     "no-store";
+}
+
+server {
+  listen 8080;
+  server_name _;
+  root /usr/share/nginx/html;
+  client_max_body_size 64k;
+
+  # Säkerhetsheaders. Bygget har inga inline-skript eller inline-stilar,
+  # så CSP behöver varken nonce eller 'unsafe-inline' (docs/DECISIONS.md D-016).
+  add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'" always;
+  add_header X-Content-Type-Options "nosniff" always;
+  add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+  add_header X-Frame-Options "DENY" always;
+  add_header Cross-Origin-Opener-Policy "same-origin" always;
+  add_header Cross-Origin-Resource-Policy "same-origin" always;
+  add_header Permissions-Policy "accelerometer=(), autoplay=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(), browsing-topics=(), publickey-credentials-create=(self), publickey-credentials-get=(self)" always;
+  add_header Cache-Control $cache_control always;
+  # HSTS och upgrade-insecure-requests läggs till i staging och produktion (HTTPS).
+  include ${EXTRA_SECURITY_HEADERS_FILE};
+
+  location /api/ {
+    proxy_pass ${API_UPSTREAM};
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    # Klientens IP skrivs över här, så att den inte går att förfalska (TRUSTED_IP_HEADER=x-real-ip).
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For "";
+    proxy_hide_header Server;
+  }
+
+  location /assets/ {
+    try_files $uri =404;
+  }
+
+  location / {
+    try_files $uri /index.html;
+  }
+}

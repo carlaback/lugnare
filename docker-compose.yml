@@ -1,4 +1,6 @@
-# Lokal utvecklingsmiljö. Starta med: docker compose up
+# Lokal miljö. Starta allt med: docker compose up --build
+# Öppna sedan http://localhost:8080 och läs mejlen i Mailpit på http://localhost:8025.
+# För utveckling med snabb omladdning: docker compose up db mailpit, och kör API och Vite lokalt (README).
 # Postgres lyssnar på port 5433 lokalt för att inte krocka med andra projekt.
 # Lösenorden nedan gäller bara den här lokala databasen och används aldrig någon annanstans.
 name: lugnare
@@ -32,6 +34,39 @@ services:
     ports:
       - "127.0.0.1:8025:8025" # webbgränssnitt: http://localhost:8025
       - "127.0.0.1:1025:1025" # SMTP
+
+  migrate:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      DATABASE_URL_MIGRATOR: postgresql://lugnare_migrator:${MIGRATOR_DB_PASSWORD:-dev-migrator}@db:5432/lugnare
+    depends_on:
+      db: { condition: service_healthy }
+    restart: "no"
+
+  api:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    environment:
+      APP_ENV: development
+      PUBLIC_URL: http://localhost:8080
+      SECRET_KEY: ${SECRET_KEY:-dev-only-secret-key-0123456789abcdefghijkl}
+      PSEUDONYM_KEY: ${PSEUDONYM_KEY:-dev-only-pseudonym-key-0123456789abcdefgh}
+      PASSKEY_RP_ID: localhost
+      DATABASE_URL_APP: postgresql://lugnare_app:${APP_DB_PASSWORD:-dev-app}@db:5432/lugnare
+      DATABASE_URL_AUTH: postgresql://lugnare_auth:${AUTH_DB_PASSWORD:-dev-auth}@db:5432/lugnare
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      MAIL_FROM: "Lugnare <hej@lugnare.example>"
+      TRUSTED_IP_HEADER: x-real-ip
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      mailpit: { condition: service_started }
+
+  web:
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      api: { condition: service_healthy }
 
 volumes:
   db-data:
