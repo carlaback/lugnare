@@ -83,7 +83,7 @@ async def test_drafts(client: httpx.AsyncClient, mailer: FakeMailer) -> None:
     session = await login(client, mailer, "a@example.se")
     await consent(client, session)
     h = csrf(session)
-    assert (await client.get("/api/drafts/gad7")).status_code == 404
+    assert (await client.get("/api/drafts/gad7")).json() == {"data": None}
     assert (
         await client.put("/api/drafts/gad7", json={"data": {"answers": [1, 2]}}, headers=h)
     ).status_code == 204
@@ -98,4 +98,4 @@ async def test_drafts(client: httpx.AsyncClient, mailer: FakeMailer) -> None:
     await client.post(
         "/api/assessments", json={"instrument": "gad7", "answers": [0] * 7, "function": 0}, headers=h
     )
-    assert (await client.get("/api/drafts/gad7")).status_code == 404
+    assert (await client.get("/api/drafts/gad7")).json() == {"data": None}

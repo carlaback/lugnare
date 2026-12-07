@@ -26,13 +26,16 @@ class DraftBody(BaseModel):
     data: dict[str, Any]
 
 
+class DraftOut(BaseModel):
+    data: dict[str, Any] | None
+
+
 @router.get("/{key}")
-async def get_draft(key: Key, session: Authed) -> DraftBody:
+async def get_draft(key: Key, session: Authed) -> DraftOut:
+    """Inget utkast är ett vanligt svar, inte ett fel: {"data": null}."""
     async with health_tx(session) as u:
         row = await u.db.get(Draft, (u.user_id, key))
-        if row is None:
-            raise HTTPException(status.HTTP_404_NOT_FOUND, "Inget utkast.")
-        return DraftBody(data=u.open("drafts", key, row.payload))
+        return DraftOut(data=u.open("drafts", key, row.payload) if row else None)
 
 
 @router.put("/{key}", status_code=status.HTTP_204_NO_CONTENT)
