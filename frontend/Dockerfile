@@ -10,7 +10,7 @@ COPY content /app/content
 COPY frontend ./
 RUN npm run build
 
-FROM nginxinc/nginx-unprivileged:1.29-alpine AS runtime
+FROM nginxinc/nginx-unprivileged:1.31-alpine AS runtime
 COPY frontend/deploy/default.conf.template /etc/nginx/templates/default.conf.template
 COPY frontend/deploy/headers-local.conf frontend/deploy/headers-https.conf /etc/nginx/lugnare/
 COPY --from=build /app/frontend/dist /usr/share/nginx/html
