@@ -1,28 +1,4 @@
 import { Link } from "react-router";
-import { Hero } from "@/components/Brand";
-
-export function Home() {
-  return (
-    <>
-      <Hero>
-        <span className="inline-block rounded-full bg-bg px-2.5 py-0.5 text-sm font-semibold text-deep">Välkommen</span>
-        <h1 className="mt-3">Snart börjar ditt program</h1>
-        <p className="mt-2 max-w-[60ch] text-lg text-mut">
-          Här kommer du att se ditt nästa steg, veckans plan och hur det går. Välkomstflödet med de första frågorna
-          kommer i nästa version.
-        </p>
-      </Hero>
-      <div className="wrap mt-4">
-        <div className="card max-w-xl">
-          <h2>Jobbigt just nu?</h2>
-          <p className="mt-2 text-mut">
-            Övningarna för stunden kommer snart. Om du behöver prata med någon nu finns knappen Akut hjälp högst upp.
-          </p>
-        </div>
-      </div>
-    </>
-  );
-}
 
 export function ComingSoon({ title }: { title: string }) {
   return (

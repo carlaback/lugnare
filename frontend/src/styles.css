@@ -20,6 +20,22 @@
   --warn: light-dark(#fdf1e8, #33231a);
   --on-acc: light-dark(#ffffff, #1c0f08);
 }
+/* Läsbarhet, sparad på kontot (components/Readability.tsx). */
+:root[data-text-size="1"] {
+  font-size: 112.5%;
+}
+:root[data-text-size="2"] {
+  font-size: 125%;
+}
+:root[data-contrast="high"] {
+  --ink: light-dark(#000000, #ffffff);
+  --mut: light-dark(#1f2d26, #e2ece6);
+  --line: light-dark(#4a5d52, #a9bcb1);
+  --deep: light-dark(#14432f, #b5ecd0);
+  --acc: light-dark(#8a3510, #ffc3a6);
+  --card: light-dark(#ffffff, #000000);
+  --bg: light-dark(#ffffff, #000000);
+}
 :root[data-theme="light"] {
   color-scheme: light;
 }
@@ -148,6 +164,14 @@
     margin-inline: auto;
     padding-inline: max(4vw, 16px);
   }
+}
+
+/* Minskad rörelse: systemets inställning eller appens. */
+:root[data-motion="reduce"] *,
+:root[data-motion="reduce"] *::before,
+:root[data-motion="reduce"] *::after {
+  animation: none !important;
+  transition: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -105,7 +105,7 @@ export function Account() {
         <p className="mt-2">
           {me.data?.consent.health_data_art9
             ? "Du har samtyckt till att Lugnare behandlar dina hälsouppgifter."
-            : "Du har inte samtyckt till behandling av hälsouppgifter."}
+            : "Du har inte samtyckt till att Lugnare får använda dina hälsouppgifter."}
         </p>
         {me.data?.consent.health_data_art9 &&
           (confirmRevoke ? (
