@@ -2,7 +2,7 @@
 # Webb-image: bygger appen och serverar den med nginx som icke-root.
 # Byggs från repots rot: docker build -f frontend/Dockerfile .
 
-FROM node:24-alpine AS build
+FROM node:25-alpine AS build
 WORKDIR /app/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci --ignore-scripts
