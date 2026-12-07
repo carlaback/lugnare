@@ -14,3 +14,11 @@ updates:
   - package-ecosystem: docker
     directories: [/backend, /frontend]
     schedule: { interval: weekly }
+    # Python och Node byts medvetet, inte automatiskt. Python 3.13 och Node 24 (LTS) gäller
+    # tills beroendena har stöd för nästa version och den är testad. Patchversioner och
+    # säkerhetsuppdateringar av samma version kommer fortfarande.
+    ignore:
+      - dependency-name: python
+        update-types: [version-update:semver-major, version-update:semver-minor]
+      - dependency-name: node
+        update-types: [version-update:semver-major, version-update:semver-minor]
