@@ -9,7 +9,7 @@ from sqlalchemy import func, select
 
 from .. import content
 from ..core.program import WeekLessons, current_week, unlock_date, week_done, week_open
-from ..models import Assessment, JournalEntry, LessonProgress, Profile, TaskProgress
+from ..models import Assessment, JournalEntry, LessonProgress, Profile, RelapsePlan, TaskProgress
 from ..safety import AssessmentPoint, SafetyContext
 from .base import UserData, local_date, today
 
@@ -172,6 +172,10 @@ async def lesson_progress(u: UserData) -> dict[str, LessonProgress]:
     return {r.lesson_key: r for r in rows}
 
 
+async def has_plan(u: UserData) -> bool:
+    return await u.db.get(RelapsePlan, u.user_id) is not None
+
+
 async def done_tasks(u: UserData) -> set[str]:
     return set((await u.db.execute(select(TaskProgress.task_key))).scalars())
 
@@ -182,6 +186,7 @@ def build_program(
     tasks_done: set[str],
     gad7_dates: list[date],
     day: date | None = None,
+    has_plan: bool = False,
 ) -> ProgramView | None:
     key = program_key(profile.themes)
     start = profile.start
@@ -205,7 +210,9 @@ def build_program(
                 )
             )
         for t in w.tasks:
-            auto_done = t.auto == "gad7" and any(begin <= d < end for d in gad7_dates)
+            auto_done = (t.auto == "gad7" and any(begin <= d < end for d in gad7_dates)) or (
+                t.auto == "plan" and has_plan
+            )
             items.append(
                 PlanItemView(t.key, "task", t.type, t.title, t.link, auto_done or t.key in tasks_done)
             )
