@@ -13,7 +13,7 @@ import { Account } from "./routes/Account";
 import { Consent } from "./routes/Consent";
 import { Login } from "./routes/Login";
 import { applyStoredReadability } from "./lib/readability";
-import { BreathingPage, Exercises } from "./routes/Exercises";
+import { ExercisePage, Exercises } from "./routes/Exercises";
 import { Home } from "./routes/Home";
 import { Journal } from "./routes/Journal";
 import { Lesson } from "./routes/Lesson";
@@ -48,7 +48,6 @@ const router = createBrowserRouter([
         element: <RequireAuth requireOnboarding={false} />,
         children: [
           { path: "/valkommen", element: <Onboarding /> },
-          { path: "/ovningar/andning", element: <BreathingPage /> },
           { path: "/profil", element: <Profile /> },
         ],
       },
@@ -58,6 +57,7 @@ const router = createBrowserRouter([
           { path: "/hem", element: <Home /> },
           { path: "/lektion/:key", element: <Lesson /> },
           { path: "/ovningar", element: <Exercises /> },
+          { path: "/ovningar/:key", element: <ExercisePage /> },
           { path: "/dagbok", element: <Journal /> },
           { path: "/matningar", element: <Measurements /> },
           { path: "/las-mer", element: <ComingSoon title="Läs mer" /> },
