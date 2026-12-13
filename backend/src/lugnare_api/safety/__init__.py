@@ -2,6 +2,7 @@
 
 from .rules import (
     RULES,
+    SR005_ID,
     AssessmentPoint,
     ExposureCheck,
     Finding,
@@ -12,6 +13,7 @@ from .rules import (
 
 __all__ = [
     "RULES",
+    "SR005_ID",
     "AssessmentPoint",
     "ExposureCheck",
     "Finding",

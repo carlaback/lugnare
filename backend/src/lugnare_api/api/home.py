@@ -21,6 +21,7 @@ from .program import ItemOut
 from .state import (
     build_program,
     done_tasks,
+    exercise_done_on,
     has_plan,
     lesson_progress,
     load_assessments,
@@ -77,6 +78,7 @@ async def home(session: Authed) -> HomeOut:
         logged = await logged_on(u, today())
         settings_row = await u.db.get(UserSettings, u.user_id)
         plan_written = await has_plan(u)
+        worry_time_done = await exercise_done_on(u, "orostid", today())
 
     read = {k for k, p in progress.items() if p.completed_at}
     gad = [a for a in assessments if a.instrument == "gad7"]
@@ -93,7 +95,7 @@ async def home(session: Authed) -> HomeOut:
             has_any_gad7=bool(gad),
             gad7_open=gad7_status(gad[-1].taken_on if gad else None, today()).open,
             logged_today=logged,
-            worry_time_done_today=False,  # orostiden byggs i milstolpe 4
+            worry_time_done_today=worry_time_done,
         )
     )
     item = next((i for i in (current.items if current else []) if i.key == step.key), None)

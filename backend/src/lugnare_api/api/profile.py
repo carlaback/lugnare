@@ -4,7 +4,7 @@ Profilen är minimal: frivilligt namn, valda teman och ett frivilligt mål. Åld
 inte efter. Intyget om 18 år ligger i samtycket (docs/DECISIONS.md D-026).
 """
 
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime, time, timedelta
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, HTTPException, status
@@ -55,6 +55,7 @@ class SettingsOut(BaseModel):
     one_thing_mode: Literal["auto", "on", "off"]
     one_thing_active: bool
     intro_hidden: bool
+    worry_time: str  # HH:MM
 
 
 class SettingsIn(BaseModel):
@@ -63,6 +64,7 @@ class SettingsIn(BaseModel):
     high_contrast: bool | None = None
     one_thing_mode: Literal["auto", "on", "off"] | None = None
     intro_hidden: bool | None = None
+    worry_time: time | None = None
 
 
 @router.get("/profile")
@@ -128,7 +130,12 @@ def _one_thing_active(mode: str, start: datetime | None) -> bool:
 async def get_settings_(session: Authed) -> SettingsOut:
     async with health_tx(session) as u:
         row = await u.db.get(UserSettings, u.user_id) or UserSettings(
-            text_size=0, reduced_motion=False, high_contrast=False, one_thing_mode="auto", intro_hidden=False
+            text_size=0,
+            reduced_motion=False,
+            high_contrast=False,
+            one_thing_mode="auto",
+            intro_hidden=False,
+            worry_time=time(18, 0),
         )
         profile = await load_profile(u)
     return SettingsOut(
@@ -138,6 +145,7 @@ async def get_settings_(session: Authed) -> SettingsOut:
         one_thing_mode=row.one_thing_mode,
         one_thing_active=_one_thing_active(row.one_thing_mode, profile.program_started_at),
         intro_hidden=row.intro_hidden,
+        worry_time=row.worry_time.strftime("%H:%M"),
     )
 
 

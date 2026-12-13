@@ -58,7 +58,7 @@ def next_step(i: NextStepInput) -> NextStep:
     if not i.logged_today:
         return NextStep("journal", link="/dagbok")
     if i.has_program and i.week >= 2 and not i.worry_time_done_today:
-        return NextStep("worry_time", link="/ovningar")
+        return NextStep("worry_time", link="/ovningar/orostid")
     if i.has_program:
         task = next((p for p in i.plan if p.kind == "task" and not p.done), None)
         if task:
