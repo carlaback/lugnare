@@ -41,5 +41,5 @@ grep -rn "MDR:" frontend/src backend/src content
 | `frontend/tests/language.test.ts` | Testet för förbjudna ord |
 
 | `content/lessons/*.sv.json`, fältet `care` | Lektioner som hänvisar till vården, till exempel varningen före skriven oroexponering (vecka 3) och rådet efter programmet (vecka 4) |
-
-Listan byggs ut i milstolpe 4 (övningar).
+| `content/exercises/exercises.sv.json` | Övningarnas texter, evidensnivå och varningen före skriven oroexponering |
+| `frontend/src/components/tools/Entries.tsx` | Spärren för skriven oroexponering (SR-005) i UI:t |

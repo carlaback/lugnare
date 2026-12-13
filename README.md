@@ -11,8 +11,8 @@ Ett självhjälpsprogram på svenska för vuxna med lindrig till måttlig oro oc
 | 1. Grund | Repo, CI, Docker, databas med RLS, inloggning (magisk länk + passkeys), samtycke, layout, krisvy | Klar |
 | 2. Kärnan | Fältkryptering, profil och teman, välkomstflöde med GAD-7/PHQ-9, säkerhetsregler, Hem med nästa steg, lektionsformat med uppläsning (vecka 1), dagbok, mätningar, läsbarhet och Bara en sak idag | Klar |
 | 3. Programmet | Lektioner vecka 2–4, programvy med upplåsning, uppgifter, återfallsplan | Klar |
-| 4. Övningar | 17 övningar med interaktiva verktyg | Nästa |
-| 5. GDPR och admin | Export, radering, crypto-shredding, påminnelser, admin med passkey | Ej påbörjad |
+| 4. Övningar | 17 övningar med interaktiva verktyg, filtrerade efter teman | Klar |
+| 5. GDPR och admin | Export, radering, crypto-shredding, påminnelser, admin med passkey | Nästa |
 | 6. Härdning | OWASP ASVS L2, hotmodell, tillgänglighet, prestanda, juridiska utkast | Ej påbörjad |
 
 ## Arkitektur
