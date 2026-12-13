@@ -130,3 +130,11 @@ export const homeSchema = z.object({
 export type Home = z.infer<typeof homeSchema>;
 
 export const draftSchema = z.object({ data: z.record(z.string(), z.unknown()).nullable() });
+
+export const planSchema = z.object({
+  signs: z.string(),
+  tools: z.string(),
+  actions: z.string(),
+  updated_at: z.string().nullable(),
+});
+export type Plan = z.infer<typeof planSchema>;

@@ -6,12 +6,14 @@ import {
   assessmentsSchema,
   entrySchema,
   homeSchema,
+  planSchema,
   profileSchema,
   programSchema,
   savedAssessmentSchema,
   settingsSchema,
   summarySchema,
   type Entry,
+  type Plan,
   type Profile,
   type Settings,
 } from "./schemas";
@@ -24,6 +26,7 @@ export const keys = {
   journal: ["journal"],
   journalSummary: ["journal-summary"],
   program: ["program"],
+  plan: ["plan"],
 } as const;
 
 export const useProfile = (enabled = true) =>
@@ -147,5 +150,19 @@ export function useLogExercise() {
       api("POST", `/api/exercises/${encodeURIComponent(key)}/log`, z.object({ ok: z.literal(true) }), {
         duration_s: duration,
       }),
+  });
+}
+
+export const usePlan = () => useQuery({ queryKey: keys.plan, queryFn: () => api("GET", "/api/plan", planSchema) });
+
+export function useSavePlan() {
+  const qc = useQueryClient();
+  const invalidate = useInvalidateHealth();
+  return useMutation({
+    mutationFn: (body: Pick<Plan, "signs" | "tools" | "actions">) => api("PUT", "/api/plan", planSchema, body),
+    onSuccess: async (plan) => {
+      qc.setQueryData(keys.plan, plan);
+      await invalidate();
+    },
   });
 }

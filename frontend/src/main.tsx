@@ -21,6 +21,7 @@ import { Measurements } from "./routes/Measurements";
 import { Onboarding } from "./routes/Onboarding";
 import { ComingSoon, NotFound, Privacy } from "./routes/Placeholders";
 import { Profile } from "./routes/Profile";
+import { Program, RelapsePlan } from "./routes/Program";
 import { Start } from "./routes/Start";
 import { Verify } from "./routes/Verify";
 
@@ -60,7 +61,8 @@ const router = createBrowserRouter([
           { path: "/dagbok", element: <Journal /> },
           { path: "/matningar", element: <Measurements /> },
           { path: "/las-mer", element: <ComingSoon title="Läs mer" /> },
-          { path: "/program", element: <ComingSoon title="Programmet" /> },
+          { path: "/program", element: <Program /> },
+          { path: "/program/plan", element: <RelapsePlan /> },
         ],
       },
       { path: "*", element: <NotFound /> },
