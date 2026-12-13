@@ -155,6 +155,13 @@ export function Lesson() {
         )}
       </div>
 
+      {/* MDR: hänvisning till vården, inte en bedömning av användaren. */}
+      {lesson.care.map((text) => (
+        <p key={text} className="note mt-6">
+          {text}
+        </p>
+      ))}
+
       {lesson.readMore.length > 0 && (
         <details className="card mt-8">
           <summary className="cursor-pointer font-bold">Läs mer</summary>

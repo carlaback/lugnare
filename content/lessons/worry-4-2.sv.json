@@ -1,0 +1,66 @@
+{
+  "key": "worry-4-2",
+  "version": "2026-12-13.1",
+  "status": "UTKAST",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "title": "Din plan framåt",
+  "minutes": 4,
+  "summary": [
+    "Oro kommer tillbaka ibland, och det betyder inte att du har misslyckats.",
+    "Det som hjälper är att känna igen tecknen och veta vad du ska göra.",
+    "Därför skriver du en egen plan."
+  ],
+  "cards": [
+    {
+      "title": "Bakslag är normalt",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Oro kommer och går. En jobbig vecka betyder inte att allt är som förut. Du har verktyg nu."
+        }
+      ]
+    },
+    {
+      "title": "Dina tidiga tecken",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Vad märker du först när oron tar mer plats? Kanske sover du sämre, dubbelkollar mer eller undviker saker."
+        }
+      ]
+    },
+    {
+      "title": "Dina verktyg",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Vilka övningar hjälpte mest? Orostiden, sorteringen, experimenten eller något annat?"
+        }
+      ]
+    },
+    {
+      "title": "Skriv din plan",
+      "blocks": [
+        {
+          "type": "note",
+          "text": "Skriv din plan i Programmet under Din plan framåt. Du kan ändra den när du vill."
+        }
+      ]
+    }
+  ],
+  "readMore": [
+    {
+      "title": "Varför en plan hjälper",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "En skriven plan gör det lättare att komma tillbaka till verktygen när det behövs, i stället för att börja om från början."
+        }
+      ]
+    }
+  ],
+  "care": [
+    "Om oron är lika stark eller starkare efter programmet: kontakta din vårdcentral. Det finns behandling med stöd av en behandlare som hjälper många."
+  ]
+}

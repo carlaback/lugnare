@@ -1,0 +1,66 @@
+{
+  "key": "worry-3-2",
+  "version": "2026-12-13.1",
+  "status": "UTKAST",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "title": "Möt det värsta",
+  "minutes": 5,
+  "summary": [
+    "Hypotetisk oro hoppar från tanke till tanke utan att stanna.",
+    "När du skriver ner det värsta och stannar kvar i det, sjunker obehaget av sig självt.",
+    "Det är jobbigt de första gångerna, men blir lättare."
+  ],
+  "cards": [
+    {
+      "title": "Oron stannar aldrig",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hypotetisk oro hoppar från \"tänk om\" till \"tänk om\". Det är ett sätt att slippa känna rädslan fullt ut. Därför försvinner den aldrig."
+        }
+      ]
+    },
+    {
+      "title": "Gör tvärtom",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Skriv ner det värsta scenariot, som om det händer nu. Läs det tills obehaget sjunker av sig självt, ofta efter 20–30 minuter."
+        }
+      ]
+    },
+    {
+      "title": "Lugna dig inte",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Försök inte lugna dig under tiden. \"Det händer säkert inte\" är också ett sätt att undvika. Låt obehaget komma, och se att det går över."
+        }
+      ]
+    },
+    {
+      "title": "Viktigt",
+      "blocks": [
+        {
+          "type": "note",
+          "text": "Gör inte övningen själv om scenariot handlar om ett trauma, om du har tankar på att ta ditt liv eller om du mår mycket dåligt. Prata då med vården först."
+        }
+      ]
+    }
+  ],
+  "readMore": [
+    {
+      "title": "Forskningen bakom",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Skriven oroexponering är en del av flera KBT-program för ihållande oro. Tanken är att möta rädslan i stället för att fly från den i ord."
+        }
+      ]
+    }
+  ],
+  "care": [
+    "Gör inte övningen själv om den väcker minnen av ett trauma, om du har tankar på att ta ditt liv eller om du mår mycket dåligt. Kontakta vårdcentralen eller ring 1177."
+  ]
+}

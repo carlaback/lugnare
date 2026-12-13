@@ -65,6 +65,7 @@ const lessonSchema = z.object({
   summary: z.array(z.string()).min(1).max(3),
   cards: z.array(card).min(1),
   readMore: z.array(card),
+  care: z.array(z.string()).default([]),
 });
 export type Lesson = z.infer<typeof lessonSchema>;
 
