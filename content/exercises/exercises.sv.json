@@ -1,0 +1,566 @@
+{
+  "version": "2026-12-13.1",
+  "status": "UTKAST",
+  "groups": {
+    "oro": "Oro och grubbel",
+    "kropp": "Kropp och andning",
+    "nar": "Närvaro",
+    "exp": "Möta det svåra",
+    "tanke": "Tankar och det som är viktigt"
+  },
+  "exercises": [
+    {
+      "key": "andning",
+      "title": "Långsam andning",
+      "group": "kropp",
+      "forNow": true,
+      "minutes": "3–5 min",
+      "tool": "breath",
+      "themes": [
+        "worry",
+        "panic",
+        "social",
+        "health",
+        "sleep"
+      ],
+      "evidence": {
+        "level": "Måttlig",
+        "note": "Dämpar kroppens stressreaktion i stunden. Ett verktyg för stunden, inte ett helt program."
+      },
+      "whenHelps": "kroppen är spänd eller hjärtat slår fort",
+      "why": "Att andas ungefär sex andetag i minuten, med längre utandning än inandning, lugnar kroppens stressreaktion.",
+      "how": [
+        "Sitt eller ligg bekvämt. Låt axlarna sjunka.",
+        "Andas in genom näsan i 4 sekunder så att magen höjs.",
+        "Andas ut långsamt i 6 sekunder.",
+        "Fortsätt i 3–5 minuter. Följ cirkeln."
+      ],
+      "sources": [
+        "Fincham m.fl. 2023, metaanalys av andningsövningar",
+        "Leyro m.fl. 2021"
+      ],
+      "warning": null,
+      "audio": null
+    },
+    {
+      "key": "orostid",
+      "title": "Orostid",
+      "group": "oro",
+      "minutes": "15–30 min/dag",
+      "tool": "worry",
+      "themes": [
+        "worry",
+        "health",
+        "sleep",
+        "social"
+      ],
+      "evidence": {
+        "level": "Måttlig–stark",
+        "note": "Bäst med påminnelser och uppföljning, inte bara en timer."
+      },
+      "whenHelps": "oron följer med dig hela dagen",
+      "why": "Oron har kopplats till nästan alla stunder på dygnet. När du samlar den till en bestämd tid försvagas kopplingen, och du märker att oron går att skjuta upp.",
+      "how": [
+        "Bestäm en fast tid varje dag, gärna tidig kväll och inte precis före sänggåendet.",
+        "När oron kommer: skriv ett stödord och säg \"det tar jag på orostiden\".",
+        "Gå tillbaka till det du gjorde. Oron får finnas i bakgrunden.",
+        "På orostiden: gå igenom listan. Lös det som går, släpp det som inte känns viktigt längre.",
+        "Sluta när tiden är slut, även om du inte är klar."
+      ],
+      "sources": [
+        "Borkovec m.fl. 1983",
+        "Dippel m.fl. 2024, metaanalys"
+      ],
+      "forNow": false,
+      "warning": null,
+      "audio": null
+    },
+    {
+      "key": "sortera",
+      "title": "Praktisk eller hypotetisk oro",
+      "group": "oro",
+      "minutes": "2 min per oro",
+      "tool": "sort",
+      "themes": [
+        "worry",
+        "health",
+        "sleep",
+        "social"
+      ],
+      "evidence": {
+        "level": "Stark",
+        "note": "Del av KBT inriktad på osäkerhet."
+      },
+      "whenHelps": "du inte vet om du kan göra något åt oron",
+      "why": "Praktisk oro gäller ett verkligt problem som går att påverka nu. Hypotetisk oro gäller något som kanske aldrig händer. De hanteras på olika sätt.",
+      "how": [
+        "Skriv oron i en mening.",
+        "Finns problemet nu?",
+        "Kan du göra något åt det, helt eller delvis?",
+        "Ja på båda: lös problemet. Annars: låt oron vara."
+      ],
+      "sources": [
+        "Dugas och Robichaud, KBT inriktad på osäkerhet"
+      ],
+      "forNow": false,
+      "warning": null,
+      "audio": null
+    },
+    {
+      "key": "problem",
+      "title": "Problemlösning",
+      "group": "oro",
+      "minutes": "15 min",
+      "tool": "problem",
+      "themes": [
+        "worry",
+        "sleep"
+      ],
+      "evidence": {
+        "level": "Stark",
+        "note": "Del av KBT inriktad på osäkerhet."
+      },
+      "whenHelps": "det finns ett verkligt problem att lösa",
+      "why": "Vid ihållande oro är det sällan förmågan att lösa problem som brister. Det är att ingen lösning känns säker nog. Därför tränar du på att välja en lösning som är tillräckligt bra.",
+      "how": [
+        "Beskriv problemet konkret.",
+        "Skriv ett realistiskt mål.",
+        "Skriv minst fem lösningar utan att värdera dem.",
+        "Välj en som är tillräckligt bra.",
+        "Bestäm första steget och när du gör det."
+      ],
+      "sources": [
+        "Dugas m.fl., problemlösningsträning"
+      ],
+      "forNow": false,
+      "warning": null,
+      "audio": null
+    },
+    {
+      "key": "konkret",
+      "title": "Fråga hur i stället för varför",
+      "group": "oro",
+      "minutes": "5–10 min",
+      "tool": null,
+      "themes": [
+        "worry",
+        "sleep"
+      ],
+      "evidence": {
+        "level": "Begränsad",
+        "note": "Komplement. Studierna gäller främst nedstämdhet och grubbel, och det finns ingen publicerad studie vid ihållande oro."
+      },
+      "whenHelps": "du fastnar i varför och tänk om",
+      "why": "Grubbel som frågar \"varför händer det här alltid mig?\" håller kvar en. Att tänka konkret på vad som hände och vad du kan göra nu gör det inte på samma sätt.",
+      "how": [
+        "Märk när du fastnat i \"varför\", \"tänk om\" eller \"alltid\".",
+        "Tänk på situationen som om du filmade den. Vad såg, hörde och kände du?",
+        "Vad hände precis innan? Vad gjorde det värre eller bättre?",
+        "Fråga: hur kan jag hantera det här, steg för steg?",
+        "Har du grubblat i mer än 10 minuter utan att komma närmare något att göra? Byt till en aktivitet."
+      ],
+      "sources": [
+        "Watkins m.fl. 2009 och 2012",
+        "Spinhoven m.fl. 2018"
+      ],
+      "forNow": false,
+      "warning": null,
+      "audio": null
+    },
+    {
+      "key": "mindfulness",
+      "title": "Närvarotid",
+      "group": "nar",
+      "minutes": "5–20 min",
+      "tool": "timer",
+      "timer": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "themes": [
+        "worry",
+        "panic",
+        "social",
+        "health",
+        "sleep"
+      ],
+      "evidence": {
+        "level": "Stark",
+        "note": "Som del av acceptansbaserad KBT."
+      },
+      "whenHelps": "tankarna drar iväg till framtiden",
+      "why": "Oro handlar om framtiden. Här tränar du att låta tankar komma och gå utan att följa med dem. Målet är inte att bli lugn, utan att märka och släppa taget.",
+      "how": [
+        "Sitt bekvämt. Blunda eller vila blicken.",
+        "Följ andetaget där du känner det tydligast.",
+        "När tankarna vandrar: märk vart de gick och gå vänligt tillbaka.",
+        "Varje gång du märker att du vandrat är en repetition, inget misslyckande."
+      ],
+      "sources": [
+        "Roemer och Orsillo 2008",
+        "Hoge m.fl. 2023"
+      ],
+      "forNow": false,
+      "warning": null,
+      "audio": null
+    },
+    {
+      "key": "uppmarksamhet",
+      "title": "Uppmärksamhetsträning",
+      "group": "nar",
+      "minutes": "12 min",
+      "tool": "timer",
+      "timer": [
+        12
+      ],
+      "themes": [
+        "worry",
+        "health",
+        "social"
+      ],
+      "evidence": {
+        "level": "Måttlig",
+        "note": "Från metakognitiv terapi."
+      },
+      "whenHelps": "oron styr var din uppmärksamhet hamnar",
+      "why": "Du tränar att flytta uppmärksamheten mellan ljud, så att du märker att du kan styra den. Det är inte distraktion och inte avslappning.",
+      "how": [
+        "Fäst blicken på en punkt.",
+        "5 minuter: lyssna på ett ljud i taget och byt.",
+        "5 minuter: växla snabbt mellan ljuden.",
+        "2 minuter: försök höra alla samtidigt.",
+        "Låt oron vara ett bakgrundsljud."
+      ],
+      "sources": [
+        "Wells",
+        "Fergus m.fl. 2018"
+      ],
+      "forNow": false,
+      "warning": null,
+      "audio": null
+    },
+    {
+      "key": "avskild",
+      "title": "Låt tanken passera",
+      "group": "nar",
+      "forNow": true,
+      "minutes": "2 min",
+      "tool": null,
+      "themes": [
+        "worry",
+        "panic",
+        "social",
+        "health",
+        "sleep"
+      ],
+      "evidence": {
+        "level": "Måttlig",
+        "note": "Från metakognitiv terapi."
+      },
+      "whenHelps": "en tanke har fastnat",
+      "why": "Märk en orostanke och låt den vara, utan att analysera, diskutera eller trycka bort den.",
+      "how": [
+        "Märk: \"nu kommer tanken att …\"",
+        "Se den som ett moln som driver förbi. Du är himlen.",
+        "Eller som ett tåg på en perrong. Du behöver inte kliva på.",
+        "Gör ingenting med tanken. Fortsätt med det du gjorde."
+      ],
+      "sources": [
+        "Wells, avskild medvetenhet"
+      ],
+      "warning": null,
+      "audio": null
+    },
+    {
+      "key": "avslappning",
+      "title": "Tillämpad avslappning",
+      "group": "kropp",
+      "minutes": "15 min → 30 s",
+      "tool": "relax",
+      "themes": [
+        "worry",
+        "panic",
+        "social",
+        "health",
+        "sleep"
+      ],
+      "evidence": {
+        "level": "Stark",
+        "note": "Hela metoden har stöd. Stegen bygger på varandra."
+      },
+      "whenHelps": "du vill lära kroppen att slappna av",
+      "why": "Metoden kommer från den svenske psykologen Lars-Göran Öst. Du lär dig märka de första tecknen på spänning och slappna av på några sekunder, mitt i vardagen.",
+      "how": [
+        "Vecka 1: spänn och släpp, muskelgrupp för muskelgrupp, 15 minuter.",
+        "Vecka 2: bara släpp, utan att spänna först, 5–7 minuter.",
+        "Vecka 3: tänk ordet \"slappna av\" på varje utandning, 2–3 minuter.",
+        "Vecka 4: snabbavslappning på 30 sekunder, många gånger om dagen."
+      ],
+      "sources": [
+        "Öst 1987",
+        "Borkovec och Costello 1993",
+        "Hayes-Skelton m.fl. 2013"
+      ],
+      "forNow": false,
+      "warning": null,
+      "audio": null
+    },
+    {
+      "key": "snabb",
+      "title": "Snabbavslappning",
+      "group": "kropp",
+      "forNow": true,
+      "minutes": "30 s",
+      "tool": "quick",
+      "themes": [
+        "worry",
+        "panic",
+        "social",
+        "health",
+        "sleep"
+      ],
+      "evidence": {
+        "level": "Stark för hela metoden",
+        "note": "Stödet gäller tillämpad avslappning som helhet. Snabbavslappning fungerar bäst när du har övat de tidigare stegen."
+      },
+      "whenHelps": "du märker att du spänner dig",
+      "why": "Det sista steget i tillämpad avslappning. Använd den när kroppen spänner sig, och gör sedan det du skulle göra.",
+      "how": [
+        "Tre lugna andetag.",
+        "Tänk ordet \"slappna av\" när du andas ut.",
+        "Sök igenom kroppen och släpp spänningar.",
+        "Fortsätt med det du skulle göra."
+      ],
+      "sources": [
+        "Öst, tillämpad avslappning"
+      ],
+      "warning": null,
+      "audio": null
+    },
+    {
+      "key": "osakerhet",
+      "title": "Osäkerhetsexperiment",
+      "group": "exp",
+      "minutes": "1–2 experiment/dag",
+      "tool": "uncertainty",
+      "themes": [
+        "worry",
+        "health",
+        "social",
+        "panic"
+      ],
+      "evidence": {
+        "level": "Stark",
+        "note": "Del av KBT inriktad på osäkerhet."
+      },
+      "whenHelps": "du dubbelkollar eller frågar om och om igen",
+      "why": "Kontrollfrågor, dubbelkollar och överplanering ger lugn för stunden men gör osäkerhet svårare att tåla. Med små experiment lär du dig att ovisshet går att hantera.",
+      "how": [
+        "Välj något du gör för att slippa osäkerhet.",
+        "Börja med något lätt.",
+        "Skriv vad du tror ska hända, och hur säker du är.",
+        "Gör det utan säkerhetsbeteendet.",
+        "Skriv efteråt vad som faktiskt hände."
+      ],
+      "sources": [
+        "Dugas m.fl.",
+        "Robichaud och Dugas 2015"
+      ],
+      "forNow": false,
+      "warning": null,
+      "audio": null
+    },
+    {
+      "key": "exponering",
+      "title": "Skriv om det värsta",
+      "group": "exp",
+      "minutes": "20–30 min",
+      "tool": "exposure",
+      "themes": [
+        "worry",
+        "health"
+      ],
+      "evidence": {
+        "level": "Stark",
+        "note": "Lika effektiv som tillämpad avslappning i en studie med 73 deltagare."
+      },
+      "whenHelps": "samma katastroftanke kommer tillbaka",
+      "why": "Oro i ord är ett sätt att slippa möta de bilder man är rädd för. När du stannar i det värsta scenariot sjunker obehaget av sig självt, och du lär dig att du står ut.",
+      "how": [
+        "Välj en hypotetisk oro som återkommer.",
+        "Skriv det värsta scenariot i jag-form och nutid, med detaljer.",
+        "Skatta obehaget 0–10.",
+        "Läs långsamt och stanna i känslan. Försök inte lugna dig.",
+        "Läs om tills obehaget har sjunkit till ungefär hälften."
+      ],
+      "warning": "Gör inte övningen själv om scenariot handlar om ett trauma, om du har tankar på att ta ditt liv eller om du mår mycket dåligt. Prata då med vården först.",
+      "sources": [
+        "Hoyer m.fl. 2009",
+        "Dugas m.fl."
+      ],
+      "forNow": false,
+      "audio": null
+    },
+    {
+      "key": "nytta",
+      "title": "Hjälper oron dig?",
+      "group": "tanke",
+      "minutes": "15 min",
+      "tool": null,
+      "themes": [
+        "worry",
+        "health"
+      ],
+      "evidence": {
+        "level": "Måttlig",
+        "note": ""
+      },
+      "whenHelps": "du tror att oron hjälper dig",
+      "why": "Många tror att oron förbereder, skyddar eller visar att man bryr sig. Sådana tankar sätter igång oron. Här granskar du dem.",
+      "how": [
+        "Skriv: \"Om jag oroar mig …\"",
+        "Vad talar för och emot det?",
+        "Vad kostar oron i sömn, ork och närvaro?",
+        "Testa: oroa dig mindre en dag och mer nästa. Var du bättre förberedd dagen du oroade dig mer?"
+      ],
+      "sources": [
+        "Dugas",
+        "Wells"
+      ],
+      "forNow": false,
+      "warning": null,
+      "audio": null
+    },
+    {
+      "key": "defusion",
+      "title": "Jag har tanken att …",
+      "group": "tanke",
+      "minutes": "2–5 min",
+      "tool": "defuse",
+      "themes": [
+        "worry",
+        "panic",
+        "social",
+        "health",
+        "sleep"
+      ],
+      "evidence": {
+        "level": "Måttlig",
+        "note": "Från acceptansbaserad KBT."
+      },
+      "whenHelps": "en tanke känns som sanning",
+      "why": "När en tanke känns som en sanning styr den. När du ser den som en tanke får du avstånd, utan att behöva bråka med den.",
+      "how": [
+        "Skriv en orostanke som brukar komma tillbaka.",
+        "Lägg till \"Jag har tanken att …\" framför.",
+        "Lägg sedan till \"Jag märker att jag har tanken att …\".",
+        "Ge oron ett namn, till exempel \"katastrofradion\"."
+      ],
+      "sources": [
+        "Roemer och Orsillo, acceptansbaserad KBT"
+      ],
+      "forNow": false,
+      "warning": null,
+      "audio": null
+    },
+    {
+      "key": "varden",
+      "title": "Värderade handlingar",
+      "group": "tanke",
+      "minutes": "1 handling/dag",
+      "tool": null,
+      "themes": [
+        "worry",
+        "panic",
+        "social",
+        "health",
+        "sleep"
+      ],
+      "evidence": {
+        "level": "Stark",
+        "note": "Del av acceptansbaserad KBT."
+      },
+      "whenHelps": "oron gör att du slutar med saker",
+      "why": "Oron får vardagen att krympa. Här gör du medvetet små saker som är viktiga för dig, med oron som sällskap.",
+      "how": [
+        "Välj ett område: relationer, arbete, hälsa eller fritid.",
+        "Hur vill du vara där?",
+        "Vad har du slutat göra på grund av oron?",
+        "Välj en liten handling idag och gör den."
+      ],
+      "sources": [
+        "Roemer och Orsillo",
+        "Hayes-Skelton m.fl. 2013"
+      ],
+      "forNow": false,
+      "warning": null,
+      "audio": null
+    },
+    {
+      "key": "rorelse",
+      "title": "Rörelse",
+      "group": "kropp",
+      "minutes": "30 min, 3–5 ggr/v",
+      "tool": null,
+      "themes": [
+        "worry",
+        "panic",
+        "social",
+        "health",
+        "sleep"
+      ],
+      "evidence": {
+        "level": "Stark som komplement",
+        "note": "Förstärker övningarna men ersätter dem inte."
+      },
+      "whenHelps": "du är rastlös eller spänd i kroppen",
+      "why": "Fysisk aktivitet minskar oro och ångest med medelstor effekt. Hög puls och svettningar blir dessutom en mild träning i att möta kroppskänslor som liknar ångest.",
+      "how": [
+        "30 minuter rask promenad, cykling eller simning.",
+        "3–5 gånger i veckan. En promenad om dagen räcker långt.",
+        "Skriv i dagboken hur oron var före och efter."
+      ],
+      "sources": [
+        "Singh m.fl. 2023"
+      ],
+      "forNow": false,
+      "warning": null,
+      "audio": null
+    },
+    {
+      "key": "jordning",
+      "title": "Jordning 5-4-3-2-1",
+      "group": "kropp",
+      "forNow": true,
+      "minutes": "2–3 min",
+      "tool": "ground",
+      "themes": [
+        "worry",
+        "panic",
+        "social",
+        "health",
+        "sleep"
+      ],
+      "evidence": {
+        "level": "Begränsad",
+        "note": "Används mycket men saknar egna studier. Ett verktyg för stunden."
+      },
+      "whenHelps": "ångesten är stark just nu",
+      "why": "Flyttar uppmärksamheten från tankarna till sinnena. Bra i stunden när ångesten är stark.",
+      "how": [
+        "5 saker du ser.",
+        "4 saker du känner med kroppen.",
+        "3 ljud du hör.",
+        "2 dofter.",
+        "1 smak."
+      ],
+      "sources": [
+        "Klinisk praxis, inga egna randomiserade studier"
+      ],
+      "warning": null,
+      "audio": null
+    }
+  ]
+}
