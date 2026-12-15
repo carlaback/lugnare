@@ -56,3 +56,25 @@ def test_published_lesson_must_be_reviewed() -> None:
     data["status"] = "PUBLICERAD"
     with pytest.raises(ValueError, match="granskad"):
         content.Lesson.model_validate(data)
+
+
+def test_exercises() -> None:
+    ex = content.exercises()
+    keys = [e.key for e in ex.exercises]
+    assert len(keys) == 17  # D-013
+    assert len(set(keys)) == 17
+    theme_keys = content.themes().keys
+    for e in ex.exercises:
+        assert set(e.themes) <= theme_keys, e.key
+        assert e.group in ex.groups
+    # Varje tema har övningar, även de utan program (D-025).
+    for theme in theme_keys:
+        assert any(theme in e.themes for e in ex.exercises), theme
+    # Veckorna pekar bara på övningar som finns.
+    for week in content.program("worry").weeks:
+        assert set(week.exercises) <= set(keys)
+    # Skriven oroexponering har en varning (SR-005).
+    exposure = ex.get("exponering")
+    assert exposure is not None
+    assert exposure.warning
+    assert ex.get("konkret").evidence.level == "Begränsad"  # type: ignore[union-attr]  # D-013

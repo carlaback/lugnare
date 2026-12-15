@@ -7,6 +7,8 @@ import themesRaw from "@content/themes/themes.sv.json";
 import gad7Raw from "@content/instruments/gad7.sv.json";
 import phq9Raw from "@content/instruments/phq9.sv.json";
 import safetyRaw from "@content/safety/rules.sv.json";
+import exercisesRaw from "@content/exercises/exercises.sv.json";
+import programRaw from "@content/program/worry.sv.json";
 
 const themesSchema = z.object({
   version: z.string(),
@@ -86,3 +88,49 @@ export function summaryFor(instrument: Instrument, band: number): string {
 export function cardText(c: Card): string {
   return [c.title, ...c.blocks.map((b) => b.text ?? (b.items ?? []).join(". "))].join(". ");
 }
+
+const exerciseSchema = z.object({
+  key: z.string(),
+  title: z.string(),
+  group: z.enum(["oro", "kropp", "nar", "exp", "tanke"]),
+  forNow: z.boolean(),
+  minutes: z.string(),
+  tool: z
+    .enum([
+      "breath",
+      "worry",
+      "sort",
+      "problem",
+      "timer",
+      "relax",
+      "quick",
+      "uncertainty",
+      "exposure",
+      "defuse",
+      "ground",
+    ])
+    .nullable(),
+  timer: z.array(z.number()).nullable().optional(),
+  themes: z.array(z.string()),
+  evidence: z.object({ level: z.string(), note: z.string() }),
+  whenHelps: z.string(),
+  why: z.string(),
+  how: z.array(z.string()),
+  warning: z.string().nullable(),
+  audio: z.string().nullable(),
+  sources: z.array(z.string()),
+});
+export type Exercise = z.infer<typeof exerciseSchema>;
+
+const exercisesSchema = z.object({ groups: z.record(z.string(), z.string()), exercises: z.array(exerciseSchema) });
+const parsedExercises = exercisesSchema.parse(exercisesRaw);
+export const exerciseGroups = parsedExercises.groups;
+export const exercises = parsedExercises.exercises;
+export const exerciseByKey = (key: string) => exercises.find((e) => e.key === key);
+
+/** Vilka övningar som hör till varje vecka i programmet. */
+const programSchema = z.object({ weeks: z.array(z.object({ n: z.number(), exercises: z.array(z.string()) })) });
+export const weekExercises = (n: number): Exercise[] =>
+  (programSchema.parse(programRaw).weeks.find((w) => w.n === n)?.exercises ?? [])
+    .map(exerciseByKey)
+    .filter((e): e is Exercise => Boolean(e));

@@ -172,3 +172,17 @@ Uppläsningen använder webbläsarens talsyntes med en svensk röst (`sv-SE`). F
 
 ## D-032 Lektioner som typade block i JSON — **beslutat**
 Prompten tillåter MDX eller JSON. JSON valdes: ingen kod i innehållet, ingen rå HTML, och både Python och TypeScript kan validera samma schema. Varje lektion har `summary` ("Kort sagt", högst tre meningar), `cards` (en tanke per kort) och `readMore`.
+
+---
+
+## Beslut 2026-12-13 (milstolpe 4, övningarna)
+
+## D-033 Övningarnas poster i en tabell — **beslutat**
+Problemlösning, osäkerhetsexperiment och skriven oroexponering sparas i `app.exercise_entries` med ett krypterat `payload` per rad. Servern validerar innehållet med ett Pydantic-schema per övning. Sortering och uppskjuten oro sparas i dagboken, eftersom de är dagboksrader med en sort. Orostid och timer-övningar sparas bara som tid i `exercise_logs`.
+*Avstod från:* en tabell per övning. Det ger fler migrationer och fler RLS-policyer för samma sak.
+
+## D-034 Spärren för skriven oroexponering gäller på servern — **beslutat**
+SR-005 kontrolleras när en ny exponering sparas. Varningen bekräftas en gång och sparas som `exposure_warning_ack_at` i inställningarna, eftersom den gäller användaren och inte en enskild post. En GAD-7 från de senaste 7 dagarna krävs varje gång. Frontend visar samma sak, men det är servern som stoppar.
+
+## D-035 Övningarnas teman — **föreslaget**, ska granskas
+Varje övning är taggad med de teman den passar för. Taggningen bygger på vad övningen riktar sig mot i `ovningar.md`. Den ska granskas av psykolog innan lansering, särskilt för temana utan program. Övningarna filtreras efter valda teman, men alla går att visa med "Visa alla".

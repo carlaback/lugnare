@@ -63,6 +63,7 @@ class Week(BaseModel):
     goal: str
     lessons: list[str]
     tasks: list[Task]
+    exercises: list[str] = []
 
 
 class Program(BaseModel):
@@ -129,3 +130,55 @@ def lesson(key: str) -> Lesson | None:
     if not path.is_file():
         return None  # lektionen är inte skriven än (vecka 2–4 kommer i milstolpe 3)
     return Lesson.model_validate(json.loads(path.read_text(encoding="utf-8")))
+
+
+class Evidence(BaseModel):
+    level: str
+    note: str
+
+
+class Exercise(BaseModel):
+    key: str
+    title: str
+    group: Literal["oro", "kropp", "nar", "exp", "tanke"]
+    forNow: bool
+    minutes: str
+    tool: (
+        Literal[
+            "breath",
+            "worry",
+            "sort",
+            "problem",
+            "timer",
+            "relax",
+            "quick",
+            "uncertainty",
+            "exposure",
+            "defuse",
+            "ground",
+        ]
+        | None
+    )
+    timer: list[int] | None = None
+    themes: list[str] = Field(min_length=1)
+    evidence: Evidence
+    whenHelps: str
+    why: str
+    how: list[str] = Field(min_length=1)
+    warning: str | None
+    audio: str | None
+    sources: list[str] = Field(min_length=1)
+
+
+class Exercises(BaseModel):
+    version: str
+    groups: dict[str, str]
+    exercises: list[Exercise]
+
+    def get(self, key: str) -> Exercise | None:
+        return next((e for e in self.exercises if e.key == key), None)
+
+
+@lru_cache
+def exercises() -> Exercises:
+    return Exercises.model_validate_json(_read("exercises/exercises.sv.json"))

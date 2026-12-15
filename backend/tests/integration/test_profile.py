@@ -111,6 +111,7 @@ async def test_settings(client: httpx.AsyncClient, mailer: FakeMailer) -> None:
         "one_thing_mode": "auto",
         "one_thing_active": True,  # de första 7 dagarna
         "intro_hidden": False,
+        "worry_time": "18:00",
     }
     r = await client.patch(
         "/api/settings",

@@ -14,7 +14,7 @@ import { describe, expect, it } from "vitest";
 
 const FORBIDDEN = [/diagnos/i, /behandling/i, /symtom/i, /patient/i, /du har gad/i, /din ångesttyp/i];
 const ROOT = join(process.cwd(), "..");
-const EXEMPT_KEYS = new Set(["readMore", "care", "note", "statusNote", "source", "reviewNote"]);
+const EXEMPT_KEYS = new Set(["readMore", "care", "note", "statusNote", "source", "sources", "reviewNote"]);
 
 function files(dir: string, ext: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
