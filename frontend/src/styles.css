@@ -185,3 +185,25 @@
     transition: none !important;
   }
 }
+
+/* Utskrift av Mina uppgifter: bara innehållet, utan meny, sidfot och knappar. */
+@media print {
+  header,
+  nav,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .card {
+    break-inside: avoid;
+    border-color: #999;
+    box-shadow: none;
+  }
+  a {
+    color: #000;
+  }
+}

@@ -1,12 +1,20 @@
-import { Link, Navigate } from "react-router";
+import { Link, Navigate, useLocation } from "react-router";
 import { Hero } from "@/components/Brand";
 import { useSession } from "@/lib/session";
 
 export function Start() {
   const { data: session } = useSession();
+  const deleted = (useLocation().state as { deleted?: boolean } | null)?.deleted === true;
   if (session) return <Navigate to="/hem" replace />;
   return (
     <>
+      {deleted && (
+        <div className="wrap mt-4">
+          <p className="note note-ok" role="status">
+            Ditt konto och allt du skrev är raderat. Ta hand om dig.
+          </p>
+        </div>
+      )}
       <Hero>
         <h1 className="max-w-[20ch]">Ett lugnare sätt att hantera oro</h1>
         <p className="mt-3 max-w-[60ch] text-lg text-mut">

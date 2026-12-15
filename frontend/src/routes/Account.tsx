@@ -1,9 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { browserSupportsWebAuthn, startRegistration } from "@simplewebauthn/browser";
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { z } from "zod";
 import { api, ApiError, okSchema, optionsSchema, passkeySchema, setCsrfToken } from "@/lib/api";
+import { DeleteSection, ExportSection, RemindersSection } from "@/components/MyData";
 import { meKey, useMe, useSession } from "@/lib/session";
 
 const dateFmt = new Intl.DateTimeFormat("sv-SE", { dateStyle: "medium" });
@@ -136,10 +137,20 @@ export function Account() {
         </p>
       )}
 
+      <h2 className="mt-10">Mina uppgifter</h2>
+      <ExportSection />
+      <RemindersSection />
+      <DeleteSection />
+
+      {session.data?.role === "admin" && (
+        <p className="mt-6">
+          <Link to="/admin">Till admin</Link>
+        </p>
+      )}
+
       <button type="button" className="btn mt-8" onClick={() => logout.mutate()}>
         Logga ut
       </button>
-      <p className="mt-2 text-sm text-mut">Export och radering av all data kommer i en senare version.</p>
     </div>
   );
 }
