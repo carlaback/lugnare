@@ -56,6 +56,8 @@ test("inloggade sidor uppfyller WCAG 2.2 AA enligt axe, i ljust och mörkt läge
       "/ovningar/osakerhet",
       "/ovningar/exponering",
       "/ovningar/jordning",
+      "/konto/utskrift",
+      "/admin",
     ]) {
       await page.goto(path);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

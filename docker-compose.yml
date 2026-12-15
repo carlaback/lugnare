@@ -46,7 +46,7 @@ services:
 
   api:
     build: { context: ., dockerfile: backend/Dockerfile }
-    environment:
+    environment: &api-env
       APP_ENV: development
       PUBLIC_URL: http://localhost:8080
       SECRET_KEY: ${SECRET_KEY:-dev-only-secret-key-0123456789abcdefghijkl}
@@ -63,6 +63,16 @@ services:
       # Lokal huvudnyckel för fältkryptering. Bara för utveckling (D-027).
       KMS_PROVIDER: local
       LOCAL_KEK: ${LOCAL_KEK:-ZGV2LW9ubHkta2VrLTAxMjM0NTY3ODlhYmNkZWYwMTI=}
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      mailpit: { condition: service_started }
+
+  # Skickar påminnelser (D-039). Samma kod och miljö som API:t, men en egen process.
+  reminders:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    command: ["python", "-m", "lugnare_api.reminders"]
+    environment: *api-env
+    healthcheck: { disable: true }
     depends_on:
       migrate: { condition: service_completed_successfully }
       mailpit: { condition: service_started }
