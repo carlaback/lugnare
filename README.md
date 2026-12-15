@@ -43,7 +43,7 @@ PostgreSQL 16              schema auth (bara inloggningskoden) och app (alltid m
 
 ### Låg ork
 
-Appen är byggd för den som har svårt att koncentrera sig. En fråga per skärm i välkomstflödet och i mätningarna. Lektioner börjar med "Kort sagt", visar ett kort i taget och går att lyssna på. Läget "Bara en sak idag" visar bara nästa steg den första veckan. Påbörjade formulär och läsposition sparas krypterat på servern. Uppläsningen använder webbläsarens svenska talsyntes. Den spelar inte med avstängd skärm. Det kommer att fungera med inspelade ljudfiler (D-031).
+Appen är byggd för den som har svårt att koncentrera sig. En fråga per skärm i välkomstflödet och i mätningarna. Lektioner börjar med "Kort sagt", visar ett kort i taget och går att lyssna på. Läget "Bara en sak idag" visar bara nästa steg den första veckan. Påbörjade formulär och läsposition sparas krypterat på servern. Uppläsningen spelar inspelningar med en AI-röst från ElevenLabs, som också fungerar med avstängd skärm. Texter som saknar inspelning läses med webbläsarens svenska talsyntes (D-031, D-036).
 
 Besluten och skälen bakom dem finns i [docs/DECISIONS.md](docs/DECISIONS.md). Planen finns i [docs/PLAN.md](docs/PLAN.md).
 
@@ -131,3 +131,16 @@ Vid deploy körs migrationerna först, som ett separat steg med rollen `lugnare_
 - [docs/research/](docs/research/): faktaunderlag om övningar, formulär, krisnummer och leverantörer
 - [docs/legal/MDR.md](docs/legal/MDR.md): vad som håller appen som självhjälp
 - [docs/reference/](docs/reference/): kravspecifikation, prototyp och underlag
+
+## Inspelningar till uppläsningen
+
+Inspelningarna skapas i förväg med ElevenLabs och checkas in i `frontend/public/audio/` (D-036). Kör skriptet när texter har ändrats:
+
+```bash
+cd frontend
+npm run audio -- --dry-run                      # visar vad som saknas och hur många tecken det blir
+ELEVENLABS_API_KEY=... npm run audio            # skapar det som saknas
+ELEVENLABS_API_KEY=... npm run audio -- --prune # tar också bort inspelningar av gamla texter
+```
+
+Rösten väljs med `ELEVENLABS_VOICE` (standard `Kalle`) och modellen med `ELEVENLABS_MODEL` (standard `eleven_multilingual_v2`). Nyckeln ska bara finnas i miljön, aldrig i repot.
