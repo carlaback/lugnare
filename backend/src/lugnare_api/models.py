@@ -1,13 +1,14 @@
 """ORM-modeller. De speglar migrationerna i migrations/sql och kontrolleras mot
 databasen med `alembic check` i CI, så att de inte glider isär."""
 
-from datetime import datetime, time
+from datetime import date, datetime, time
 from typing import Any
 from uuid import UUID
 
 from sqlalchemy import (
     BigInteger,
     Boolean,
+    Date,
     DateTime,
     Identity,
     Integer,
@@ -250,3 +251,14 @@ class ExerciseEntry(Base):
     created_at: Mapped[datetime] = mapped_column(TS, server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(TS, server_default=func.now())
     payload: Mapped[bytes] = mapped_column(LargeBinary)
+
+
+class Reminder(Base):
+    __tablename__ = "reminders"
+    __table_args__ = {"schema": "auth"}
+
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("auth.users.id", ondelete="CASCADE"), primary_key=True)
+    enabled: Mapped[bool] = mapped_column(Boolean, server_default="false")
+    send_time: Mapped[time] = mapped_column(Time, server_default="09:00")
+    last_sent_on: Mapped[date | None] = mapped_column(Date)
+    updated_at: Mapped[datetime] = mapped_column(TS, server_default=func.now())

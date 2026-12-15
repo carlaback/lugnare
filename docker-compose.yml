@@ -54,6 +54,7 @@ services:
       PASSKEY_RP_ID: localhost
       DATABASE_URL_APP: postgresql://lugnare_app:${APP_DB_PASSWORD:-dev-app}@db:5432/lugnare
       DATABASE_URL_AUTH: postgresql://lugnare_auth:${AUTH_DB_PASSWORD:-dev-auth}@db:5432/lugnare
+      DATABASE_URL_READONLY: postgresql://lugnare_readonly:${READONLY_DB_PASSWORD:-dev-readonly}@db:5432/lugnare
       SMTP_HOST: mailpit
       SMTP_PORT: "1025"
       MAIL_FROM: "Lugnare <hej@lugnare.example>"

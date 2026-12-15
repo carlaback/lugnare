@@ -16,6 +16,7 @@ os.environ.update(
         "PSEUDONYM_KEY": "test-pseudonym-key-0123456789abcdefghijk",
         "DATABASE_URL_APP": f"postgresql://lugnare_app:dev-app@{TEST_DB}/lugnare_test",
         "DATABASE_URL_AUTH": f"postgresql://lugnare_auth:dev-auth@{TEST_DB}/lugnare_test",
+        "DATABASE_URL_READONLY": f"postgresql://lugnare_readonly:dev-readonly@{TEST_DB}/lugnare_test",
         "TEST_DATABASE_URL_MIGRATOR": f"postgresql://lugnare_migrator:dev-migrator@{TEST_DB}/lugnare_test",
         "TRUSTED_IP_HEADER": "",
         "KMS_PROVIDER": "local",

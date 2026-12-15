@@ -25,6 +25,8 @@ class Settings(BaseSettings):
 
     database_url_app: str
     database_url_auth: str
+    # Läsrollen: revisionslogg och aggregerad statistik för admin. Ser aldrig hälsodata (D-040).
+    database_url_readonly: str
 
     smtp_host: str = "localhost"
     smtp_port: int = 1025
