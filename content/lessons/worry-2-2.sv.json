@@ -1,0 +1,76 @@
+{
+  "key": "worry-2-2",
+  "version": "2026-12-13.1",
+  "status": "UTKAST",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "title": "Orostid",
+  "minutes": 5,
+  "summary": [
+    "Det går sällan att sluta oroa sig på kommando, men det går att skjuta upp oron.",
+    "Du väljer en fast tid varje dag och sparar oron till dess.",
+    "Många märker att oron går att styra mer än de trodde."
+  ],
+  "cards": [
+    {
+      "title": "Skjut upp i stället för att sluta",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Du har säkert fått höra att du ska sluta oroa dig. Det fungerar sällan. Men du kan skjuta upp oron till en bestämd tid."
+        }
+      ]
+    },
+    {
+      "title": "Så gör du",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Välj en fast tid, 15–20 minuter varje dag. Inte precis före sänggåendet.",
+            "När oron kommer: skriv ett stödord och säg \"det tar jag sen\".",
+            "Gå tillbaka till det du gjorde. Oron får finnas i bakgrunden."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "På orostiden",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Gå igenom listan. Ofta har mycket redan tappat sin laddning. Det som är praktiskt löser du. Det som är hypotetiskt låter du vara."
+        }
+      ]
+    },
+    {
+      "title": "Ett experiment",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Se det som ett experiment. Om oron går att skjuta upp, går den också att styra. Det i sig gör den mindre skrämmande."
+        }
+      ]
+    },
+    {
+      "title": "Den här veckan",
+      "blocks": [
+        {
+          "type": "note",
+          "text": "Välj din orostid och använd den varje dag. I dagboken kan du skjuta upp en oro med ett tryck."
+        }
+      ]
+    }
+  ],
+  "readMore": [
+    {
+      "title": "Forskningen bakom",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Orostid prövades först av Borkovec och kollegor på 1980-talet. Senare sammanställningar visar att det minskar oron något, särskilt som en del av ett större program."
+        }
+      ]
+    }
+  ]
+}

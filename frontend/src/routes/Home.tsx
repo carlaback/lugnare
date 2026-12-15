@@ -301,6 +301,11 @@ export function Home() {
               {!h.intro_hidden && <Intro />}
               {careFindings.length > 0 && <CareNotes findings={careFindings} />}
               {h.week && <WeekPlan week={h.week} />}
+              {h.week && (
+                <Link to="/program" className="btn">
+                  Alla fyra veckorna
+                </Link>
+              )}
               {withoutProgram.length > 0 && (
                 <section className="card">
                   <h2 className="text-xl">{withoutProgram.map((t) => t.title).join(", ")}</h2>

@@ -1,0 +1,77 @@
+{
+  "key": "worry-3-1",
+  "version": "2026-12-13.1",
+  "status": "UTKAST",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "title": "Ovisshet går att träna",
+  "minutes": 5,
+  "summary": [
+    "Att tåla ovisshet är som en muskel som växer när du använder den.",
+    "Det du gör för att slippa ovisshet ger lugn en stund, men håller oron vid liv.",
+    "Den här veckan släpper du ett sådant beteende i taget och ser vad som händer."
+  ],
+  "cards": [
+    {
+      "title": "Säkerhetsbeteenden",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Se efter vad du gör för att slippa ovisshet."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Läser mejl tre gånger innan du skickar.",
+            "Frågar någon om allt är okej.",
+            "Söker på nätet om kroppskänslor.",
+            "Läser alla recensioner innan du bokar."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Varför de håller oron kvar",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Varje gång ger beteendet lugn en stund. Men det lär också hjärnan att du inte klarar att inte veta. Nästa gång blir behovet av visshet större."
+        }
+      ]
+    },
+    {
+      "title": "Så gör du",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Lista dina säkerhetsbeteenden.",
+            "Ordna dem från lätt till svårt.",
+            "Släpp det lättaste en gång.",
+            "Skriv vad du tror ska hända, och sedan vad som faktiskt hände."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Den här veckan",
+      "blocks": [
+        {
+          "type": "note",
+          "text": "Gör ett litet experiment om dagen. Börja med något lätt."
+        }
+      ]
+    }
+  ],
+  "readMore": [
+    {
+      "title": "Intolerans för osäkerhet",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Svårigheter att tåla osäkerhet är en av de faktorer som bäst förklarar ihållande oro i forskningen. KBT inriktad på osäkerhet tränar detta direkt, med små experiment i vardagen."
+        }
+      ]
+    }
+  ]
+}

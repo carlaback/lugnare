@@ -54,7 +54,7 @@ class Task(BaseModel):
     type: Literal["read", "practice", "log", "measure", "write"]
     title: str
     link: str
-    auto: Literal["gad7"] | None = None
+    auto: Literal["gad7", "plan"] | None = None  # klar automatiskt när användaren gjort det
 
 
 class Week(BaseModel):

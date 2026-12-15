@@ -40,4 +40,6 @@ grep -rn "MDR:" frontend/src backend/src content
 | `content/instruments/*.sv.json` | Meningar som beskriver hur man mått, utan etiketter |
 | `frontend/tests/language.test.ts` | Testet för förbjudna ord |
 
-Listan byggs ut i milstolpe 3 (lektioner vecka 2–4) och milstolpe 4 (övningar).
+| `content/lessons/*.sv.json`, fältet `care` | Lektioner som hänvisar till vården, till exempel varningen före skriven oroexponering (vecka 3) och rådet efter programmet (vecka 4) |
+
+Listan byggs ut i milstolpe 4 (övningar).

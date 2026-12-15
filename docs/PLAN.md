@@ -75,6 +75,7 @@ content/
 | `app.lesson_progress` | user_id, lesson_key, position, completed_at, content_version |
 | `app.task_progress` | user_id, task_key, done_at |
 | `app.drafts` | user_id, key, payload 🔒, updated_at — påbörjade formulär (D-030) |
+| `app.relapse_plans` | user_id, payload 🔒 `{signs, tools, actions}`, updated_at — Din plan framåt |
 | `app.exercise_logs` | id, user_id, exercise_key, created_at, duration_s |
 
 Teman ligger krypterade i profilen, eftersom valet "Plötsliga ångestattacker" i sig säger något om hälsan. Instrument och datum ligger i klartext, eftersom låsningen av GAD-7 behöver dem och de inte avslöjar svaren.
@@ -135,8 +136,8 @@ Ligger i `backend/src/lugnare_api/core/` och `backend/src/lugnare_api/safety/`. 
 | # | Innehåll | Status |
 |---|---|---|
 | 1 Grund | Repo, CI, Docker, databas med RLS, magisk länk + passkeys, samtycke, layout, krisvy | Klar, PR #1 |
-| 2 Kärnan | Fältkryptering, profil och teman, välkomstflöde med GAD-7 och PHQ-9 (en fråga per skärm), andning dag 1, lektionsformatet med Kort sagt och uppläsning (vecka 1), Bara en sak idag, läsbarhetsinställningar, säkerhetsregler, Hem med nästa steg, dagbok, mätningar med låsning och graf, språktest | Pågår |
-| 3 Programmet | Lektioner vecka 2–4, uppgifter, upplåsning i UI, återfallsplan | |
+| 2 Kärnan | Fältkryptering, profil och teman, välkomstflöde med GAD-7 och PHQ-9 (en fråga per skärm), andning dag 1, lektionsformatet med Kort sagt och uppläsning (vecka 1), Bara en sak idag, läsbarhetsinställningar, säkerhetsregler, Hem med nästa steg, dagbok, mätningar med låsning och graf, språktest | Klar, PR #4 |
+| 3 Programmet | Lektioner vecka 2–4, uppgifter, upplåsning i UI, återfallsplan (`app.relapse_plans`, krypterad) | Klar |
 | 4 Övningar | 17 övningar med interaktiva verktyg, taggade med teman, ljudspelare med transkription | |
 | 5 GDPR och admin | Export JSON och PDF, radering med crypto-shredding, påminnelser, admin med passkey | |
 | 6 Härdning | ASVS L2, STRIDE, tillgänglighet, prestanda, juridiska utkast, runbook | |

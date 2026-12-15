@@ -1,0 +1,74 @@
+{
+  "key": "worry-2-1",
+  "version": "2026-12-13.1",
+  "status": "UTKAST",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "title": "Två sorters oro",
+  "minutes": 4,
+  "summary": [
+    "All oro är inte likadan.",
+    "Praktisk oro gäller något du kan påverka nu, och där hjälper problemlösning.",
+    "Hypotetisk oro gäller något som kanske aldrig händer, och där hjälper det att öva på att inte veta."
+  ],
+  "cards": [
+    {
+      "title": "Praktisk oro",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Praktisk oro gäller ett problem som finns nu och som du kan påverka. Räkningen som ska betalas. Mejlet som ska skickas. Här hjälper det att lösa problemet, ett steg i taget."
+        }
+      ]
+    },
+    {
+      "title": "Hypotetisk oro",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hypotetisk oro gäller något som inte har hänt och kanske aldrig händer. \"Tänk om jag blir sjuk.\" \"Tänk om de är arga på mig.\""
+        },
+        {
+          "type": "p",
+          "text": "Här hjälper det inte att tänka mer, hur mycket du än försöker."
+        }
+      ]
+    },
+    {
+      "title": "Två frågor som sorterar",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Finns problemet nu?",
+            "Kan jag göra något åt det?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ja på båda: praktisk oro. Annars: hypotetisk."
+        }
+      ]
+    },
+    {
+      "title": "Den här veckan",
+      "blocks": [
+        {
+          "type": "note",
+          "text": "Märk raderna i dagboken som praktisk eller hypotetisk. Välj en praktisk oro och lös den steg för steg."
+        }
+      ]
+    }
+  ],
+  "readMore": [
+    {
+      "title": "Varför sorteringen hjälper",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Sorteringen kommer från KBT inriktad på osäkerhet (Dugas och kollegor). Många märker att det mesta av oron är hypotetisk. Då blir det tydligt att mer tänkande inte löser den, och att det är bättre att öva på att stå ut med att inte veta."
+        }
+      ]
+    }
+  ]
+}

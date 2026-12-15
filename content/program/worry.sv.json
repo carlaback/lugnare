@@ -46,7 +46,7 @@
       "lessons": ["worry-4-1", "worry-4-2"],
       "tasks": [
         { "key": "worry-4-values", "type": "practice", "title": "Två saker som är viktiga för dig", "link": "/ovningar" },
-        { "key": "worry-4-plan", "type": "write", "title": "Skriv din plan framåt", "link": "/program" },
+        { "key": "worry-4-plan", "type": "write", "title": "Skriv din plan framåt", "link": "/program/plan", "auto": "plan" },
         { "key": "worry-4-gad7", "type": "measure", "title": "Gör mätningen igen, med humörfrågorna", "link": "/matningar", "auto": "gad7" }
       ]
     }

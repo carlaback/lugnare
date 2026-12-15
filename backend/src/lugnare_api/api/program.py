@@ -12,7 +12,15 @@ from .. import content
 from ..auth.deps import Authed
 from ..models import ExerciseLog, LessonProgress, TaskProgress
 from .base import UserData, health_tx
-from .state import ProgramView, build_program, done_tasks, lesson_progress, load_assessments, load_profile
+from .state import (
+    ProgramView,
+    build_program,
+    done_tasks,
+    has_plan,
+    lesson_progress,
+    load_assessments,
+    load_profile,
+)
 
 router = APIRouter(prefix="/api", tags=["program"])
 
@@ -70,7 +78,7 @@ async def load_program(u: UserData) -> ProgramView | None:
     progress = await lesson_progress(u)
     read = {k for k, p in progress.items() if p.completed_at}
     gad_dates = [a.taken_on for a in await load_assessments(u) if a.instrument == "gad7"]
-    return build_program(profile, read, await done_tasks(u), gad_dates)
+    return build_program(profile, read, await done_tasks(u), gad_dates, has_plan=await has_plan(u))
 
 
 def program_out(view: ProgramView | None) -> ProgramOut:

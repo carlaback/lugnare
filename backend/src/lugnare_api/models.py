@@ -216,3 +216,12 @@ class Draft(Base):
     key: Mapped[str] = mapped_column(Text, primary_key=True)
     payload: Mapped[bytes] = mapped_column(LargeBinary)
     updated_at: Mapped[datetime] = mapped_column(TS, server_default=func.now())
+
+
+class RelapsePlan(Base):
+    __tablename__ = "relapse_plans"
+    __table_args__ = {"schema": "app"}
+
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("auth.users.id", ondelete="CASCADE"), primary_key=True)
+    payload: Mapped[bytes] = mapped_column(LargeBinary)
+    updated_at: Mapped[datetime] = mapped_column(TS, server_default=func.now())

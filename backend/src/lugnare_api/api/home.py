@@ -21,6 +21,7 @@ from .program import ItemOut
 from .state import (
     build_program,
     done_tasks,
+    has_plan,
     lesson_progress,
     load_assessments,
     load_profile,
@@ -75,10 +76,11 @@ async def home(session: Authed) -> HomeOut:
         tasks = await done_tasks(u)
         logged = await logged_on(u, today())
         settings_row = await u.db.get(UserSettings, u.user_id)
+        plan_written = await has_plan(u)
 
     read = {k for k, p in progress.items() if p.completed_at}
     gad = [a for a in assessments if a.instrument == "gad7"]
-    view = build_program(profile, read, tasks, [a.taken_on for a in gad])
+    view = build_program(profile, read, tasks, [a.taken_on for a in gad], has_plan=plan_written)
     findings = evaluate(safety_context(assessments))
     current = view.current if view else None
 

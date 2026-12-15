@@ -1,0 +1,63 @@
+{
+  "key": "worry-4-1",
+  "version": "2026-12-13.1",
+  "status": "UTKAST",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "title": "Gör mer av det som betyder något",
+  "minutes": 4,
+  "summary": [
+    "Oron tar tid och plats, och ofta har man slutat med saker.",
+    "Nu tar du tillbaka lite av det, ett litet steg i taget.",
+    "Oron behöver inte försvinna först."
+  ],
+  "cards": [
+    {
+      "title": "Det oron har tagit",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Kanske har du tackat nej, skjutit upp eller låtit bli. Det är vanligt. Oron gör att vardagen krymper."
+        }
+      ]
+    },
+    {
+      "title": "Vad är viktigt för dig?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tänk på ett område i livet: relationer, arbete, hälsa eller fritid. Hur vill du vara där?"
+        }
+      ]
+    },
+    {
+      "title": "Ett litet steg",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Välj en liten handling i den riktningen och gör den, med oron som sällskap. Det räcker att det är litet."
+        }
+      ]
+    },
+    {
+      "title": "Den här veckan",
+      "blocks": [
+        {
+          "type": "note",
+          "text": "Gör två saker som är viktiga för dig. Skriv i dagboken hur det gick."
+        }
+      ]
+    }
+  ],
+  "readMore": [
+    {
+      "title": "Värderade handlingar",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Arbetssättet kommer från acceptansbaserad KBT (Roemer och Orsillo). I studier vid ihållande oro har det haft effekter i nivå med annan KBT."
+        }
+      ]
+    }
+  ]
+}
