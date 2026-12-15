@@ -143,4 +143,4 @@ ELEVENLABS_API_KEY=... npm run audio            # skapar det som saknas
 ELEVENLABS_API_KEY=... npm run audio -- --prune # tar också bort inspelningar av gamla texter
 ```
 
-Rösten väljs med `ELEVENLABS_VOICE` (standard `Kalle`) och modellen med `ELEVENLABS_MODEL` (standard `eleven_multilingual_v2`). Nyckeln ska bara finnas i miljön, aldrig i repot.
+Rösten är Robert från ElevenLabs röstbibliotek, samma som agenten Kalle. En annan röst väljs med `ELEVENLABS_VOICE_ID` och en annan modell med `ELEVENLABS_MODEL` (standard `eleven_v4`). Byter du röst eller modell skapas alla inspelningar om. Nyckeln ska bara finnas i miljön, aldrig i repot.

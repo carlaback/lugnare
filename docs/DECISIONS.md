@@ -192,11 +192,12 @@ Varje övning är taggad med de teman den passar för. Taggningen bygger på vad
 ## Beslut 2026-12-15 (uppläsning med inspelad röst)
 
 ## D-036 Inspelad röst från ElevenLabs för fast innehåll — **beslutat**
-Uppläsningen använder inspelningar med rösten "Kalle" från ElevenLabs. Skriptet `frontend/scripts/generate-audio.mjs` (`npm run audio`) skapar filerna i förväg och lägger dem i `frontend/public/audio/`. De serveras från appens egen domän, så CSP behöver inte ändras och ingen begäran går till ElevenLabs när appen används.
+Uppläsningen använder inspelningar med rösten Robert från ElevenLabs röstbibliotek (`Cu8zBLZATMEvxva2xzc3`), modellen `eleven_v4` och samma röstinställningar som agenten Kalle: stability 0,5, similarity 0,9 och speed 0,95. Skriptet `frontend/scripts/generate-audio.mjs` (`npm run audio`) skapar filerna i förväg och lägger dem i `frontend/public/audio/`. De serveras från appens egen domän, så CSP behöver inte ändras och ingen begäran går till ElevenLabs när appen används.
 
 - **Bara fast innehåll** skickas till ElevenLabs: välkomsttexten, Kort sagt, lektionskorten och övningarnas instruktioner. Text som användaren skriver läses aldrig in med en extern tjänst. Därför behandlar ElevenLabs inga personuppgifter och behövs inte i integritetspolicyn eller som personuppgiftsbiträde.
 - **Varje inspelning hör till exakt en text.** Nyckeln är en hash av texten (`textKey`). Ändras en text spelas den gamla inspelningen inte upp, och talsyntesen tar över tills skriptet har körts igen. Texterna kommer från `src/lib/readAloud.ts`, samma funktioner som sidorna använder.
 - **Talsyntesen finns kvar som reserv** (D-031) för texter som saknar inspelning.
 - **Märkningen "AI-genererad röst"** visas bredvid knappen när en inspelning spelas, enligt AI-förordningen art. 50.
 - API-nyckeln ligger bara i miljön hos den som kör skriptet, aldrig i repot eller i appen.
-- Rösten "Kalle" finns i projektets ElevenLabs-konto. Om den är klonad från en verklig person krävs personens skriftliga samtycke. Innan lansering ska villkoren i ElevenLabs-planen kontrolleras för kommersiell användning.
+- Bara rösten används, inte samtalsagenten Kalle. Lugnare har ingen AI som samtalar med användaren, och det vore ett eget kliniskt beslut att införa.
+- Innan lansering ska villkoren i ElevenLabs-planen kontrolleras för kommersiell användning av röster från biblioteket.
