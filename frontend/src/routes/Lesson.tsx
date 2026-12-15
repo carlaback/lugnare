@@ -10,6 +10,7 @@ import { ReadAloud } from "@/components/ReadAloud";
 import { api, ApiError } from "@/lib/api";
 import { cardText, lessons, type Block, type Card } from "@/lib/content";
 import { keys } from "@/lib/queries";
+import { summaryText } from "@/lib/readAloud";
 import { progressSchema } from "@/lib/schemas";
 
 function Blocks({ blocks }: { blocks: Block[] }) {
@@ -120,7 +121,7 @@ export function Lesson() {
         </h2>
         <p className="mt-2 text-lg">{lesson.summary.join(" ")}</p>
         <div className="mt-3">
-          <ReadAloud text={["Kort sagt.", ...lesson.summary].join(" ")} label="Lyssna på Kort sagt" />
+          <ReadAloud text={summaryText(lesson)} label="Lyssna på Kort sagt" />
         </div>
       </section>
 

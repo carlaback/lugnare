@@ -12,6 +12,7 @@ import { Defusion, Grounding, QuickRelax, Relaxation, TimerTool } from "@/compon
 import { SortWorry, WorryTime } from "@/components/tools/Worry";
 import { exerciseByKey, exerciseGroups, exercises, weekExercises, type Exercise } from "@/lib/content";
 import { useLogExercise, useProfile, useProgram } from "@/lib/queries";
+import { exerciseText } from "@/lib/readAloud";
 
 export function ExerciseCard({ exercise }: { exercise: Exercise }) {
   return (
@@ -135,7 +136,6 @@ export function ExercisePage() {
       </div>
     );
 
-  const howText = [exercise.title + ".", exercise.why, "Så gör du.", ...exercise.how].join(" ");
   return (
     <article className="wrap max-w-2xl py-8">
       {!firstDay && (
@@ -163,7 +163,7 @@ export function ExercisePage() {
           ))}
         </ol>
         <div className="mt-4">
-          <ReadAloud text={howText} audioSrc={exercise.audio ?? undefined} />
+          <ReadAloud text={exerciseText(exercise)} audioSrc={exercise.audio ?? undefined} />
         </div>
       </section>
 

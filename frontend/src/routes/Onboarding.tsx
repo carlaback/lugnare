@@ -17,17 +17,12 @@ import { ApiError } from "@/lib/api";
 import { gad7, phq9, summaryFor, themes } from "@/lib/content";
 import { useCrisis } from "@/lib/crisis-context";
 import { useDraft } from "@/lib/draft";
+import { INTRO, introText } from "@/lib/readAloud";
 import { useAssessments, useCompleteOnboarding, useProfile, useSaveAssessment, useUpdateProfile } from "@/lib/queries";
 import type { Assessments, Profile, ThemeKey } from "@/lib/schemas";
 
 type Stage = "intro" | "name" | "themes" | "gad7" | "phq-intro" | "phq9" | "summary";
 type Draft = { stage?: Stage; gad7?: Answers; phq9?: Answers; phqSkipped?: boolean };
-
-const INTRO = [
-  "Ett verktyg för självhjälp när oro och ångest tar plats. Det bygger på KBT och forskning.",
-  "Det är inte vård och inte till för akuta lägen. Behöver du hjälp nu finns knappen Akut hjälp överst på varje sida.",
-  "Det du skriver krypteras och delas inte med någon.",
-];
 
 type Start = { stage: Stage; step: number; gad: Answers; phq: Answers; phqSkipped: boolean };
 
@@ -160,7 +155,7 @@ function Intro({ onNext }: { onNext: () => void }) {
         <button type="button" className="btn btn-pri" onClick={onNext}>
           Börja
         </button>
-        <ReadAloud text={["Välkommen till Lugnare.", ...INTRO].join(" ")} />
+        <ReadAloud text={introText()} />
       </div>
     </section>
   );
