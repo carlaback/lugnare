@@ -13,14 +13,14 @@ from typing import Any, Literal
 
 from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.dialects.postgresql import distinct_on
 
 from ..audit import audit
 from ..auth.deps import Authed
 from ..config import get_settings
-from ..db import app_tx
-from ..models import Consent, User
+from ..db import app_tx, auth_tx
+from ..models import Consent, Reminder, User
 
 router = APIRouter(prefix="/api", tags=["consent"])
 
@@ -104,4 +104,7 @@ async def revoke_consent(body: RevokeIn, session: Authed) -> dict[str, bool]:
     async with app_tx(session.user_id) as db:
         db.add(Consent(user_id=session.user_id, kind=body.kind, action="revoked", text_version=version))
         await audit(db, "consent.revoked", session.user_id, {"kind": body.kind})
+    # Den som har återkallat samtycket ska inte få mejl om att använda appen.
+    async with auth_tx() as adb:
+        await adb.execute(update(Reminder).where(Reminder.user_id == session.user_id).values(enabled=False))
     return {"ok": True}

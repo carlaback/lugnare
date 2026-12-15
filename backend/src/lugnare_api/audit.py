@@ -22,6 +22,12 @@ AuditAction = Literal[
     "auth.passkey.removed",
     "consent.granted",
     "consent.revoked",
+    "data.exported",
+    "account.deleted",
+    "reminders.changed",
+    "reminders.sent",
+    "admin.promoted",
+    "admin.stats.viewed",
 ]
 
 
