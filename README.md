@@ -12,8 +12,8 @@ Ett självhjälpsprogram på svenska för vuxna med lindrig till måttlig oro oc
 | 2. Kärnan | Fältkryptering, profil och teman, välkomstflöde med GAD-7/PHQ-9, säkerhetsregler, Hem med nästa steg, lektionsformat med uppläsning (vecka 1), dagbok, mätningar, läsbarhet och Bara en sak idag | Klar |
 | 3. Programmet | Lektioner vecka 2–4, programvy med upplåsning, uppgifter, återfallsplan | Klar |
 | 4. Övningar | 17 övningar med interaktiva verktyg, filtrerade efter teman | Klar |
-| 5. GDPR och admin | Export, radering, crypto-shredding, påminnelser, admin med passkey | Nästa |
-| 6. Härdning | OWASP ASVS L2, hotmodell, tillgänglighet, prestanda, juridiska utkast | Ej påbörjad |
+| 5. GDPR och admin | Export, radering, crypto-shredding, påminnelser, admin med passkey | Klar |
+| 6. Härdning | OWASP ASVS L2, hotmodell, tillgänglighet, prestanda, juridiska utkast | Nästa |
 
 ## Arkitektur
 
@@ -25,9 +25,11 @@ nginx (frontend/)          serverar Vite-bygget, sätter säkerhetsheaders, skic
    │
    ▼
 FastAPI (backend/)         inloggning, sessioner, CSRF, rate limiting, samtycke, revisionslogg
-   │  två anslutningar med olika roller
+   │  tre anslutningar med olika roller
    ▼
 PostgreSQL 16              schema auth (bara inloggningskoden) och app (alltid med RLS)
+   ▲
+påminnelser (backend/)     egen process som skickar påminnelser per mejl
 ```
 
 - **Frontend:** Vite, React 19, TypeScript i strict-läge, React Router, TanStack Query, Tailwind CSS och Zod för alla API-svar. Appen byggs till statiska filer utan inline-skript, så CSP kan vara `script-src 'self'`.
@@ -40,6 +42,8 @@ PostgreSQL 16              schema auth (bara inloggningskoden) och app (alltid m
   - Origin-kontroll och CSRF-token på alla anrop som ändrar något.
   - Rate limiting med inbromsning efter misslyckade försök.
   - Loggar utan personuppgifter.
+  - Mina uppgifter: export som JSON och för utskrift eller PDF, och radering som förstör användarens nyckel först (crypto-shredding, D-038).
+  - Admin kräver passkey, ser bara aggregerade antal och kan inte dekryptera något. Statistiken läses med en databasroll som saknar behörighet till krypterade kolumner och e-postadresser (D-040).
 
 ### Låg ork
 
@@ -111,6 +115,14 @@ docker build -f backend/Dockerfile -t lugnare-api .
 docker build -f frontend/Dockerfile -t lugnare-web .
 ```
 
+Utöver API:t och webben körs en process för påminnelser med samma image: `python -m lugnare_api.reminders`.
+
+Adminrollen ges av den som driftar appen, aldrig via API:t. Personen loggar in en gång, lägger till en passkey och får sedan rollen:
+
+```bash
+python -m lugnare_api.admin promote namn@example.se
+```
+
 Vid deploy körs migrationerna först, som ett separat steg med rollen `lugnare_migrator`: `alembic upgrade head`. API:t startar inte i staging eller produktion med http, utvecklingsnycklar eller höjda rate limit-gränser.
 
 ## Kvar före skarp lansering
@@ -118,7 +130,7 @@ Vid deploy körs migrationerna först, som ett separat steg med rollen `lugnare_
 - Klinisk granskning av alla texter av legitimerad psykolog, särskilt säkerhetsreglerna (`backend/src/lugnare_api/safety/rules.py`) och deras texter (`content/safety/rules.sv.json`)
 - Kontroll av PHQ-9 ord för ord mot den officiella svenska versionen
 - Juridisk granskning av samtycke, integritetspolicy och villkor, samt DPIA
-- Val av hosting och e-postleverantör, med DPA
+- Val av hosting och e-postleverantör, med DPA. Säkerhetskopiorna får sparas i högst 30 dagar, eftersom appen lovar det (D-038)
 - KMS hos vald leverantör för huvudnyckeln. Utan den startar appen inte i produktion
 - Penetrationstest
 - BankID, om det behövs

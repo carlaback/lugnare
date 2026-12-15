@@ -139,8 +139,8 @@ Ligger i `backend/src/lugnare_api/core/` och `backend/src/lugnare_api/safety/`. 
 | 1 Grund | Repo, CI, Docker, databas med RLS, magisk länk + passkeys, samtycke, layout, krisvy | Klar, PR #1 |
 | 2 Kärnan | Fältkryptering, profil och teman, välkomstflöde med GAD-7 och PHQ-9 (en fråga per skärm), andning dag 1, lektionsformatet med Kort sagt och uppläsning (vecka 1), Bara en sak idag, läsbarhetsinställningar, säkerhetsregler, Hem med nästa steg, dagbok, mätningar med låsning och graf, språktest | Klar, PR #4 |
 | 3 Programmet | Lektioner vecka 2–4, uppgifter, upplåsning i UI, återfallsplan (`app.relapse_plans`, krypterad) | Klar, PR #13 |
-| 4 Övningar | 17 övningar med interaktiva verktyg, taggade med teman, ljudspelare med transkription | Klar |
-| 5 GDPR och admin | Export JSON och PDF, radering med crypto-shredding, påminnelser, admin med passkey | |
+| 4 Övningar | 17 övningar med interaktiva verktyg, taggade med teman, ljudspelare med transkription | Klar, PR #24 |
+| 5 GDPR och admin | Export JSON och PDF, radering med crypto-shredding, påminnelser, admin med passkey | Klar |
 | 6 Härdning | ASVS L2, STRIDE, tillgänglighet, prestanda, juridiska utkast, runbook | |
 
 **Klart för milstolpe 2:** e2e från registrering via välkomstflödet till Hem, GAD-7 låses, krisvyn öppnas vid PHQ-9 fråga 9 > 0, dagboken sparar och tar bort, nästa steg nås med högst tre tryck, IDOR-test och krypteringstest gröna.
