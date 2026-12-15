@@ -12,6 +12,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
+from .admin import router as admin_router
 from .api import account, assessments, drafts, exercises, home, journal, plan, profile, program
 from .auth import passkeys
 from .auth import router as auth_router
@@ -120,6 +121,7 @@ def create_app() -> FastAPI:
     app.include_router(auth_router.router)
     app.include_router(passkeys.router)
     app.include_router(consent_router.router)
+    app.include_router(admin_router.router)
     for module in (profile, assessments, journal, program, plan, exercises, home, drafts, account):
         app.include_router(module.router)
     return app
