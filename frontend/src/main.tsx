@@ -10,10 +10,12 @@ import { Layout } from "./components/Layout";
 import { setUnauthorizedHandler } from "./lib/api";
 import { sessionKey } from "./lib/session";
 import { Account } from "./routes/Account";
+import { Admin } from "./routes/Admin";
 import { Consent } from "./routes/Consent";
 import { Login } from "./routes/Login";
 import { applyStoredReadability } from "./lib/readability";
 import { ExercisePage, Exercises } from "./routes/Exercises";
+import { ExportPrint } from "./routes/ExportPrint";
 import { Home } from "./routes/Home";
 import { Journal } from "./routes/Journal";
 import { Lesson } from "./routes/Lesson";
@@ -42,6 +44,8 @@ const router = createBrowserRouter([
         children: [
           { path: "/samtycke", element: <Consent /> },
           { path: "/konto", element: <Account /> },
+          { path: "/konto/utskrift", element: <ExportPrint /> },
+          { path: "/admin", element: <Admin /> },
         ],
       },
       {
