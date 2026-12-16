@@ -9,7 +9,7 @@ from sqlalchemy import func, select
 
 from .. import content
 from ..core.program import WeekLessons, current_week, unlock_date, week_done, week_open
-from ..models import Assessment, JournalEntry, LessonProgress, Profile, RelapsePlan, TaskProgress
+from ..models import Assessment, ExerciseLog, JournalEntry, LessonProgress, Profile, RelapsePlan, TaskProgress
 from ..safety import AssessmentPoint, SafetyContext
 from .base import UserData, local_date, today
 
@@ -170,6 +170,18 @@ def program_key(themes: list[str]) -> str | None:
 async def lesson_progress(u: UserData) -> dict[str, LessonProgress]:
     rows = (await u.db.execute(select(LessonProgress))).scalars()
     return {r.lesson_key: r for r in rows}
+
+
+async def exercise_done_on(u: UserData, key: str, day: date) -> bool:
+    rows = (
+        await u.db.execute(
+            select(ExerciseLog.created_at)
+            .where(ExerciseLog.exercise_key == key)
+            .order_by(ExerciseLog.created_at.desc())
+            .limit(20)
+        )
+    ).all()
+    return any(local_date(created) == day for (created,) in rows)
 
 
 async def has_plan(u: UserData) -> bool:

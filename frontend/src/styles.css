@@ -88,8 +88,11 @@
   h3 {
     font-size: 1.125rem;
   }
+  /* Länkar i löptext är understrukna, så att de inte bara skiljs ut med färg (WCAG 1.4.1). */
   a {
     color: var(--deep);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
   }
   :focus-visible {
     outline: 3px solid var(--acc);
@@ -180,5 +183,27 @@
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* Utskrift av Mina uppgifter: bara innehållet, utan meny, sidfot och knappar. */
+@media print {
+  header,
+  nav,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .card {
+    break-inside: avoid;
+    border-color: #999;
+    box-shadow: none;
+  }
+  a {
+    color: #000;
   }
 }

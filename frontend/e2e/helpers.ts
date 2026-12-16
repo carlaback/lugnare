@@ -82,10 +82,11 @@ export async function finishOnboarding(page: Page) {
 }
 
 /** Nytt konto som har gått igenom välkomstflödet. Slutar på Hem. */
-export async function newUserAtHome(page: Page, opts: OnboardOptions = {}) {
-  await registerAndConsent(page);
+export async function newUserAtHome(page: Page, opts: OnboardOptions = {}): Promise<string> {
+  const email = await registerAndConsent(page);
   await onboard(page, opts);
   await finishOnboarding(page);
   await page.getByRole("link", { name: "Till Hem" }).click();
   await expect(page).toHaveURL(/\/hem$/);
+  return email;
 }

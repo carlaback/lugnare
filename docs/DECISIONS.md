@@ -172,3 +172,59 @@ Uppläsningen använder webbläsarens talsyntes med en svensk röst (`sv-SE`). F
 
 ## D-032 Lektioner som typade block i JSON — **beslutat**
 Prompten tillåter MDX eller JSON. JSON valdes: ingen kod i innehållet, ingen rå HTML, och både Python och TypeScript kan validera samma schema. Varje lektion har `summary` ("Kort sagt", högst tre meningar), `cards` (en tanke per kort) och `readMore`.
+
+---
+
+## Beslut 2026-12-13 (milstolpe 4, övningarna)
+
+## D-033 Övningarnas poster i en tabell — **beslutat**
+Problemlösning, osäkerhetsexperiment och skriven oroexponering sparas i `app.exercise_entries` med ett krypterat `payload` per rad. Servern validerar innehållet med ett Pydantic-schema per övning. Sortering och uppskjuten oro sparas i dagboken, eftersom de är dagboksrader med en sort. Orostid och timer-övningar sparas bara som tid i `exercise_logs`.
+*Avstod från:* en tabell per övning. Det ger fler migrationer och fler RLS-policyer för samma sak.
+
+## D-034 Spärren för skriven oroexponering gäller på servern — **beslutat**
+SR-005 kontrolleras när en ny exponering sparas. Varningen bekräftas en gång och sparas som `exposure_warning_ack_at` i inställningarna, eftersom den gäller användaren och inte en enskild post. En GAD-7 från de senaste 7 dagarna krävs varje gång. Frontend visar samma sak, men det är servern som stoppar.
+
+## D-035 Övningarnas teman — **föreslaget**, ska granskas
+Varje övning är taggad med de teman den passar för. Taggningen bygger på vad övningen riktar sig mot i `ovningar.md`. Den ska granskas av psykolog innan lansering, särskilt för temana utan program. Övningarna filtreras efter valda teman, men alla går att visa med "Visa alla".
+
+---
+
+## Beslut 2026-12-15 (milstolpe 5, GDPR och admin)
+
+D-036 är reserverat för uppläsningen med inspelad röst, som ligger på en egen gren.
+
+## D-037 PDF genom webbläsarens utskrift — **beslutat**
+Prompten kräver export som PDF. Appen har en utskriftsvy (`/konto/utskrift`) med samma data som JSON-exporten och en knapp för "Skriv ut eller spara som PDF". Alla moderna webbläsare kan spara som PDF i utskriftsrutan. Skälen:
+- Ingen PDF med hälsodata skapas eller mellanlagras på servern.
+- Inget nytt beroende för PDF-generering i backend, alltså mindre att granska och uppdatera.
+- Vyn är vanlig HTML och går därför att läsa med skärmläsare och förstora.
+
+Nackdelen är att PDF:en ser lite olika ut beroende på webbläsare. Om en enhetlig fil behövs, till exempel för att skicka till en behandlare, kan en serverbyggd PDF läggas till senare.
+
+## D-038 Radering med crypto-shredding — **beslutat**
+`DELETE /api/me` raderar först användarens datanyckel i en egen transaktion och glömmer den i processens cache. Sedan tas kontot bort, och alla rader i `auth` och `app` följer med via `ON DELETE CASCADE`. Ett integrationstest stoppar raderingen mellan stegen och visar att den kvarvarande datan inte går att läsa och att användaren kan radera klart.
+
+- Ingen frist. Bekräftelsen är en kryssruta och en knapp, utan att skriva något.
+- Export och radering kräver inget samtycke, så den som har återkallat samtycket kan ändå ta ut och radera sin data.
+- **Säkerhetskopior:** den wrappade nyckeln finns i samma databas och därmed i säkerhetskopiorna. Den som har både en säkerhetskopia och KMS-behörighet kan alltså läsa raderad data tills kopian är borta. Därför lovar appen att kopiorna sparas i högst 30 dagar. Det ska gälla hos den hosting som väljs (D-011). Starkare skydd, till exempel nycklar i en separat tjänst eller en nyckel per användare i KMS, kan läggas till om DPIA:n kräver det.
+- Revisionsloggen behåller händelsen `account.deleted` med en pseudonym, inte e-postadressen.
+
+## D-039 Påminnelser per mejl, inte web push — **beslutat**
+Påminnelser är avstängda tills användaren slår på dem. Mejlet säger bara "Dags för din stund i Lugnare" och en länk till Hem. Det nämner aldrig hälsa, mående, program eller övningar, eftersom mejl kan läsas av andra och visas på låsskärmen. Ett test kontrollerar texten.
+
+- Inställningen ligger i `auth.reminders`, eftersom utskicket behöver e-postadressen och bara inloggningsrollen når den.
+- En egen process (`python -m lugnare_api.reminders`) skickar en gång i minuten, högst ett mejl per dag och bara inom en timme efter vald tid. `FOR UPDATE SKIP LOCKED` gör att flera processer inte skickar dubbelt.
+- När samtycket återkallas stängs påminnelserna av.
+- **Web push** väntar. Det kräver en service worker och VAPID-nycklar, och på iOS fungerar det bara för en installerad PWA. Det tas upp när PWA-delen byggs.
+
+## D-040 Admin kan inte läsa användardata — **beslutat**
+Prompten kräver att det ska vara tekniskt omöjligt för admin att läsa dagbok, skattningar och fritext, inte bara förbjudet. Det uppfylls på tre nivåer:
+1. **Kod:** adminpaketet (`backend/src/lugnare_api/admin/`) importerar inte krypteringsmodulen. Ett test laddar paketet i en ny process och kontrollerar att `lugnare_api.crypto` och `cryptography` aldrig laddas, inte ens indirekt.
+2. **Databas:** statistiken läses med rollen `lugnare_readonly`. Den får se datum, nycklar och status, men saknar behörighet till kolumnerna `payload`, `wrapped_dek` och `email`. Ett test visar att en direkt fråga mot dem nekas.
+3. **Utdata:** bara antal, och grupper med färre än fem visas som "färre än 5".
+
+Admin kräver rollen `admin` och en session som loggades in med passkey. En magisk länk räcker inte. Rollen ges med `python -m lugnare_api.admin promote`, som körs av den som driftar appen.
+
+"Hantera innehållsversioner" tolkas som att admin ser version och granskningsstatus för varje innehållsfil, och vilka som väntar på validering (PHQ-9). Innehållet ändras genom en pull request, så att varje ändring granskas och syns i historiken. Ett redigeringsverktyg i admin vore ytterligare en väg att ändra kliniska texter utan granskning.
+
+**Ärlig begränsning:** den som har både produktionsservern och KMS-behörighet kan fortfarande dekryptera, precis som i D-027. Det beskrivs i `docs/SECURITY.md` i milstolpe 6.

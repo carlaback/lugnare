@@ -56,3 +56,18 @@ def magic_link_email(link: str, ttl_minutes: int) -> tuple[str, str]:
         "Lugnare\n"
     )
     return subject, body
+
+
+def reminder_email(home_url: str) -> tuple[str, str]:
+    """Påminnelsen (D-039). Neutral text: inget om hälsa, mående, program eller övningar,
+    eftersom mejl kan läsas av andra och visas på låsskärmen."""
+    subject = "Dags för din stund i Lugnare"
+    body = (
+        "Hej!\n\n"
+        "Dags för din stund i Lugnare.\n\n"
+        f"{home_url}\n\n"
+        "Du får det här mejlet för att du har slagit på påminnelser. "
+        "Du stänger av dem under Konto i appen.\n\n"
+        "Lugnare\n"
+    )
+    return subject, body

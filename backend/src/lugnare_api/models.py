@@ -1,11 +1,23 @@
 """ORM-modeller. De speglar migrationerna i migrations/sql och kontrolleras mot
 databasen med `alembic check` i CI, så att de inte glider isär."""
 
-from datetime import datetime
+from datetime import date, datetime, time
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import BigInteger, Boolean, DateTime, Identity, Integer, LargeBinary, SmallInteger, Text, func
+from sqlalchemy import (
+    BigInteger,
+    Boolean,
+    Date,
+    DateTime,
+    Identity,
+    Integer,
+    LargeBinary,
+    SmallInteger,
+    Text,
+    Time,
+    func,
+)
 from sqlalchemy.dialects.postgresql import ARRAY, CITEXT, JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from sqlalchemy.schema import ForeignKey
@@ -150,6 +162,8 @@ class UserSettings(Base):
     one_thing_mode: Mapped[str] = mapped_column(Text, server_default="auto")
     intro_hidden: Mapped[bool] = mapped_column(Boolean, server_default="false")
     updated_at: Mapped[datetime] = mapped_column(TS, server_default=func.now())
+    worry_time: Mapped[time] = mapped_column(Time, server_default="18:00")
+    exposure_warning_ack_at: Mapped[datetime | None] = mapped_column(TS)
 
 
 class Assessment(Base):
@@ -224,4 +238,27 @@ class RelapsePlan(Base):
 
     user_id: Mapped[UUID] = mapped_column(ForeignKey("auth.users.id", ondelete="CASCADE"), primary_key=True)
     payload: Mapped[bytes] = mapped_column(LargeBinary)
+    updated_at: Mapped[datetime] = mapped_column(TS, server_default=func.now())
+
+
+class ExerciseEntry(Base):
+    __tablename__ = "exercise_entries"
+    __table_args__ = {"schema": "app"}
+
+    id: Mapped[UUID] = mapped_column(primary_key=True)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("auth.users.id", ondelete="CASCADE"))
+    exercise_key: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(TS, server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(TS, server_default=func.now())
+    payload: Mapped[bytes] = mapped_column(LargeBinary)
+
+
+class Reminder(Base):
+    __tablename__ = "reminders"
+    __table_args__ = {"schema": "auth"}
+
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("auth.users.id", ondelete="CASCADE"), primary_key=True)
+    enabled: Mapped[bool] = mapped_column(Boolean, server_default="false")
+    send_time: Mapped[time] = mapped_column(Time, server_default="09:00")
+    last_sent_on: Mapped[date | None] = mapped_column(Date)
     updated_at: Mapped[datetime] = mapped_column(TS, server_default=func.now())

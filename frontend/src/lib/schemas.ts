@@ -21,6 +21,7 @@ export const settingsSchema = z.object({
   one_thing_mode: z.enum(["auto", "on", "off"]),
   one_thing_active: z.boolean(),
   intro_hidden: z.boolean(),
+  worry_time: z.string(),
 });
 export type Settings = z.infer<typeof settingsSchema>;
 
@@ -138,3 +139,18 @@ export const planSchema = z.object({
   updated_at: z.string().nullable(),
 });
 export type Plan = z.infer<typeof planSchema>;
+
+export const exerciseEntrySchema = z.object({
+  id: z.string(),
+  created_at: z.string(),
+  updated_at: z.string(),
+  data: z.record(z.string(), z.unknown()),
+});
+export type ExerciseEntry = z.infer<typeof exerciseEntrySchema>;
+
+export const exposureCheckSchema = z.object({
+  rule_id: z.string(),
+  allowed: z.boolean(),
+  needs_warning_ack: z.boolean(),
+  needs_recent_gad7: z.boolean(),
+});

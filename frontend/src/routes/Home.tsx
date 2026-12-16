@@ -7,7 +7,7 @@ import { Link } from "react-router";
 import { Hero } from "@/components/Brand";
 import { CareNotes } from "@/components/CareNotes";
 import { CrisisButton } from "@/components/Crisis";
-import { gad7, summaryFor, themes } from "@/lib/content";
+import { exercises, gad7, summaryFor, themes } from "@/lib/content";
 import { useCrisis } from "@/lib/crisis-context";
 import { useCreateEntry, useHome, useSetTask, useSettings, useUpdateSettings } from "@/lib/queries";
 import type { Home as HomeData, PlanItem } from "@/lib/schemas";
@@ -320,10 +320,16 @@ export function Home() {
               <QuickRating week={h.week?.n ?? 1} />
               <section className="card">
                 <h2 className="text-xl">Jobbigt just nu?</h2>
-                <p className="mt-1 text-sm text-mut">En kort övning som hjälper i stunden.</p>
-                <Link to="/ovningar/andning" className="btn mt-3">
-                  Långsam andning, 3 minuter
-                </Link>
+                <p className="mt-1 text-sm text-mut">Korta övningar som hjälper i stunden.</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {exercises
+                    .filter((e) => e.forNow)
+                    .map((e) => (
+                      <Link key={e.key} to={`/ovningar/${e.key}`} className="btn text-sm">
+                        {e.title}
+                      </Link>
+                    ))}
+                </div>
               </section>
               {h.latest_gad7 && <LatestGad7 latest={h.latest_gad7} />}
               {h.goal && (

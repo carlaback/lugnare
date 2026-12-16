@@ -5,6 +5,8 @@ import { api } from "./api";
 import {
   assessmentsSchema,
   entrySchema,
+  exerciseEntrySchema,
+  exposureCheckSchema,
   homeSchema,
   planSchema,
   profileSchema,
@@ -164,5 +166,46 @@ export function useSavePlan() {
       qc.setQueryData(keys.plan, plan);
       await invalidate();
     },
+  });
+}
+
+export type EntryKey = "problem" | "osakerhet" | "exponering";
+
+export const useExerciseEntries = (key: EntryKey) =>
+  useQuery({
+    queryKey: ["exercise-entries", key],
+    queryFn: () => api("GET", `/api/exercises/${key}/entries`, z.array(exerciseEntrySchema)),
+  });
+
+export function useSaveExerciseEntry(key: EntryKey) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, data }: { id?: string; data: Record<string, unknown> }) =>
+      id
+        ? api("PATCH", `/api/exercises/${key}/entries/${encodeURIComponent(id)}`, exerciseEntrySchema, data)
+        : api("POST", `/api/exercises/${key}/entries`, exerciseEntrySchema, data),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["exercise-entries", key] }),
+  });
+}
+
+export function useDeleteExerciseEntry(key: EntryKey) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => api("DELETE", `/api/exercises/${key}/entries/${encodeURIComponent(id)}`, z.undefined()),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["exercise-entries", key] }),
+  });
+}
+
+export const useExposureCheck = () =>
+  useQuery({
+    queryKey: ["exposure-check"],
+    queryFn: () => api("GET", "/api/exercises/exponering/check", exposureCheckSchema),
+  });
+
+export function useAcknowledgeExposure() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => api("POST", "/api/exercises/exponering/ack", exposureCheckSchema),
+    onSuccess: (check) => qc.setQueryData(["exposure-check"], check),
   });
 }
